@@ -3,8 +3,8 @@
   min-height: calc(100vh - 120px);
   margin: -20px -20px -40px;
   padding: 28px max(20px, calc((100% - 1280px) / 2)) 48px;
-  background: #f4f6f8;
-  color: #172033;
+  background: var(--cc-background);
+  color: var(--cc-text);
   font-family: var(--cc-font-sans);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .exl-eyebrow {
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -31,13 +31,13 @@
   margin: 2px 0 4px;
   font-size: 28px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.2;
 }
 
 .exl-heading p {
   margin: 0;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 14px;
 }
 
@@ -46,10 +46,10 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border: 1px solid #b7d9f2;
+  border: 1px solid var(--cc-primary-soft);
   border-radius: 4px;
-  background: #e6f2fb;
-  color: #005a9e;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
   font-size: 12px;
   font-weight: 700;
 }
@@ -62,8 +62,8 @@
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 22px;
-  background: #fff;
-  border: 1px solid #d6dbe1;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.05);
 }
@@ -79,7 +79,7 @@
   left: 10px;
   top: 50%;
   transform: translateY(-50%);
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 12px;
 }
 
@@ -87,10 +87,10 @@
   width: 100%;
   height: 32px;
   padding: 0 10px 0 30px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #f5f7fa;
-  color: #172033;
+  background: var(--cc-surface-muted);
+  color: var(--cc-text);
   font-size: 12px;
   outline: none;
   font-family: inherit;
@@ -98,13 +98,13 @@
 }
 
 .exl-search-input:focus {
-  border-color: #0078d4;
-  background: #fff;
+  border-color: var(--cc-primary);
+  background: var(--cc-surface);
   box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.12);
 }
 
 .exl-counter-label {
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 11px;
   font-weight: 600;
 }
@@ -120,9 +120,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   padding: 20px;
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
@@ -131,7 +131,7 @@
 .exl-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(27, 45, 66, 0.12);
-  border-color: #b7d9f2;
+  border-color: var(--cc-primary-soft);
 }
 
 .exl-card-top {
@@ -145,8 +145,8 @@
   width: 38px;
   height: 38px;
   border-radius: 4px;
-  background: #e6f2fb;
-  color: #0078d4;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -161,17 +161,17 @@
   margin: 0 0 4px;
   font-size: 16px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.3;
 }
 
 .exl-card-meta {
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 11px;
 }
 
 .exl-card-desc {
-  color: #465364;
+  color: var(--cc-muted);
   font-size: 13px;
   line-height: 1.5;
   margin: 0 0 16px;
@@ -187,7 +187,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 14px;
-  border-top: 1px solid #e6e9ed;
+  border-top: 1px solid var(--cc-border);
   margin-top: auto;
 }
 
@@ -209,9 +209,9 @@
 }
 
 .exl-pill-questions {
-  background: #e6f2fb;
-  color: #005a9e;
-  border: 1px solid #b7d9f2;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
+  border: 1px solid var(--cc-primary-soft);
 }
 
 .exl-pill-duration {
@@ -227,9 +227,9 @@
   gap: 6px;
   min-height: 32px;
   padding: 0 14px;
-  border: 1px solid #0078d4;
+  border: 1px solid var(--cc-primary);
   border-radius: 4px;
-  background: #0078d4;
+  background: var(--cc-primary);
   color: #fff !important;
   font-size: 12px;
   font-weight: 700;
@@ -240,7 +240,7 @@
 }
 
 .exl-action-btn:hover {
-  background: #005a9e;
+  background: var(--cc-primary-dark);
   border-color: #005a9e;
   color: #fff !important;
 }
@@ -280,21 +280,21 @@
 }
 
 .exl-action-btn-view {
-  background: #f1f5f9 !important;
-  color: #0078d4 !important;
-  border-color: #cbd5e1 !important;
+  background: var(--cc-surface-muted) !important;
+  color: var(--cc-primary) !important;
+  border-color: var(--cc-border-strong) !important;
 }
 
 .exl-action-btn-view:hover {
   background: #e2e8f0 !important;
   border-color: #94a3b8 !important;
-  color: #005a9e !important;
+  color: var(--cc-primary-dark) !important;
 }
 
 .exl-action-btn-given {
   background: #e2e8f0 !important;
-  color: #64748b !important;
-  border-color: #cbd5e1 !important;
+  color: var(--cc-muted) !important;
+  border-color: var(--cc-border-strong) !important;
   cursor: not-allowed !important;
   opacity: 0.9 !important;
 }
@@ -311,27 +311,27 @@
   align-items: center;
   justify-content: center;
   padding: 48px 20px;
-  border: 1px dashed #b7d9f2;
+  border: 1px dashed var(--cc-primary-soft);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   text-align: center;
 }
 
 .exl-empty-icon {
   font-size: 32px;
-  color: #0078d4;
+  color: var(--cc-primary);
   margin-bottom: 12px;
 }
 
 .exl-empty-title {
   font-size: 16px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   margin-bottom: 4px;
 }
 
 .exl-empty-sub {
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 13px;
 }
 
@@ -416,13 +416,13 @@
 
 [data-theme-mode="dark"] .exl-action-btn-view {
   background: rgba(0, 120, 212, 0.15) !important;
-  color: #60a5fa !important;
+  color: var(--cc-primary) !important;
   border-color: rgba(96, 165, 250, 0.3) !important;
 }
 
 [data-theme-mode="dark"] .exl-action-btn-given {
   background: rgba(51, 65, 85, 0.6) !important;
-  color: #94a3b8 !important;
+  color: var(--cc-muted) !important;
   border-color: rgba(71, 85, 105, 0.6) !important;
 }
 

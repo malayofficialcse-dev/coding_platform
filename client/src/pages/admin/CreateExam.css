@@ -3,8 +3,8 @@
   min-height: calc(100vh - 120px);
   margin: -20px -20px -40px;
   padding: 28px max(20px, calc((100% - 1000px) / 2)) 56px;
-  background: #f4f6f8;
-  color: #172033;
+  background: var(--cc-background);
+  color: var(--cc-text);
   font-family: var(--cc-font-sans);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .ce-eyebrow {
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -31,13 +31,13 @@
   margin: 2px 0 4px;
   font-size: 28px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.2;
 }
 
 .ce-heading p {
   margin: 0;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 14px;
 }
 
@@ -46,10 +46,10 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #465364;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -58,16 +58,16 @@
 }
 
 .ce-back-link:hover {
-  background: #e6f2fb;
-  border-color: #b7d9f2;
-  color: #005a9e;
+  background: var(--cc-primary-soft);
+  border-color: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
 }
 
 /* ── Main Form Card ──────────────────────────────────────────────────────── */
 .ce-card {
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   padding: 24px 28px;
   margin-bottom: 20px;
@@ -80,10 +80,10 @@
   gap: 12px;
   padding-bottom: 12px;
   margin-bottom: 18px;
-  border-bottom: 1px solid #e6e9ed;
+  border-bottom: 1px solid var(--cc-border);
   font-size: 15px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
 }
 
 .ce-form-group {
@@ -94,7 +94,7 @@
   display: block;
   font-size: 12px;
   font-weight: 700;
-  color: #465364;
+  color: var(--cc-muted);
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -104,10 +104,10 @@
 .ce-textarea {
   width: 100%;
   padding: 9px 12px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #f5f7fa;
-  color: #172033;
+  background: var(--cc-surface-muted);
+  color: var(--cc-text);
   font-size: 13px;
   font-family: inherit;
   outline: none;
@@ -116,8 +116,8 @@
 
 .ce-input:focus,
 .ce-textarea:focus {
-  border-color: #0078d4;
-  background: #fff;
+  border-color: var(--cc-primary);
+  background: var(--cc-surface);
   box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.12);
 }
 
@@ -128,7 +128,7 @@
 
 /* ── Question Sub-Cards ─────────────────────────────────────────────────── */
 .ce-question-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
   background: #fafbfc;
   padding: 18px;
@@ -138,7 +138,7 @@
 }
 
 .ce-question-card:hover {
-  border-color: #b7d9f2;
+  border-color: var(--cc-primary-soft);
 }
 
 .ce-question-head {
@@ -154,11 +154,11 @@
   gap: 6px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #e6f2fb;
-  color: #005a9e;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
   font-size: 11px;
   font-weight: 700;
-  border: 1px solid #b7d9f2;
+  border: 1px solid var(--cc-primary-soft);
 }
 
 .ce-btn-delete-q {
@@ -204,7 +204,7 @@
   left: 10px;
   top: 50%;
   transform: translateY(-50%);
-  color: #0078d4;
+  color: var(--cc-primary);
   font-weight: 700;
   font-size: 11px;
   pointer-events: none;
@@ -213,10 +213,10 @@
 .ce-option-input {
   width: 100%;
   padding: 8px 12px 8px 28px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #172033;
+  background: var(--cc-surface);
+  color: var(--cc-text);
   font-size: 12px;
   outline: none;
   font-family: inherit;
@@ -224,7 +224,7 @@
 }
 
 .ce-option-input:focus {
-  border-color: #0078d4;
+  border-color: var(--cc-primary);
   box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.12);
 }
 
@@ -258,7 +258,7 @@
 
 .ce-answer-input:focus {
   border-color: #16a34a;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.12);
 }
 
@@ -270,7 +270,7 @@
   gap: 14px;
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid #e6e9ed;
+  border-top: 1px solid var(--cc-border);
   flex-wrap: wrap;
 }
 
@@ -280,10 +280,10 @@
   gap: 6px;
   min-height: 34px;
   padding: 0 16px;
-  border: 1px solid #0078d4;
+  border: 1px solid var(--cc-primary);
   border-radius: 4px;
-  background: #fff;
-  color: #0078d4;
+  background: var(--cc-surface);
+  color: var(--cc-primary);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -291,8 +291,8 @@
 }
 
 .ce-btn-add:hover {
-  background: #e6f2fb;
-  color: #005a9e;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
 }
 
 .ce-btn-submit {
@@ -301,9 +301,9 @@
   gap: 6px;
   min-height: 36px;
   padding: 0 24px;
-  border: 1px solid #0078d4;
+  border: 1px solid var(--cc-primary);
   border-radius: 4px;
-  background: #0078d4;
+  background: var(--cc-primary);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -312,7 +312,7 @@
 }
 
 .ce-btn-submit:hover:not(:disabled) {
-  background: #005a9e;
+  background: var(--cc-primary-dark);
   border-color: #005a9e;
 }
 

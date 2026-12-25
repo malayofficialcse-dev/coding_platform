@@ -3,8 +3,8 @@
   min-height: calc(100vh - 120px);
   margin: -20px -20px -40px;
   padding: 28px max(20px, calc((100% - 1100px) / 2)) 56px;
-  background: #f4f6f8;
-  color: #172033;
+  background: var(--cc-background);
+  color: var(--cc-text);
   font-family: var(--cc-font-sans);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .res-eyebrow {
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -31,13 +31,13 @@
   margin: 2px 0 4px;
   font-size: 28px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.2;
 }
 
 .res-heading p {
   margin: 0;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 14px;
 }
 
@@ -54,10 +54,10 @@
   gap: 6px;
   min-height: 34px;
   padding: 0 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #465364;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -66,19 +66,19 @@
 }
 
 .res-action-btn:hover {
-  background: #f5f7fa;
-  border-color: #b7d9f2;
-  color: #0078d4;
+  background: var(--cc-surface-muted);
+  border-color: var(--cc-primary-soft);
+  color: var(--cc-primary);
 }
 
 .res-action-btn-primary {
-  background: #0078d4;
+  background: var(--cc-primary);
   color: #fff !important;
-  border-color: #0078d4;
+  border-color: var(--cc-primary);
 }
 
 .res-action-btn-primary:hover {
-  background: #005a9e;
+  background: var(--cc-primary-dark);
 }
 
 /* ── Performance Outcome Card ────────────────────────────────────────────── */
@@ -89,8 +89,8 @@
   gap: 20px;
   padding: 22px 26px;
   border-radius: 4px;
-  background: #fff;
-  border: 1px solid #d6dbe1;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   margin-bottom: 18px;
 }
@@ -122,7 +122,7 @@
 
 .res-outcome-info p {
   margin: 0;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 13px;
 }
 
@@ -181,16 +181,16 @@
   grid-template-columns: 28px 1fr;
   column-gap: 8px;
   padding: 12px 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
 }
 
 .res-stat-card svg {
   grid-row: span 3;
   margin-top: 2px;
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 20px;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .res-stat-card small {
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -215,14 +215,14 @@
 }
 
 .res-stat-card strong {
-  color: #172033;
+  color: var(--cc-text);
   font-size: 22px;
   line-height: 1.1;
   font-weight: 700;
 }
 
 .res-stat-card span {
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-size: 11px;
 }
 
@@ -234,7 +234,7 @@
   margin-bottom: 14px;
   font-size: 15px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
 }
 
 /* ── Questions Review Cards ──────────────────────────────────────────────── */
@@ -244,9 +244,9 @@
 }
 
 .res-question-card {
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   padding: 18px 20px;
   transition: border-color 0.15s ease;
@@ -282,16 +282,16 @@
 }
 
 .res-q-badge.unanswered {
-  background: #f1f5f9;
-  color: #64748b;
-  border: 1px solid #e2e8f0;
+  background: var(--cc-surface-muted);
+  color: var(--cc-muted);
+  border: 1px solid var(--cc-border);
 }
 
 .res-question-text {
   margin: 0 0 14px;
   font-size: 15px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.45;
 }
 
@@ -306,10 +306,10 @@
   justify-content: space-between;
   padding: 9px 12px;
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1px solid var(--cc-border);
+  background: var(--cc-surface-muted);
   font-size: 13px;
-  color: #334155;
+  color: var(--cc-text);
 }
 
 .res-option-row.is-correct {
@@ -344,7 +344,7 @@
   padding: 2px 6px;
   border-radius: 3px;
   background: #e0f2fe;
-  color: #0284c7;
+  color: var(--cc-primary);
   font-size: 10px;
   font-weight: 700;
 }

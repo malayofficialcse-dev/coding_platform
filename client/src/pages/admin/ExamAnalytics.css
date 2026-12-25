@@ -3,8 +3,8 @@
   min-height: calc(100vh - 120px);
   margin: -20px -20px -40px;
   padding: 28px max(20px, calc((100% - 1280px) / 2)) 56px;
-  background: #f4f6f8;
-  color: #172033;
+  background: var(--cc-background);
+  color: var(--cc-text);
   font-family: var(--cc-font-sans);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .exa-eyebrow {
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -31,13 +31,13 @@
   margin: 2px 0 4px;
   font-size: 28px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.2;
 }
 
 .exa-heading p {
   margin: 0;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 14px;
 }
 
@@ -54,10 +54,10 @@
   gap: 6px;
   min-height: 34px;
   padding: 0 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #465364;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -66,9 +66,9 @@
 }
 
 .exa-back-link:hover {
-  background: #f5f7fa;
-  border-color: #b7d9f2;
-  color: #0078d4;
+  background: var(--cc-surface-muted);
+  border-color: var(--cc-primary-soft);
+  color: var(--cc-primary);
 }
 
 /* ── Stat Grid (Matching Profile.css .cc-profile-stat-grid) ─────────────── */
@@ -84,9 +84,9 @@
   grid-template-columns: 28px 1fr;
   column-gap: 8px;
   padding: 12px 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
 }
 
@@ -94,7 +94,7 @@
 .exa-stat-card .exa-stat-icon {
   grid-row: span 3;
   margin-top: 2px;
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 20px;
 }
 
@@ -114,7 +114,7 @@
 }
 
 .exa-stat-card small {
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -122,14 +122,14 @@
 }
 
 .exa-stat-card strong {
-  color: #172033;
+  color: var(--cc-text);
   font-size: 22px;
   line-height: 1.1;
   font-weight: 700;
 }
 
 .exa-stat-card span {
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-size: 11px;
 }
 
@@ -142,9 +142,9 @@
 }
 
 .exa-chart-card {
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   padding: 18px 20px;
 }
@@ -152,20 +152,20 @@
 .exa-card-title {
   font-size: 14px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   margin-bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #e6e9ed;
+  border-bottom: 1px solid var(--cc-border);
   padding-bottom: 10px;
 }
 
 /* ── Table Card ──────────────────────────────────────────────────────────── */
 .exa-table-card {
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   overflow: hidden;
   margin-top: 20px;
@@ -176,14 +176,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  border-bottom: 1px solid #e6e9ed;
+  border-bottom: 1px solid var(--cc-border);
 }
 
 .exa-table-header h3 {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
 }
 
 .exa-table-wrap {
@@ -197,13 +197,13 @@
 }
 
 .exa-table thead tr {
-  background: #f5f7fa;
-  border-bottom: 1px solid #d6dbe1;
+  background: var(--cc-surface-muted);
+  border-bottom: 1px solid var(--cc-border);
 }
 
 .exa-table th {
   padding: 11px 16px;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -213,7 +213,7 @@
 .exa-table td {
   padding: 12px 16px;
   border-bottom: 1px solid #f0f2f4;
-  color: #172033;
+  color: var(--cc-text);
   font-size: 13px;
   vertical-align: middle;
 }
@@ -258,9 +258,9 @@
   align-items: center;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #e6f2fb;
-  color: #005a9e;
-  border: 1px solid #b7d9f2;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
+  border: 1px solid var(--cc-primary-soft);
   font-size: 11px;
   font-weight: 700;
 }

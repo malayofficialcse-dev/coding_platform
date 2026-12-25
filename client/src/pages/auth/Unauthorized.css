@@ -8,8 +8,8 @@
 }
 
 .unauth-card {
-  background: var(--cc-surface, #fff);
-  border: 1px solid var(--cc-border, #d6dbe1);
+  background: var(--cc-surface, var(--cc-surface));
+  border: 1px solid var(--cc-border, var(--cc-border));
   border-radius: 20px;
   padding: 48px 40px;
   text-align: center;
@@ -32,12 +32,12 @@
 .unauth-title {
   font-size: 1.75rem;
   font-weight: 800;
-  color: var(--cc-text, #1b1b1b);
+  color: var(--cc-text, var(--cc-text));
   margin: 0 0 12px;
 }
 
 .unauth-desc {
-  color: var(--cc-muted, #5f6b7a);
+  color: var(--cc-muted, var(--cc-muted));
   font-size: 0.95rem;
   line-height: 1.6;
   margin: 0 0 28px;
@@ -65,9 +65,9 @@
   transition: transform .15s, box-shadow .15s;
 }
 .unauth-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-.unauth-btn-primary { background: var(--cc-primary, #0078d4); color: #fff; }
+.unauth-btn-primary { background: var(--cc-primary, var(--cc-primary)); color: #fff; }
 .unauth-btn-ghost {
-  background: var(--cc-surface-muted, #f5f7fa);
-  color: var(--cc-text, #1b1b1b);
-  border: 1px solid var(--cc-border, #d6dbe1);
+  background: var(--cc-surface-muted, var(--cc-surface-muted));
+  color: var(--cc-text, var(--cc-text));
+  border: 1px solid var(--cc-border, var(--cc-border));
 }

@@ -25,14 +25,14 @@
   gap: 8px 16px;
   align-items: center;
   padding: 13px;
-  border: 1px solid var(--cc-border, #e6e9ed);
+  border: 1px solid var(--cc-border, var(--cc-border));
   border-radius: 6px;
-  background: var(--cc-surface, #ffffff);
+  background: var(--cc-surface, var(--cc-surface));
 }
 
 [data-theme-mode="dark"] .cc-skeleton-exam-row {
-  border-color: #30363d !important;
-  background: #161b22 !important;
+  border-color: var(--cc-border) !important;
+  background: var(--cc-surface) !important;
 }
 
 /* Certificate Card Skeleton */
@@ -50,27 +50,27 @@
   justify-content: center;
   gap: 8px;
   padding: 14px;
-  border: 1px solid var(--cc-border, #cbd5e1);
+  border: 1px solid var(--cc-border, var(--cc-border-strong));
   border-radius: 6px;
-  background: var(--cc-surface-muted, #f8fafc);
+  background: var(--cc-surface-muted, var(--cc-surface-muted));
 }
 
 [data-theme-mode="dark"] .cc-skeleton-cert-preview {
-  background: #161b22 !important;
-  border-color: #30363d !important;
+  background: var(--cc-surface) !important;
+  border-color: var(--cc-border) !important;
 }
 
 /* Public Profile Header Skeleton */
 .cc-skeleton-public-profile-card {
-  border: 1px solid var(--cc-border, #d6dbe1);
+  border: 1px solid var(--cc-border, var(--cc-border));
   border-radius: 8px;
-  background: var(--cc-surface, #ffffff);
+  background: var(--cc-surface, var(--cc-surface));
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 [data-theme-mode="dark"] .cc-skeleton-public-profile-card {
-  background: #161b22 !important;
-  border-color: #30363d !important;
+  background: var(--cc-surface) !important;
+  border-color: var(--cc-border) !important;
 }
 

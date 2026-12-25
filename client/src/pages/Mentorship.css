@@ -45,7 +45,7 @@
 
 /* ── Hero ──────────────────────────────────────────────────── */
 .mc-hero {
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  background: linear-gradient(180deg, var(--cc-surface) 0%, #f4f7fb 100%);
   border-bottom: 1px solid var(--mc-border);
   padding: 48px 24px 44px;
   position: relative;
@@ -634,7 +634,7 @@
 }
 
 .mc-btn--outline {
-  background: #ffffff;
+  background: var(--cc-surface);
   color: var(--mc-text);
   border-color: var(--mc-border);
 }
@@ -747,7 +747,7 @@
 
 .mc-input {
   padding: 10px 14px;
-  background: #ffffff;
+  background: var(--cc-surface);
   border: 1px solid var(--mc-border);
   border-radius: var(--mc-radius-sm);
   color: var(--mc-text);
@@ -848,7 +848,7 @@
 .mc-skeleton-card {
   height: 280px;
   border-radius: 14px;
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background: linear-gradient(90deg, var(--cc-surface-muted) 25%, #e2e8f0 50%, var(--cc-surface-muted) 75%);
   background-size: 200% 100%;
   animation: mc-shimmer 1.5s infinite;
 }
@@ -1096,19 +1096,19 @@
 }
 
 [data-theme-mode="dark"] .mc-hero {
-  background: linear-gradient(180deg, #131c2e 0%, #0f172a 100%);
+  background: linear-gradient(180deg, var(--cc-surface) 0%, var(--cc-background) 100%);
 }
 
 [data-theme-mode="dark"] .mc-input {
-  background: #172033;
+  background: var(--cc-surface-muted);
 }
 
 [data-theme-mode="dark"] .mc-format-btn {
-  background: #172033;
+  background: var(--cc-surface-muted);
 }
 
 [data-theme-mode="dark"] .mc-skeleton-card {
-  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background: linear-gradient(90deg, var(--cc-surface) 25%, var(--cc-border) 50%, var(--cc-surface) 75%);
 }
 
 /* ── Responsive ────────────────────────────────────────────── */
@@ -1259,7 +1259,7 @@
 }
 
 .mc-role-badge--missed {
-  background: #f1f5f9;
+  background: var(--cc-surface-muted);
   color: var(--mc-muted);
   border: 1px solid var(--mc-border);
 }
@@ -1475,7 +1475,7 @@
 }
 
 .mc-status-pill--muted {
-  background: #f1f5f9;
+  background: var(--cc-surface-muted);
   color: var(--mc-muted);
 }
 

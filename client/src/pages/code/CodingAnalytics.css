@@ -29,7 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
@@ -59,7 +59,7 @@
 }
 
 .cc-analytics-subtitle {
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   font-size: 0.95rem;
   margin: 0;
 }
@@ -81,7 +81,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   font-weight: 600;
 }
 
@@ -146,7 +146,7 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0284c7 0%, #6366f1 100%);
+  background: linear-gradient(135deg, var(--cc-primary) 0%, #6366f1 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -165,7 +165,7 @@
 }
 
 .cc-user-email {
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   font-size: 0.88rem;
   margin: 0;
 }
@@ -243,7 +243,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
 }
 
 .cc-kpi-icon-wrap {
@@ -268,7 +268,7 @@
 
 .cc-kpi-sub {
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--cc-muted);
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -353,7 +353,7 @@
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
+  color: var(--cc-text-soft);
 }
 
 /* Difficulty Distribution Split Section */
@@ -395,7 +395,7 @@
 
 .cc-donut-center-sub {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 0.2rem;
@@ -435,7 +435,7 @@
 }
 
 .cc-diff-counts {
-  color: #94a3b8;
+  color: var(--cc-text-soft);
 }
 
 .cc-diff-counts strong {
@@ -539,7 +539,7 @@
 
 .cc-analytics-table th {
   background: rgba(15, 23, 42, 0.6);
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.72rem;
@@ -590,7 +590,7 @@
 
 .cc-verdict-chip.other {
   background: rgba(148, 163, 184, 0.15);
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   border: 1px solid rgba(148, 163, 184, 0.3);
 }
 
@@ -669,7 +669,7 @@
 .cc-code-modal-close-btn {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   font-size: 1.3rem;
   cursor: pointer;
   padding: 0.25rem;
@@ -706,7 +706,7 @@
 .cc-empty-state {
   text-align: center;
   padding: 3rem 1.5rem;
-  color: #64748b;
+  color: var(--cc-muted);
 }
 
 .cc-empty-state-icon {
@@ -732,7 +732,7 @@
   align-items: center;
   gap: 0.6rem;
   background: transparent;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   border: none;
   padding: 0.6rem 1.25rem;
   border-radius: 9px;
@@ -748,7 +748,7 @@
 }
 
 .cc-analytics-mode-tab.active {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  background: linear-gradient(135deg, var(--cc-primary) 0%, var(--cc-primary) 100%);
   color: #ffffff;
   box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
 }
@@ -802,7 +802,7 @@
 
 .cc-rank-badge.rank-other {
   background: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--cc-text-soft);
 }
 
 .cc-inspect-student-btn {

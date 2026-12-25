@@ -37,8 +37,8 @@
 }
 
 .cc-skeleton-card {
-  background: var(--cc-surface, #ffffff) !important;
-  border: 1px solid var(--cc-border, #d6dbe1) !important;
+  background: var(--cc-surface, var(--cc-surface)) !important;
+  border: 1px solid var(--cc-border, var(--cc-border)) !important;
   border-radius: 16px !important;
   overflow: hidden;
 }
@@ -58,14 +58,14 @@
 
 .cc-skeleton-codeblock {
   border-radius: 10px;
-  border: 1px solid var(--cc-border, #d6dbe1);
+  border: 1px solid var(--cc-border, var(--cc-border));
   overflow: hidden;
-  background: var(--cc-surface-muted, #f8fafc);
+  background: var(--cc-surface-muted, var(--cc-surface-muted));
 }
 
 .cc-skeleton-codeheader {
   height: 38px;
-  background: var(--cc-surface-muted, #f1f5f9);
-  border-bottom: 1px solid var(--cc-border, #d6dbe1);
+  background: var(--cc-surface-muted, var(--cc-surface-muted));
+  border-bottom: 1px solid var(--cc-border, var(--cc-border));
 }
 

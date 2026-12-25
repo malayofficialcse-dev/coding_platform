@@ -9,8 +9,8 @@
   min-height: calc(100vh - 120px);
   margin: -20px -20px -40px;
   padding: 28px max(20px, calc((100% - 1280px) / 2)) 56px;
-  background: #f4f6f8;
-  color: #172033;
+  background: var(--cc-background);
+  color: var(--cc-text);
   font-family: var(--cc-font-sans, "Segoe UI", Inter, system-ui, -apple-system, sans-serif);
 }
 
@@ -28,7 +28,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -40,13 +40,13 @@
   margin: 2px 0 4px;
   font-size: 28px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   line-height: 1.2;
 }
 
 .aca-heading p {
   margin: 0;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 14px;
   max-width: 650px;
 }
@@ -64,10 +64,10 @@
   gap: 6px;
   min-height: 34px;
   padding: 0 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #465364;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -76,9 +76,9 @@
 }
 
 .aca-btn-back:hover {
-  background: #f5f7fa;
-  border-color: #b7d9f2;
-  color: #0078d4;
+  background: var(--cc-surface-muted);
+  border-color: var(--cc-primary-soft);
+  color: var(--cc-primary);
 }
 
 .aca-btn-excel {
@@ -115,7 +115,7 @@
   justify-content: center;
   gap: 14px;
   min-height: 360px;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 14px;
   font-weight: 600;
 }
@@ -124,7 +124,7 @@
   width: 36px;
   height: 36px;
   border: 3px solid rgba(0, 120, 212, 0.15);
-  border-top-color: #0078d4;
+  border-top-color: var(--cc-primary);
   border-radius: 50%;
   animation: acaSpin 0.8s linear infinite;
 }
@@ -141,9 +141,9 @@
 
 /* ── Academic & College Filter Card ──────────────────────── */
 .aca-filter-card {
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   padding: 16px 18px;
   margin-bottom: 18px;
@@ -163,11 +163,11 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
 }
 
 .aca-filter-title svg {
-  color: #0078d4;
+  color: var(--cc-primary);
 }
 
 .aca-filter-badge-active {
@@ -175,8 +175,8 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: 4px;
-  background: #e6f2fb;
-  color: #005a9e;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -188,10 +188,10 @@
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #f5f7fa;
-  color: #465364;
+  background: var(--cc-surface-muted);
+  color: var(--cc-muted);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -240,7 +240,7 @@
   gap: 6px;
   font-size: 11px;
   font-weight: 700;
-  color: #465364;
+  color: var(--cc-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -249,7 +249,7 @@
 }
 
 .aca-filter-group label svg {
-  color: #0078d4;
+  color: var(--cc-primary);
 }
 
 .aca-filter-group select,
@@ -257,10 +257,10 @@
   width: 100%;
   min-height: 36px;
   padding: 0 10px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #172033;
+  background: var(--cc-surface);
+  color: var(--cc-text);
   font-size: 12px;
   font-weight: 500;
   outline: none;
@@ -274,7 +274,7 @@
 
 .aca-filter-group select:focus,
 .aca-filter-group input[type="date"]:focus {
-  border-color: #0078d4;
+  border-color: var(--cc-primary);
   box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.15);
 }
 
@@ -290,7 +290,7 @@
 .aca-preset-label {
   font-size: 11px;
   font-weight: 700;
-  color: #697687;
+  color: var(--cc-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-right: 4px;
@@ -300,54 +300,54 @@
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 600;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #465364;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .aca-preset-btn:hover {
   background: #f0f7fd;
-  color: #0078d4;
-  border-color: #b7d9f2;
+  color: var(--cc-primary);
+  border-color: var(--cc-primary-soft);
 }
 
 .aca-preset-btn.active {
-  background: #0078d4;
+  background: var(--cc-primary);
   color: #ffffff;
-  border-color: #0078d4;
+  border-color: var(--cc-primary);
   font-weight: 700;
 }
 
 [data-theme-mode="dark"] .aca-filter-group input[type="date"] {
   background: #111a2e;
   border-color: #2b3952;
-  color: #f1f5f9;
+  color: var(--cc-text);
   color-scheme: dark;
 }
 
 [data-theme-mode="dark"] .aca-preset-label {
-  color: #94a3b8;
+  color: var(--cc-muted);
 }
 
 [data-theme-mode="dark"] .aca-preset-btn {
   background: #111a2e;
   border-color: #2b3952;
-  color: #94a3b8;
+  color: var(--cc-muted);
 }
 
 [data-theme-mode="dark"] .aca-preset-btn:hover {
   background: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
-  border-color: #38bdf8;
+  color: var(--cc-primary);
+  border-color: var(--cc-primary);
 }
 
 [data-theme-mode="dark"] .aca-preset-btn.active {
-  background: #0078d4;
+  background: var(--cc-primary);
   color: #ffffff;
-  border-color: #38bdf8;
+  border-color: var(--cc-primary);
 }
 
 .aca-active-chips {
@@ -362,7 +362,7 @@
 
 .aca-chips-label {
   font-size: 11px;
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-weight: 600;
 }
 
@@ -372,9 +372,9 @@
   gap: 6px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #e6f2fb;
-  border: 1px solid #b7d9f2;
-  color: #005a9e;
+  background: var(--cc-primary-soft);
+  border: 1px solid var(--cc-primary-soft);
+  color: var(--cc-primary-dark);
   font-size: 11px;
   font-weight: 600;
 }
@@ -382,7 +382,7 @@
 .aca-chip button {
   border: none;
   background: transparent;
-  color: #005a9e;
+  color: var(--cc-primary-dark);
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
@@ -397,7 +397,7 @@
 .aca-chip-count {
   margin-left: auto;
   font-size: 11px;
-  color: #697687;
+  color: var(--cc-muted);
 }
 
 /* ── Stat Grid (Matching Profile.css & ExamAnalytics.css) ── */
@@ -413,31 +413,31 @@
   grid-template-columns: 28px 1fr;
   column-gap: 8px;
   padding: 12px 14px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
 }
 
 .aca-stat-card .aca-stat-icon {
   grid-row: span 3;
   margin-top: 2px;
-  color: #0078d4;
+  color: var(--cc-primary);
   font-size: 20px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
 }
 
-.aca-stat-card.cyan .aca-stat-icon { color: #0284c7; }
+.aca-stat-card.cyan .aca-stat-icon { color: var(--cc-primary); }
 .aca-stat-card.green .aca-stat-icon { color: #15803d; }
 .aca-stat-card.red .aca-stat-icon { color: #b91c1c; }
 .aca-stat-card.orange .aca-stat-icon { color: #b45309; }
 .aca-stat-card.purple .aca-stat-icon { color: #7c3aed; }
-.aca-stat-card.blue .aca-stat-icon { color: #0078d4; }
+.aca-stat-card.blue .aca-stat-icon { color: var(--cc-primary); }
 
 .aca-stat-card small {
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -446,23 +446,23 @@
 }
 
 .aca-stat-card strong {
-  color: #172033;
+  color: var(--cc-text);
   font-size: 22px;
   line-height: 1.15;
   font-weight: 700;
 }
 
 .aca-stat-card span {
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-size: 11px;
   white-space: nowrap;
 }
 
 /* ── Standard Code Campus Card ───────────────────────────── */
 .aca-card {
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.07);
   overflow: hidden;
   margin-bottom: 18px;
@@ -473,7 +473,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  border-bottom: 1px solid #e6e9ed;
+  border-bottom: 1px solid var(--cc-border);
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -482,14 +482,14 @@
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .aca-card-header span {
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-size: 11px;
 }
 
@@ -501,10 +501,10 @@
 .aca-tab-group {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
   overflow: hidden;
-  background: #f5f7fa;
+  background: var(--cc-surface-muted);
 }
 
 .aca-tab-btn {
@@ -514,7 +514,7 @@
   padding: 6px 12px;
   border: none;
   background: transparent;
-  color: #465364;
+  color: var(--cc-muted);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -522,7 +522,7 @@
 }
 
 .aca-tab-btn.active {
-  background: #0078d4;
+  background: var(--cc-primary);
   color: #fff;
 }
 
@@ -537,7 +537,7 @@
 }
 
 .aca-cohort-cards-sidebar {
-  border-left: 1px solid #e6e9ed;
+  border-left: 1px solid var(--cc-border);
   padding: 14px 16px;
   background: #fcfdfe;
   display: flex;
@@ -550,7 +550,7 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 10px;
@@ -573,27 +573,27 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid #e6e9ed;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--cc-surface);
   transition: transform 0.1s ease;
 }
 
 .aca-cohort-mini-item:hover {
   transform: translateY(-1px);
-  border-color: #b7d9f2;
+  border-color: var(--cc-primary-soft);
 }
 
 .aca-cohort-badge-rank {
   font-size: 11px;
   font-weight: 800;
   width: 22px;
-  color: #0078d4;
+  color: var(--cc-primary);
   flex-shrink: 0;
 }
 
 .aca-cohort-badge-rank.rank-1 { color: #b45309; }
-.aca-cohort-badge-rank.rank-2 { color: #475569; }
+.aca-cohort-badge-rank.rank-2 { color: var(--cc-muted); }
 .aca-cohort-badge-rank.rank-3 { color: #c2410c; }
 
 .aca-cohort-mini-details {
@@ -606,7 +606,7 @@
 .aca-cohort-mini-name {
   font-size: 12px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -614,7 +614,7 @@
 
 .aca-cohort-mini-sub {
   font-size: 10px;
-  color: #7a8694;
+  color: var(--cc-text-soft);
 }
 
 /* ── Difficulty Breakdown Card ───────────────────────────── */
@@ -631,9 +631,9 @@
 
 .aca-diff-box {
   padding: 12px 14px;
-  border: 1px solid #e6e9ed;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #f5f7fa;
+  background: var(--cc-surface-muted);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -662,7 +662,7 @@
 .aca-diff-slash {
   font-size: 12px;
   font-weight: 500;
-  color: #7a8694;
+  color: var(--cc-text-soft);
 }
 
 .aca-progress-track {
@@ -680,7 +680,7 @@
 
 .aca-diff-pct {
   font-size: 11px;
-  color: #697687;
+  color: var(--cc-muted);
   font-weight: 600;
   text-align: right;
 }
@@ -719,7 +719,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-size: 13px;
   font-weight: 500;
 }
@@ -746,7 +746,7 @@
 .aca-problem-rank {
   font-size: 12px;
   font-weight: 800;
-  color: #0078d4;
+  color: var(--cc-primary);
   width: 26px;
   flex-shrink: 0;
 }
@@ -761,7 +761,7 @@
 .aca-problem-name {
   font-size: 13px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -769,7 +769,7 @@
 
 .aca-problem-sub {
   font-size: 11px;
-  color: #7a8694;
+  color: var(--cc-text-soft);
 }
 
 /* ── Table Card & Header ─────────────────────────────────── */
@@ -782,7 +782,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  border-bottom: 1px solid #e6e9ed;
+  border-bottom: 1px solid var(--cc-border);
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -791,14 +791,14 @@
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .aca-table-subtitle {
-  color: #7a8694;
+  color: var(--cc-text-soft);
   font-size: 11px;
 }
 
@@ -815,15 +815,15 @@
   gap: 8px;
   padding: 0 10px;
   min-height: 32px;
-  border: 1px solid #d6dbe1;
+  border: 1px solid var(--cc-border);
   border-radius: 4px;
-  background: #fff;
-  color: #697687;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
   transition: border-color 0.15s ease;
 }
 
 .aca-search-box:focus-within {
-  border-color: #0078d4;
+  border-color: var(--cc-primary);
 }
 
 .aca-search-box input {
@@ -831,17 +831,17 @@
   outline: none;
   background: transparent;
   font-size: 12px;
-  color: #172033;
+  color: var(--cc-text);
   width: 230px;
 }
 
 .aca-search-box input::placeholder {
-  color: #94a3b8;
+  color: var(--cc-text-soft);
 }
 
 .aca-table-count {
   font-size: 11px;
-  color: #7a8694;
+  color: var(--cc-text-soft);
   white-space: nowrap;
 }
 
@@ -857,13 +857,13 @@
 }
 
 .aca-table thead tr {
-  background: #f5f7fa;
-  border-bottom: 1px solid #d6dbe1;
+  background: var(--cc-surface-muted);
+  border-bottom: 1px solid var(--cc-border);
 }
 
 .aca-table th {
   padding: 11px 16px;
-  color: #697687;
+  color: var(--cc-muted);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -873,7 +873,7 @@
 .aca-table td {
   padding: 12px 16px;
   border-bottom: 1px solid #f0f2f4;
-  color: #172033;
+  color: var(--cc-text);
   font-size: 13px;
   vertical-align: middle;
 }
@@ -897,8 +897,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #e6f2fb;
-  color: #0078d4;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
   display: grid;
   place-items: center;
   font-size: 12px;
@@ -915,7 +915,7 @@
 .aca-user-name {
   font-size: 13px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -923,7 +923,7 @@
 
 .aca-user-email {
   font-size: 11px;
-  color: #7a8694;
+  color: var(--cc-text-soft);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -942,14 +942,14 @@
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: #172033;
+  color: var(--cc-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .aca-college-tag svg {
-  color: #0078d4;
+  color: var(--cc-primary);
   flex-shrink: 0;
 }
 
@@ -958,14 +958,14 @@
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #697687;
+  color: var(--cc-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .aca-degree-tag svg {
-  color: #7a8694;
+  color: var(--cc-text-soft);
   flex-shrink: 0;
 }
 
@@ -974,25 +974,25 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: 4px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  background: var(--cc-surface-muted);
+  border: 1px solid var(--cc-border);
+  color: var(--cc-muted);
   font-size: 11px;
   font-weight: 700;
 }
 
 .aca-sub-count {
   font-weight: 700;
-  color: #172033;
+  color: var(--cc-text);
 }
 
 .aca-sub-unit {
   font-size: 11px;
-  color: #7a8694;
+  color: var(--cc-text-soft);
 }
 
 .aca-muted-dash {
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   font-size: 12px;
 }
 
@@ -1015,9 +1015,9 @@
 }
 
 .aca-rank-pill.rank-2 {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #e2e8f0;
+  background: var(--cc-surface-muted);
+  color: var(--cc-muted);
+  border: 1px solid var(--cc-border);
 }
 
 .aca-rank-pill.rank-3 {
@@ -1028,7 +1028,7 @@
 
 .aca-rank-pill.rank-n {
   background: transparent;
-  color: #64748b;
+  color: var(--cc-muted);
 }
 
 .aca-badge-pass {
@@ -1069,7 +1069,7 @@
   }
   .aca-cohort-cards-sidebar {
     border-left: none;
-    border-top: 1px solid #e6e9ed;
+    border-top: 1px solid var(--cc-border);
   }
   .aca-charts-grid-three {
     grid-template-columns: 1fr;
@@ -1113,8 +1113,8 @@
    Dark Mode Overrides (Aligned to [data-theme-mode="dark"])
    ============================================================ */
 [data-theme-mode="dark"] .aca-shell {
-  background: var(--cc-background, #0f172a) !important;
-  color: var(--cc-text, #f8fafc) !important;
+  background: var(--cc-background, var(--cc-background)) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
 }
 
 [data-theme-mode="dark"] .aca-heading h1,
@@ -1130,7 +1130,7 @@
 [data-theme-mode="dark"] .aca-cohort-mini-name,
 [data-theme-mode="dark"] .aca-college-tag,
 [data-theme-mode="dark"] .aca-loading-wrap {
-  color: var(--cc-text, #f8fafc) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
 }
 
 [data-theme-mode="dark"] .aca-heading p,
@@ -1152,58 +1152,58 @@
 [data-theme-mode="dark"] .aca-chip-count,
 [data-theme-mode="dark"] .aca-cohort-mini-sub,
 [data-theme-mode="dark"] .aca-degree-tag {
-  color: var(--cc-muted, #c0cad6) !important;
+  color: var(--cc-muted, var(--cc-muted)) !important;
 }
 
 [data-theme-mode="dark"] .aca-stat-card,
 [data-theme-mode="dark"] .aca-card,
 [data-theme-mode="dark"] .aca-filter-card {
-  background: var(--cc-surface, #1e293b) !important;
-  border-color: var(--cc-border, #334155) !important;
-  color: var(--cc-text, #f8fafc) !important;
+  background: var(--cc-surface, var(--cc-surface)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
   box-shadow: var(--cc-shadow-sm) !important;
 }
 
 [data-theme-mode="dark"] .aca-card-header,
 [data-theme-mode="dark"] .aca-table-header,
 [data-theme-mode="dark"] .aca-cohort-cards-sidebar {
-  border-color: var(--cc-border, #334155) !important;
-  background: var(--cc-surface, #1e293b) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
+  background: var(--cc-surface, var(--cc-surface)) !important;
 }
 
 [data-theme-mode="dark"] .aca-filter-group select {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
-  color: var(--cc-text, #f8fafc) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
 }
 
 [data-theme-mode="dark"] .aca-active-chips {
-  border-color: var(--cc-border, #334155) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-chip {
   background: rgba(80, 181, 242, 0.15) !important;
-  color: var(--cc-primary, #50b5f2) !important;
+  color: var(--cc-primary, var(--cc-primary)) !important;
   border-color: rgba(80, 181, 242, 0.3) !important;
 }
 
 [data-theme-mode="dark"] .aca-chip button {
-  color: var(--cc-primary, #50b5f2) !important;
+  color: var(--cc-primary, var(--cc-primary)) !important;
 }
 
 [data-theme-mode="dark"] .aca-reset-btn {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
-  color: var(--cc-text, #f8fafc) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
 }
 
 [data-theme-mode="dark"] .aca-tab-group {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-tab-btn {
-  color: var(--cc-muted, #c0cad6) !important;
+  color: var(--cc-muted, var(--cc-muted)) !important;
 }
 
 [data-theme-mode="dark"] .aca-tab-btn.active {
@@ -1212,13 +1212,13 @@
 }
 
 [data-theme-mode="dark"] .aca-cohort-mini-item {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-diff-box {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-progress-track {
@@ -1226,15 +1226,15 @@
 }
 
 [data-theme-mode="dark"] .aca-btn-back {
-  background: var(--cc-surface-muted, #172033) !important;
-  color: var(--cc-text, #f8fafc) !important;
-  border-color: var(--cc-border, #334155) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-btn-back:hover {
-  background: var(--cc-primary-soft, #123b59) !important;
+  background: var(--cc-primary-soft, var(--cc-primary-soft)) !important;
   border-color: var(--cc-primary, #50b5f2) !important;
-  color: var(--cc-primary, #50b5f2) !important;
+  color: var(--cc-primary, var(--cc-primary)) !important;
 }
 
 [data-theme-mode="dark"] .aca-btn-excel {
@@ -1249,12 +1249,12 @@
 }
 
 [data-theme-mode="dark"] .aca-table thead tr {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-table td {
-  border-color: var(--cc-border, #334155) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-table tbody tr:hover {
@@ -1262,32 +1262,32 @@
 }
 
 [data-theme-mode="dark"] .aca-search-box {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
-  color: var(--cc-text, #f8fafc) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
 }
 
 [data-theme-mode="dark"] .aca-search-box input {
-  color: var(--cc-text, #f8fafc) !important;
+  color: var(--cc-text, var(--cc-text)) !important;
 }
 
 [data-theme-mode="dark"] .aca-search-box input::placeholder {
-  color: var(--cc-muted, #c0cad6) !important;
+  color: var(--cc-muted, var(--cc-muted)) !important;
 }
 
 [data-theme-mode="dark"] .aca-user-avatar {
-  background: var(--cc-primary-soft, #123b59) !important;
-  color: var(--cc-primary, #50b5f2) !important;
+  background: var(--cc-primary-soft, var(--cc-primary-soft)) !important;
+  color: var(--cc-primary, var(--cc-primary)) !important;
 }
 
 [data-theme-mode="dark"] .aca-batch-pill {
-  background: var(--cc-surface-muted, #172033) !important;
-  border-color: var(--cc-border, #334155) !important;
-  color: var(--cc-muted, #c0cad6) !important;
+  background: var(--cc-surface-muted, var(--cc-surface-muted)) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
+  color: var(--cc-muted, var(--cc-muted)) !important;
 }
 
 [data-theme-mode="dark"] .aca-problem-row {
-  border-color: var(--cc-border, #334155) !important;
+  border-color: var(--cc-border, var(--cc-border)) !important;
 }
 
 [data-theme-mode="dark"] .aca-badge-pass {
@@ -1310,7 +1310,7 @@
 
 [data-theme-mode="dark"] .aca-rank-pill.rank-2 {
   background: rgba(148, 163, 184, 0.2) !important;
-  color: #cbd5e1 !important;
+  color: var(--cc-muted) !important;
   border-color: rgba(148, 163, 184, 0.35) !important;
 }
 
@@ -1321,5 +1321,5 @@
 }
 
 [data-theme-mode="dark"] .aca-rank-pill.rank-n {
-  color: var(--cc-muted, #c0cad6) !important;
+  color: var(--cc-muted, var(--cc-muted)) !important;
 }

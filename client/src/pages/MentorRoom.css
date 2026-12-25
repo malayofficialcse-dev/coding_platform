@@ -38,15 +38,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--cc-background, #f3f6f8);
+  background: var(--cc-background, var(--cc-background));
   font-family: var(--cc-font-sans, "Segoe UI", Inter, sans-serif);
 }
 
 .mr-loading-card {
   text-align: center;
   padding: 48px 40px;
-  background: #ffffff;
-  border: 1px solid var(--cc-border, #d6dbe1);
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border, var(--cc-border));
   border-radius: 16px;
   max-width: 400px;
   box-shadow: 0 4px 20px rgba(27, 45, 66, 0.08);
@@ -55,8 +55,8 @@
 .mr-loading-spinner {
   width: 44px;
   height: 44px;
-  border: 3px solid #e2e8f0;
-  border-top-color: var(--cc-primary, #0078d4);
+  border: 3px solid var(--cc-border);
+  border-top-color: var(--cc-primary, var(--cc-primary));
   border-radius: 50%;
   animation: mr-spin 0.8s linear infinite;
   margin: 0 auto 20px;
@@ -69,13 +69,13 @@
 .mr-loading-card h2 {
   font-size: 19px;
   font-weight: 700;
-  color: var(--cc-text, #172033);
+  color: var(--cc-text, var(--cc-text));
   margin: 0 0 8px;
 }
 
 .mr-loading-card p {
   font-size: 13px;
-  color: var(--cc-muted, #5f6b7a);
+  color: var(--cc-muted, var(--cc-muted));
   margin: 0;
 }
 
@@ -468,7 +468,7 @@
 
 .mr-no-video-inner p {
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   margin: 0 0 24px;
   max-width: 360px;
 }
@@ -645,7 +645,7 @@
 }
 
 .mr-msg-avatar--q {
-  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  background: linear-gradient(135deg, var(--cc-primary), #38bdf8);
 }
 
 .mr-msg-header strong {
@@ -922,9 +922,9 @@
 }
 
 .mr-role-tag--student {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: var(--cc-surface-muted);
+  color: var(--cc-muted);
+  border: 1px solid var(--cc-border-strong);
 }
 
 /* ── Mentor Studio Card (When Host has not started streaming yet) ─ */
@@ -964,7 +964,7 @@
 
 .mr-studio-card p {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   margin: 0 0 24px;
   line-height: 1.5;
 }
@@ -1015,7 +1015,7 @@
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 11px;
-  color: #64748b;
+  color: var(--cc-muted);
 }
 
 /* ── Attendee Live Viewing Stage ───────────────────────────── */
@@ -1034,7 +1034,7 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0284c7, #6366f1);
+  background: linear-gradient(135deg, var(--cc-primary), #6366f1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1061,7 +1061,7 @@
 
 .mr-attendee-card p {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--cc-text-soft);
   line-height: 1.6;
   margin: 0 0 20px;
 }
