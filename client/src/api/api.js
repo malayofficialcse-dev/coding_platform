@@ -24,7 +24,7 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = getAccessToken();
-  if (token) {
+  if (token && !config.skipAccessToken) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -88,7 +88,7 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const request = error.config;
-    const isAuthEndpoint = /\/auth\/(login|register|refresh|logout)(?:\?|$)/.test(request?.url || "");
+    const isAuthEndpoint = /\/auth\/(login|register|refresh|logout|supabase)(?:\/|\?|$)/.test(request?.url || "");
 
     // 1. Automatic retry for cold-starting Render services (502, 503, 504, timeout)
     const isIdempotent = (request?.method || "get").toLowerCase() === "get";

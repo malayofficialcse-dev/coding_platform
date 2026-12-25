@@ -14,6 +14,7 @@ import {
   handleGitHubCallback,
 } from "../controllers/oauth.controller.js";
 import { protect } from "../middleware/auth.middleware.js";
+import { exchangeSupabaseSession, supabaseAuthRequest } from "../controllers/supabase.controller.js";
 
 dotenv.config({
   path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../.env"),
@@ -42,6 +43,9 @@ const upload = multer({ storage });
 router.post("/register", register);
 router.patch("/internal/users/:id/role", setApprovedMentorRole);
 router.post("/login", login);
+// Supabase Auth actions (password, signup, OTP, recovery, MFA, OAuth, session updates).
+router.post("/supabase", supabaseAuthRequest);
+router.post("/supabase/exchange", exchangeSupabaseSession);
 router.post("/refresh", refreshSession);
 router.post("/logout", logout);
 router.post("/logout-all", protect, logoutAll);

@@ -15,7 +15,7 @@ import { errorHandler, notFound } from "./middleware/error.middleware.js";
 import { validateAuthConfiguration } from "./controllers/auth.controller.js";
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5012;
 const allowedOrigins = new Set([
   "http://localhost:3000",
   "http://localhost:5173",

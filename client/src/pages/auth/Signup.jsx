@@ -5,6 +5,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import AuthLayout from "./AuthLayout";
 import OAuthButtons from "./OAuthButtons";
+import { exchangeSupabaseSession, supabaseAuth } from "../../api/supabaseAuth";
 
 export default function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "", college: "", degree: "", accountType: "student", expertise: "", experienceYears: 0, bio: "" });
@@ -19,10 +20,20 @@ export default function Signup() {
     setLoading(true);
     try {
       const { accountType, expertise, experienceYears, bio, ...account } = form;
-      const authResponse = await api.post("/auth/register", account);
-
-      if (!authResponse.data.accessToken || !authResponse.data.user) throw new Error("Signup did not return an account session.");
-      const loggedIn = await login(authResponse.data.accessToken, authResponse.data.user);
+      const signupResponse = await supabaseAuth("signup", {
+        email: account.email,
+        password: account.password,
+        name: account.name,
+        redirectTo: `${window.location.origin}/oauth-callback`,
+        data: { college: account.college, degree: account.degree },
+      });
+      if (!signupResponse?.access_token) {
+        toast.success("Account created. Check your email to confirm the address, then sign in.");
+        navigate("/login");
+        return;
+      }
+      const authResponse = await exchangeSupabaseSession(signupResponse);
+      const loggedIn = await login(authResponse.accessToken, authResponse.user);
       if (!loggedIn) return;
       if (accountType === "mentor") {
         try {

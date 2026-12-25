@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import api, { refreshSession, resetRefreshSessionState } from "../api/api";
 import { clearAccessToken, setAccessToken } from "../api/accessToken";
 import { initSocket, disconnectSocket } from "../socket";
+import { clearSupabaseSession, getSupabaseSession, supabaseAuth } from "../api/supabaseAuth";
 
 export const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
@@ -19,6 +20,12 @@ export function AuthProvider({ children }) {
     window.addEventListener("code-campus:session-refreshed", handleRefresh);
     let active = true;
     const checkAuth = async () => {
+      // A fresh signed-out browser has no refresh cookie to rotate. Avoid making
+      // a guaranteed 401 request on every visit to the public login/signup pages.
+      if (!localStorage.getItem("user")) {
+        if (active) setLoading(false);
+        return;
+      }
       try {
         const { accessToken, user: userData } = await refreshSession();
         if (!active) return;
@@ -56,12 +63,16 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
+    if (getSupabaseSession()?.access_token) {
+      try { await supabaseAuth("logout"); } catch (error) { console.error("Could not revoke the Supabase session:", error); }
+    }
     try {
       await api.post("/auth/logout");
     } catch (error) {
       console.error("Could not revoke the server session:", error);
     }
     clearAccessToken();
+    clearSupabaseSession();
     localStorage.removeItem("user");
     setUser(null);
     disconnectSocket();

@@ -11,6 +11,8 @@ const Dashboard      = lazy(() => import("./pages/Dashboard"));
 const Login          = lazy(() => import("./pages/auth/Login"));
 const Signup         = lazy(() => import("./pages/auth/Signup"));
 const OAuthCallback  = lazy(() => import("./pages/auth/OAuthCallback"));
+const Security       = lazy(() => import("./pages/auth/Security"));
+const ResetPassword  = lazy(() => import("./pages/auth/ResetPassword"));
 const Unauthorized   = lazy(() => import("./pages/auth/Unauthorized"));
 const Profile        = lazy(() => import("./pages/Profile"));
 const ExamList       = lazy(() => import("./pages/exams/ExamList"));
@@ -80,11 +82,13 @@ function App() {
               <Route path="/login"   element={<Login />} />
               <Route path="/signup"  element={<Signup />} />
               <Route path="/oauth-callback" element={<OAuthCallback />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/unauthorized" element={<PrivateRoute><Unauthorized /></PrivateRoute>} />
 
               {/* ── Authenticated ── */}
               <Route path="/notifications" element={<PrivateRoute><Notifications /></PrivateRoute>} />
               <Route path="/profile"       element={<PrivateRoute><Profile /></PrivateRoute>} />
+              <Route path="/account/security" element={<PrivateRoute><Security /></PrivateRoute>} />
               <Route path="/profile/:id"   element={<PrivateRoute><PostToProfile /></PrivateRoute>} />
               <Route path="/my-attempts"   element={<PrivateRoute><MyAttempts /></PrivateRoute>} />
               <Route path="/messages"      element={<PrivateRoute><ChatPage /></PrivateRoute>} />

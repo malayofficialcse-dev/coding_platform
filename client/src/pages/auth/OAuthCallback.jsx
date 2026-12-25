@@ -4,6 +4,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import api from "../../api/api";
 import { toast } from "react-toastify";
 import AuthLayout from "./AuthLayout";
+import { exchangeSupabaseSession, supabaseAuth } from "../../api/supabaseAuth";
 
 export default function OAuthCallback() {
   const [params] = useSearchParams();
@@ -15,15 +16,19 @@ export default function OAuthCallback() {
     let active = true;
 
     const completeOAuth = async () => {
-      const error = params.get("error");
+      const hash = new URLSearchParams(window.location.hash.slice(1));
+      const error = params.get("error_description") || params.get("error") || hash.get("error_description") || hash.get("error_code") || hash.get("error");
       if (error) {
-        toast.error(decodeURIComponent(error) || "Social sign-in was cancelled or failed.");
+        window.history.replaceState({}, document.title, window.location.pathname);
+        toast.error(error || "Social sign-in was cancelled or failed.");
         navigate("/login");
         return;
       }
 
       const token = params.get("token");
-      if (!token) {
+      const supabaseToken = hash.get("access_token");
+      const tokenHash = params.get("token_hash");
+      if (!token && !supabaseToken && !tokenHash) {
         toast.error("Authentication token was not returned.");
         navigate("/login");
         return;
@@ -38,6 +43,20 @@ export default function OAuthCallback() {
 
       try {
         setStatusMessage("Fetching user profile...");
+        if (supabaseToken || tokenHash) {
+          const session = supabaseToken ? {
+            access_token: supabaseToken,
+            refresh_token: hash.get("refresh_token"),
+            token_type: hash.get("token_type") || "bearer",
+            expires_in: Number(hash.get("expires_in")) || 3600,
+            expires_at: Math.floor(Date.now() / 1000) + (Number(hash.get("expires_in")) || 3600),
+          } : await supabaseAuth("verify-otp", { tokenHash, type: params.get("type") || "magiclink" }, null);
+          const exchanged = await exchangeSupabaseSession(session);
+          if (!active) return;
+          login(exchanged.accessToken, exchanged.user);
+          navigate("/");
+          return;
+        }
         // Fetch current authenticated user with the newly received token
         const res = await api.get("/auth/me", {
           headers: {

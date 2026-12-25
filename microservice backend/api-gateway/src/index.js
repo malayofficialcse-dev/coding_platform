@@ -14,6 +14,9 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+// Service-local settings (for example api-gateway/.env) override shared
+// backend defaults so local service URLs take effect when starting the gateway.
+dotenv.config({ path: path.resolve(__dirname, "../.env"), override: true });
 dotenv.config();
 
 const app = express();

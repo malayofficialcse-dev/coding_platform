@@ -1,16 +1,23 @@
 import React, { useState, useContext } from "react";
-import api from "../../api/api";
 import { AuthContext } from "../../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import AuthLayout from "./AuthLayout";
 import OAuthButtons from "./OAuthButtons";
+import { exchangeSupabaseSession, supabaseAuth } from "../../api/supabaseAuth";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [method, setMethod] = useState("password");
+  const [otpChannel, setOtpChannel] = useState("email");
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [mfaChallenge, setMfaChallenge] = useState(null);
+  const [mfaCode, setMfaCode] = useState("");
   const { login } = useContext(AuthContext);
   const nav = useNavigate();
 
@@ -18,7 +25,7 @@ export default function Login() {
     e.preventDefault();
     setErrorMessage("");
     
-    if (!email || !password) {
+    if (!mfaChallenge && ((method !== "otp" || otpChannel === "email") && !email || (method === "otp" && otpChannel === "phone" && !phone) || (method === "password" && !password) || (method === "otp" && otpSent && !otp))) {
       const message = "Please fill in all fields";
       setErrorMessage(message);
       toast.error(message);
@@ -27,11 +34,53 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const res = await api.post("/auth/login", { email, password });
-      login(res.data.accessToken, res.data.user);
+      if (method === "recover") {
+        await supabaseAuth("recover", { email, redirectTo: `${window.location.origin}/reset-password` });
+        toast.success("If the account exists, a password reset link has been sent.");
+        return;
+      }
+      if (method === "otp" && !otpSent) {
+        await supabaseAuth("otp", {
+          ...(otpChannel === "phone" ? { phone } : { email }),
+          createUser: false,
+          redirectTo: `${window.location.origin}/oauth-callback`,
+        });
+        setOtpSent(true);
+        toast.success("Check your email for a sign-in code or link.");
+        return;
+      }
+      let session;
+      if (mfaChallenge) {
+        session = await supabaseAuth("mfa-verify", { factorId: mfaChallenge.factorId, challengeId: mfaChallenge.challengeId, code: mfaCode });
+      } else {
+        if (method === "otp") {
+          session = await supabaseAuth("verify-otp", { ...(otpChannel === "phone" ? { phone, type: "sms" } : { email, type: "email" }), token: otp });
+        } else {
+          try {
+            session = await supabaseAuth("password", { email, password });
+          } catch (passwordError) {
+            if (passwordError.response?.status !== 400) throw passwordError;
+            session = await supabaseAuth("legacy-password", { email, password });
+            toast.success("Your existing account was migrated to Supabase Auth.");
+          }
+        }
+        if (session?.access_token) {
+          const factorResult = await supabaseAuth("mfa-list", {}, session);
+          const factor = (factorResult?.totp || []).find((item) => item.status === "verified") || (factorResult?.phone || []).find((item) => item.status === "verified");
+          if (factor) {
+            const challenge = await supabaseAuth("mfa-challenge", { factorId: factor.id }, session);
+            setMfaChallenge({ factorId: factor.id, challengeId: challenge.id });
+            toast.info("Enter your second factor code to finish signing in.");
+            return;
+          }
+        }
+      }
+      if (!session?.access_token) throw new Error("No session was returned. Confirm your email if required, then sign in.");
+      const res = await exchangeSupabaseSession(session);
+      login(res.accessToken, res.user);
       toast.success("Login successful!");
 
-      const role = res.data.user?.role;
+      const role = res.user?.role;
       if (role === "super_admin") {
         nav("/admin/rbac");
       } else if (role === "admin") {
@@ -65,7 +114,7 @@ export default function Login() {
 
         <form onSubmit={submit}>
           {errorMessage && <div className="alert alert-danger" role="alert">{errorMessage}</div>}
-          <div className="mb-3">
+          {method !== "otp" || otpChannel === "email" ? <div className="mb-3">
             <label className="form-label" htmlFor="login-email">Email address</label>
             <input
               id="login-email"
@@ -80,8 +129,15 @@ export default function Login() {
               autoComplete="email"
               required
             />
+          </div> : <div className="mb-3"><label className="form-label" htmlFor="login-phone">Phone number</label><input id="login-phone" type="tel" className="form-control" placeholder="+1 555 555 0100" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /></div>}
+          <div className="d-flex gap-2 mb-3" role="group" aria-label="Sign-in method">
+            <button type="button" className={`btn btn-sm ${method === "password" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => { setMethod("password"); setOtpChannel("email"); setOtpSent(false); }}>Password</button>
+            <button type="button" className={`btn btn-sm ${method === "otp" && otpChannel === "email" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => { setMethod("otp"); setOtpChannel("email"); setOtpSent(false); }}>Email code</button>
+            <button type="button" className={`btn btn-sm ${method === "otp" && otpChannel === "phone" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => { setMethod("otp"); setOtpChannel("phone"); setOtpSent(false); }}>SMS code</button>
+            <button type="button" className={`btn btn-sm ${method === "recover" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => setMethod("recover")}>Reset password</button>
           </div>
-          <div className="mb-3">
+          {mfaChallenge && <div className="mb-3"><label className="form-label" htmlFor="login-mfa">Authenticator or SMS code</label><input id="login-mfa" className="form-control" inputMode="numeric" autoComplete="one-time-code" value={mfaCode} onChange={(event) => setMfaCode(event.target.value)} required /></div>}
+          {!mfaChallenge && method === "password" && <div className="mb-3">
             <label className="form-label" htmlFor="login-password">Password</label>
             <input
               id="login-password"
@@ -96,9 +152,10 @@ export default function Login() {
               autoComplete="current-password"
               required
             />
-          </div>
+          </div>}
+          {!mfaChallenge && method === "otp" && otpSent && <div className="mb-3"><label className="form-label" htmlFor="login-otp">{otpChannel === "phone" ? "SMS" : "Email"} verification code</label><input id="login-otp" className="form-control" inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(event) => setOtp(event.target.value)} required /></div>}
           <button type="submit" className="btn cc-auth-submit w-100" disabled={loading}>
-            {loading ? "Logging in..." : "Sign in"}
+            {loading ? "Please wait..." : mfaChallenge ? "Verify second factor" : method === "recover" ? "Send reset link" : method === "otp" && !otpSent ? `Send ${otpChannel === "phone" ? "SMS" : "email"} code` : method === "otp" ? "Verify and sign in" : "Sign in"}
           </button>
         </form>
 

@@ -1,10 +1,9 @@
 import React from "react";
-import { getOAuthUrl } from "../../api/api";
+import { beginSupabaseOAuth } from "../../api/supabaseAuth";
 
 export default function OAuthButtons({ actionText = "Sign in" }) {
   const handleOAuthClick = (provider) => {
-    // Navigate directly to the backend OAuth initiation endpoint via the API Gateway
-    window.location.href = getOAuthUrl(provider);
+    beginSupabaseOAuth(provider).catch(() => window.alert("Supabase OAuth is unavailable. Check the auth service configuration."));
   };
 
   return (
