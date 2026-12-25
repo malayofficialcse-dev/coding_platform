@@ -10,6 +10,7 @@ const SERVICE_CONFIG = Object.freeze({
   chat: { env: "CHAT_SERVICE_URL", legacyProductionEnv: "Chat_Service", localUrl: "http://localhost:5009" },
   mentor: { env: "MENTOR_SERVICE_URL", legacyProductionEnv: "Mentor_Service", localUrl: "http://localhost:5010" },
   ai: { env: "AI_SERVICE_URL", legacyProductionEnv: "Ai_service", localUrl: "http://localhost:5011" },
+  payment: { env: "PAYMENT_SERVICE_URL", legacyProductionEnv: "Payment_Service", localUrl: "http://localhost:5013" },
 });
 
 const isProduction = () =>

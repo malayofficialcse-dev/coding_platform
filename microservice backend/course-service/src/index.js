@@ -6,6 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import courseRoutes from "./routes/course.routes.js";
 import { connectDB } from "./config/db.js";
+import { startCourseGrpcServer } from "./grpc/server.js";
 import { errorHandler, notFound } from "./middleware/error.middleware.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,7 @@ app.use(notFound);
 app.use(errorHandler);
 
 connectDB().then(() => {
+  startCourseGrpcServer();
   app.listen(PORT, () => {
     console.log(`[Course Service] Running on port ${PORT}`);
   });

@@ -6,6 +6,7 @@ export default function AddCourse() {
   const [form, setForm] = useState({
     title: "",
     description: "",
+    price: 0,
   });
   const [imageFile, setImageFile] = useState(null);
   const nav = useNavigate();
@@ -19,6 +20,7 @@ export default function AddCourse() {
     const data = new FormData();
     data.append("title", form.title);
     data.append("description", form.description);
+    data.append("price", String(Math.max(0, Number(form.price) || 0)));
     if (imageFile) data.append("image", imageFile);
     try {
       await api.post("/courses", data);
@@ -48,6 +50,18 @@ export default function AddCourse() {
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             required
+          />
+        </div>
+        <div className="mb-3">
+          <label className="form-label">Course Price (INR, 0 = Free):</label>
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            className="form-control"
+            placeholder="0"
+            value={form.price}
+            onChange={(e) => setForm({ ...form, price: e.target.value })}
           />
         </div>
         <div className="mb-3">

@@ -363,6 +363,13 @@ export default function CourseList() {
                       <span className="d-inline-flex align-items-center gap-1">
                         <FaClock /> 90 Days Standard
                       </span>
+                      <span>•</span>
+                      <span
+                        className="d-inline-flex align-items-center gap-1 fw-bold"
+                        style={{ color: Number(course.price || 0) > 0 ? "var(--cc-primary)" : "var(--cc-success)" }}
+                      >
+                        {Number(course.price || 0) > 0 ? `₹${Number(course.price).toFixed(0)}` : "Free"}
+                      </span>
                     </div>
 
                     {/* Progress bar for enrolled learners */}
@@ -400,7 +407,7 @@ export default function CourseList() {
                       ) : (
                         <>
                           <Link to={`/enroll/${course._id}`} className="cc-course-primary-btn">
-                            Enroll Now
+                            {Number(course.price || 0) > 0 ? `Buy • ₹${Number(course.price).toFixed(0)}` : "Enroll Now"}
                           </Link>
                           <Link to={`/courses/${course._id}`} className="cc-course-secondary-btn">
                             Preview

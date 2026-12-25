@@ -25,6 +25,8 @@ const courseSchema = new mongoose.Schema(
     title: { type: String, required: true },
     description: { type: String, default: "" },
     image: { type: String, default: "" },
+    price: { type: Number, default: 0, min: 0 },
+    currency: { type: String, default: "INR" },
     topics: [topicSchema],
   },
   { timestamps: true }

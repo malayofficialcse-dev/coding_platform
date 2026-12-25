@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package codecampus.billing;
+
+// Hosted by course-service (default port 50051)
+// Called by payment-service via gRPC for checkout lookup & post-payment enrollment.
+service CourseEnrollmentGrpcService {
+  rpc GetCourseForCheckout (GetCourseRequest) returns (CourseInfoResponse);
+  rpc EnrollAfterPayment (EnrollAfterPaymentRequest) returns (EnrollAfterPaymentResponse);
+}
+
+// Hosted by payment-service (default port 50052)
+// Called by other microservices (e.g. course-service, ai-service, notification-service) via gRPC.
+service PaymentGrpcService {
+  rpc GetBillByNumber (GetBillRequest) returns (BillResponse);
+  rpc GetUserPayments (GetUserPaymentsRequest) returns (PaymentListResponse);
+}
+
+message GetCourseRequest {
+  string courseId = 1;
+}
+
+message CourseInfoResponse {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string image = 4;
+  double price = 5;
+  string currency = 6;
+  int32 topicsCount = 7;
+  bool found = 8;
+  string error = 9;
+}
+
+message EnrollAfterPaymentRequest {
+  string userId = 1;
+  string courseId = 2;
+  int32 accessDays = 3;
+  string enrollmentNumber = 4;
+  string billNumber = 5;
+  string paymentId = 6;
+}
+
+message EnrollAfterPaymentResponse {
+  bool success = 1;
+  string enrollmentId = 2;
+  string enrollmentNumber = 3;
+  string expiresAt = 4;
+  string message = 5;
+  string error = 6;
+}
+
+message GetBillRequest {
+  string billNumber = 1;
+}
+
+message GetUserPaymentsRequest {
+  string userId = 1;
+}
+
+message BillResponse {
+  bool found = 1;
+  string id = 2;
+  string billNumber = 3;
+  string userId = 4;
+  string studentName = 5;
+  string studentEmail = 6;
+  string courseId = 7;
+  string courseTitle = 8;
+  double subtotal = 9;
+  double gstAmount = 10;
+  double totalAmount = 11;
+  string currency = 12;
+  string status = 13;
+  string razorpayOrderId = 14;
+  string razorpayPaymentId = 15;
+  string enrollmentNumber = 16;
+  string paidAt = 17;
+}
+
+message PaymentListResponse {
+  repeated BillResponse payments = 1;
+}

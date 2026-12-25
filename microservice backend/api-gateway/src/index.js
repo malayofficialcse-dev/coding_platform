@@ -14,9 +14,6 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-// Service-local settings (for example api-gateway/.env) override shared
-// backend defaults so local service URLs take effect when starting the gateway.
-dotenv.config({ path: path.resolve(__dirname, "../.env"), override: true });
 dotenv.config();
 
 const app = express();
@@ -266,8 +263,8 @@ app.use("/api/admin/exams", createServiceProxy(SERVICES.exam));
 app.use("/v1/admin/exams", createServiceProxy(SERVICES.exam));
 app.use("/api/courses", createServiceProxy(SERVICES.course));
 app.use("/v1/courses", createServiceProxy(SERVICES.course));
-app.use("/api/enrollments", createServiceProxy(SERVICES.enrollment));
-app.use("/v1/enrollments", createServiceProxy(SERVICES.enrollment));
+app.use("/api/enrollments", createServiceProxy(SERVICES.course));
+app.use("/v1/enrollments", createServiceProxy(SERVICES.course));
 app.use("/api/coding", createServiceProxy(SERVICES.coding));
 app.use("/v1/coding", createServiceProxy(SERVICES.coding));
 app.use("/api/notifications", createServiceProxy(SERVICES.notification));
@@ -278,6 +275,10 @@ app.use("/v1/messages", createServiceProxy(SERVICES.chat));
 // AI Service — RAG Chatbot
 app.use("/api/ai", createServiceProxy(SERVICES.ai));
 app.use("/v1/ai", createServiceProxy(SERVICES.ai));
+
+// Payment Service — NestJS + Razorpay + Sequential Billing + SSE Stream
+app.use("/api/payments", createServiceProxy(SERVICES.payment));
+app.use("/v1/payments", createServiceProxy(SERVICES.payment));
 
 // 7. WebSocket Proxy for Socket.IO (/socket.io) to Chat/Socket Service
 const wsProxy = createProxyMiddleware({
@@ -326,7 +327,7 @@ app.use((req, res) => {
 const server = app.listen(PORT, () => {
   console.log(`=================================================`);
   console.log(` 🚀 Code Campus API Gateway running on port ${PORT}`);
-  console.log(` 🔀 Forwarding requests to 11 microservices`);
+  console.log(` 🔀 Forwarding requests to 10 microservices`);
   console.log(`=================================================`);
 });
 
@@ -380,9 +381,9 @@ if (isProduction) {
   console.log("[Gateway Pinger] Keep-alive enabled — retrying unavailable services every 30s");
 }
 
-    // Support WebSocket Upgrade on HTTP Server
-    server.on("upgrade", (req, socket, head) => {
-      if (req.url?.startsWith("/mentor-socket.io")) return mentorWsProxy.upgrade(req, socket, head);
-      if (req.url?.startsWith("/socket.io")) return wsProxy.upgrade(req, socket, head);
-      socket.destroy();
-    });
+// Support WebSocket Upgrade on HTTP Server
+server.on("upgrade", (req, socket, head) => {
+  if (req.url?.startsWith("/mentor-socket.io")) return mentorWsProxy.upgrade(req, socket, head);
+  if (req.url?.startsWith("/socket.io")) return wsProxy.upgrade(req, socket, head);
+  socket.destroy();
+});

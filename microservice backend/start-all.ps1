@@ -15,7 +15,8 @@ $services = @(
   @{ Name = "Notif-Service";  Dir = "notification-service"; Port = 5008; Tag = "[NOTIF]  " },
   @{ Name = "Chat-Service";   Dir = "chat-service";         Port = 5009; Tag = "[CHAT]   " },
   @{ Name = "Mentor-Service"; Dir = "mentor-service";       Port = 5010; Tag = "[MENTOR] " },
-  @{ Name = "AI-Service";     Dir = "..\ai-service";        Port = 5011; Tag = "[AI]     "; Command = "python -m uvicorn src.main:app --host 0.0.0.0 --port 5011 --reload" }
+  @{ Name = "AI-Service";     Dir = "..\ai-service";        Port = 5011; Tag = "[AI]     "; Command = "python -m uvicorn src.main:app --host 0.0.0.0 --port 5011 --reload" },
+  @{ Name = "Payment-Svc";    Dir = "payment-service";      Port = 5013; Tag = "[PAY]    "; Command = "npm run start:dev" }
 )
 
 # ── Helpers ──────────────────────────────────────────────

@@ -46,16 +46,20 @@ export const getCourseById = async (req, res) => {
 
 export const createCourse = async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description, price, currency } = req.body;
     let imageUrl = "";
     if (req.file && req.file.path) {
       imageUrl = req.file.path;
     }
 
+    const parsedPrice = price !== undefined && price !== "" ? Math.max(0, Number(price) || 0) : 0;
+
     const course = new Course({
       title,
       description,
       image: imageUrl,
+      price: parsedPrice,
+      currency: (currency || "INR").toUpperCase(),
     });
 
     await course.save();
@@ -67,12 +71,14 @@ export const createCourse = async (req, res) => {
 
 export const updateCourse = async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description, price, currency } = req.body;
     const course = await Course.findById(req.params.id);
     if (!course) return res.status(404).json({ error: "Course not found" });
 
     if (title) course.title = title;
     if (description) course.description = description;
+    if (price !== undefined && price !== "") course.price = Math.max(0, Number(price) || 0);
+    if (currency) course.currency = String(currency).toUpperCase();
     if (req.file && req.file.path) course.image = req.file.path;
 
     await course.save();

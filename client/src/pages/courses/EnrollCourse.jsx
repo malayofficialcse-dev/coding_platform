@@ -17,7 +17,19 @@ import {
 } from "react-icons/fa";
 import { optimizedImageUrl } from "../../utils/imageUrl";
 import { EnrollCourseSkeleton } from "../../components/skeletons/CourseSkeleton";
+import PaymentBillModal from "../../components/PaymentBillModal";
 import "./Courses.css";
+
+function loadRazorpayScript() {
+  return new Promise((resolve) => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 export default function EnrollCourse() {
   const { id } = useParams(); // courseId
@@ -30,6 +42,7 @@ export default function EnrollCourse() {
   const [enrollmentNumberInput, setEnrollmentNumberInput] = useState("");
   const [existingNumber, setExistingNumber] = useState(null);
   const [enrolledSuccessData, setEnrolledSuccessData] = useState(null);
+  const [generatedBill, setGeneratedBill] = useState(null);
   const [copied, setCopied] = useState(false);
   const nav = useNavigate();
   const { user } = useContext(AuthContext);
@@ -96,7 +109,66 @@ export default function EnrollCourse() {
   const enroll = async (e) => {
     e.preventDefault();
     setLoading(true);
+    const coursePrice = Number(course?.price || 0);
+
     try {
+      // Paid course -> Razorpay Test Mode flow via NestJS payment-service (gRPC to course-service)
+      if (coursePrice > 0) {
+        const sdkLoaded = await loadRazorpayScript();
+        if (!sdkLoaded) {
+          alert("Failed to load Razorpay Checkout SDK. Please check your internet connection.");
+          setLoading(false);
+          return;
+        }
+
+        const orderRes = await api.post("/payments/create-order", {
+          courseId: id,
+          days: Number(days) || 90,
+          enrollmentNumber: enrollmentNumberInput.trim() || undefined,
+        });
+
+        const orderData = orderRes.data;
+        await new Promise((resolve, reject) => {
+          const rzp = new window.Razorpay({
+            key: orderData.keyId,
+            amount: orderData.amount,
+            currency: orderData.currency || "INR",
+            name: "Code Campus",
+            description: `Enrollment: ${orderData.course?.title || course?.title}`,
+            order_id: orderData.orderId,
+            prefill: {
+              name: orderData.student?.name || user?.name || "",
+              email: orderData.student?.email || user?.email || "",
+            },
+            theme: { color: "#0078d4" },
+            modal: {
+              ondismiss: () => resolve(),
+            },
+            handler: async (response) => {
+              try {
+                const verifyRes = await api.post("/payments/verify", {
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                  enrollmentNumber: enrollmentNumberInput.trim() || undefined,
+                });
+                if (verifyRes.data?.bill) {
+                  setGeneratedBill(verifyRes.data.bill);
+                } else {
+                  nav(`/courses/${id}`, { replace: true });
+                }
+                resolve();
+              } catch (verifyErr) {
+                reject(verifyErr);
+              }
+            },
+          });
+          rzp.open();
+        });
+        return;
+      }
+
+      // Free course -> Direct enrollment
       const res = await api.post("/enrollments", {
         courseId: id,
         days,
@@ -121,6 +193,7 @@ export default function EnrollCourse() {
       const message =
         err.response?.data?.message ||
         err.response?.data?.error ||
+        err.message ||
         "Enrollment failed";
       alert(message);
     } finally {
@@ -400,6 +473,26 @@ export default function EnrollCourse() {
               </div>
 
               <div style={{ marginTop: "auto" }}>
+                {Number(course?.price || 0) > 0 && (
+                  <div
+                    style={{
+                      marginBottom: 12,
+                      padding: "10px 12px",
+                      borderRadius: "var(--cc-radius)",
+                      background: "var(--cc-surface-muted)",
+                      border: "1px solid var(--cc-border)",
+                      fontSize: 13,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <span style={{ color: "var(--cc-muted)" }}>Course Fee (+ 18% GST)</span>
+                    <strong style={{ color: "var(--cc-primary)", fontSize: 15 }}>
+                      ₹{Number(course.price).toFixed(2)}
+                    </strong>
+                  </div>
+                )}
                 <button
                   type="submit"
                   disabled={loading}
@@ -407,12 +500,16 @@ export default function EnrollCourse() {
                   style={{ minHeight: "44px", fontSize: "14px" }}
                 >
                   {loading
-                    ? isExpired
-                      ? "Renewing Access..."
-                      : "Enrolling..."
-                    : isExpired
-                      ? "Confirm Renewal & Access Course"
-                      : "Confirm Enrollment"}
+                    ? Number(course?.price || 0) > 0
+                      ? "Processing Payment..."
+                      : isExpired
+                        ? "Renewing Access..."
+                        : "Enrolling..."
+                    : Number(course?.price || 0) > 0
+                      ? `Pay ₹${(Number(course.price) * 1.18).toFixed(2)} & Enroll`
+                      : isExpired
+                        ? "Confirm Renewal & Access Course"
+                        : "Confirm Enrollment"}
                 </button>
 
                 <div className="text-center mt-3">
@@ -577,6 +674,12 @@ export default function EnrollCourse() {
           </div>
         </div>
       )}
+      {/* ── Sequential Invoice Bill Modal (Paid Courses) ── */}
+      <PaymentBillModal
+        bill={generatedBill}
+        onClose={() => setGeneratedBill(null)}
+        onContinue={() => nav(`/courses/${id}`, { replace: true })}
+      />
     </div>
   );
 }
