@@ -457,13 +457,13 @@
   flex-shrink: 0;
 }
 
-[data-theme="dark"] .cc-oauth-btn {
+[data-theme-mode="dark"] .cc-oauth-btn {
   background: rgba(30, 41, 59, 0.7);
   border-color: rgba(255, 255, 255, 0.12);
   color: #f1f5f9;
 }
 
-[data-theme="dark"] .cc-oauth-btn:hover {
+[data-theme-mode="dark"] .cc-oauth-btn:hover {
   background: rgba(51, 65, 85, 0.8);
   border-color: rgba(255, 255, 255, 0.25);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);

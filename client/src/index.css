@@ -295,22 +295,22 @@ pre::-webkit-scrollbar-corner {
   background: transparent;
 }
 
-[data-theme="dark"] .cm-editor,
-[data-theme="dark"] .cm-scroller,
+[data-theme-mode="dark"] .cm-editor,
+[data-theme-mode="dark"] .cm-scroller,
 .dark .cm-editor,
 .dark .cm-scroller {
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
-[data-theme="dark"] .cm-editor ::-webkit-scrollbar-thumb,
-[data-theme="dark"] .cm-scroller::-webkit-scrollbar-thumb,
+[data-theme-mode="dark"] .cm-editor ::-webkit-scrollbar-thumb,
+[data-theme-mode="dark"] .cm-scroller::-webkit-scrollbar-thumb,
 .dark .cm-editor ::-webkit-scrollbar-thumb,
 .dark .cm-scroller::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.22);
 }
 
-[data-theme="dark"] .cm-editor ::-webkit-scrollbar-thumb:hover,
-[data-theme="dark"] .cm-scroller::-webkit-scrollbar-thumb:hover,
+[data-theme-mode="dark"] .cm-editor ::-webkit-scrollbar-thumb:hover,
+[data-theme-mode="dark"] .cm-scroller::-webkit-scrollbar-thumb:hover,
 .dark .cm-editor ::-webkit-scrollbar-thumb:hover,
 .dark .cm-scroller::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.45);

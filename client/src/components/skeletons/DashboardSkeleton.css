@@ -22,7 +22,7 @@
   animation: cc-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-[data-theme="dark"] .cc-skeleton-shimmer,
+[data-theme-mode="dark"] .cc-skeleton-shimmer,
 .dark .cc-skeleton-shimmer {
   background: linear-gradient(
     90deg,

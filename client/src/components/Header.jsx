@@ -21,10 +21,9 @@ import { AuthContext } from "../contexts/AuthContext";
 import NotificationBell from "./NotificationBell";
 import ProfileIcon from "../assets/user-solid-full.svg";
 import CodeCampus from "../assets/image1.jpeg";
-import { useTheme } from "../contexts/ThemeContext";
+import ThemePicker from "./ThemePicker";
 
 export default function Header() {
-  const { theme, toggleTheme } = useTheme();
   const { user, logout } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -246,22 +245,7 @@ export default function Header() {
       </nav>
 
       <div className="cc-header-actions" style={{ display: "flex", alignItems: "center", gap: 14, marginLeft: "auto" }}>
-        <button
-          type="button"
-          className="btn btn-sm d-flex align-items-center justify-content-center cc-header-theme"
-          onClick={toggleTheme}
-          title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-          style={{
-            background: "var(--cc-surface-muted)",
-            color: "var(--cc-text)",
-            border: "1px solid var(--cc-border)",
-            width: 32,
-            height: 32,
-            padding: 0,
-          }}
-        >
-          {theme === "light" ? <FaMoon size={16} /> : <FaSun size={16} />}
-        </button>
+        <ThemePicker variant="popover" />
 
         <div className="cc-header-search">
           <button
@@ -370,14 +354,7 @@ export default function Header() {
               >
                 <FaSearch /> Search users
               </button>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="nav-link d-flex align-items-center gap-2 py-2 w-100 border-0 bg-transparent text-start"
-              >
-                {theme === "light" ? <FaMoon /> : <FaSun />}
-                {theme === "light" ? "Dark mode" : "Light mode"}
-              </button>
+              <ThemePicker variant="drawer" onSelect={() => setMenuOpen(false)} />
               {visibleNavItems.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}

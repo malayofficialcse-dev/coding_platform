@@ -16,7 +16,7 @@
   font-family: var(--cc-font-sans);
 }
 
-[data-theme="dark"] .cc-courses-shell {
+[data-theme-mode="dark"] .cc-courses-shell {
   background: #0d1117 !important;
   color: #c9d1d9 !important;
 }
@@ -28,8 +28,8 @@
   scrollbar-color: #cbd5e1 #f8fafc;
 }
 
-[data-theme="dark"] .cc-courses-shell,
-[data-theme="dark"] .cc-courses-shell * {
+[data-theme-mode="dark"] .cc-courses-shell,
+[data-theme-mode="dark"] .cc-courses-shell * {
   scrollbar-color: #6e7681 #161b22;
 }
 
@@ -51,7 +51,7 @@
   text-transform: uppercase;
 }
 
-[data-theme="dark"] .cc-courses-eyebrow {
+[data-theme-mode="dark"] .cc-courses-eyebrow {
   color: #58a6ff;
 }
 
@@ -63,7 +63,7 @@
   color: #0f172a;
 }
 
-[data-theme="dark"] .cc-courses-heading h1 {
+[data-theme-mode="dark"] .cc-courses-heading h1 {
   color: #f0f6fc !important;
 }
 
@@ -73,7 +73,7 @@
   font-size: 14px;
 }
 
-[data-theme="dark"] .cc-courses-heading p {
+[data-theme-mode="dark"] .cc-courses-heading p {
   color: #8b949e !important;
 }
 
@@ -102,14 +102,14 @@
   color: #0078d4;
 }
 
-[data-theme="dark"] .cc-courses-action {
+[data-theme-mode="dark"] .cc-courses-action {
   border-color: #30363d !important;
   background: #161b22 !important;
   color: #c9d1d9 !important;
   box-shadow: none !important;
 }
 
-[data-theme="dark"] .cc-courses-action:hover {
+[data-theme-mode="dark"] .cc-courses-action:hover {
   background: #21262d !important;
   border-color: #58a6ff !important;
   color: #58a6ff !important;
@@ -140,13 +140,13 @@
   border-color: #005a9e;
 }
 
-[data-theme="dark"] .cc-course-primary-btn {
+[data-theme-mode="dark"] .cc-course-primary-btn {
   background: #1f6feb !important;
   border-color: #1f6feb !important;
   color: #fff !important;
 }
 
-[data-theme="dark"] .cc-course-primary-btn:hover {
+[data-theme-mode="dark"] .cc-course-primary-btn:hover {
   background: #388bfd !important;
   border-color: #388bfd !important;
 }
@@ -176,13 +176,13 @@
   color: #0f172a;
 }
 
-[data-theme="dark"] .cc-course-secondary-btn {
+[data-theme-mode="dark"] .cc-course-secondary-btn {
   background: #21262d !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-course-secondary-btn:hover {
+[data-theme-mode="dark"] .cc-course-secondary-btn:hover {
   background: #30363d !important;
   color: #f0f6fc !important;
 }
@@ -212,7 +212,7 @@
   border-color: #15803d;
 }
 
-[data-theme="dark"] .cc-course-success-btn {
+[data-theme-mode="dark"] .cc-course-success-btn {
   background: #238636 !important;
   border-color: #2ea043 !important;
   color: #fff !important;
@@ -228,7 +228,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-[data-theme="dark"] .cc-courses-card {
+[data-theme-mode="dark"] .cc-courses-card {
   background: #161b22 !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
@@ -257,15 +257,15 @@
   font-size: 11px;
 }
 
-[data-theme="dark"] .cc-courses-section-title {
+[data-theme-mode="dark"] .cc-courses-section-title {
   border-color: #30363d !important;
 }
 
-[data-theme="dark"] .cc-courses-section-title h2 {
+[data-theme-mode="dark"] .cc-courses-section-title h2 {
   color: #f0f6fc !important;
 }
 
-[data-theme="dark"] .cc-courses-section-title span {
+[data-theme-mode="dark"] .cc-courses-section-title span {
   color: #8b949e !important;
 }
 
@@ -319,25 +319,25 @@
 .cc-courses-stat.orange svg { color: #ea580c; }
 .cc-courses-stat.purple svg { color: #7c3aed; }
 
-[data-theme="dark"] .cc-courses-stat {
+[data-theme-mode="dark"] .cc-courses-stat {
   background: #161b22 !important;
   border-color: #30363d !important;
   box-shadow: none !important;
 }
 
-[data-theme="dark"] .cc-courses-stat strong {
+[data-theme-mode="dark"] .cc-courses-stat strong {
   color: #f0f6fc !important;
 }
 
-[data-theme="dark"] .cc-courses-stat small,
-[data-theme="dark"] .cc-courses-stat span {
+[data-theme-mode="dark"] .cc-courses-stat small,
+[data-theme-mode="dark"] .cc-courses-stat span {
   color: #8b949e !important;
 }
 
-[data-theme="dark"] .cc-courses-stat svg { color: #58a6ff; }
-[data-theme="dark"] .cc-courses-stat.green svg { color: #3fb950; }
-[data-theme="dark"] .cc-courses-stat.orange svg { color: #f0883e; }
-[data-theme="dark"] .cc-courses-stat.purple svg { color: #bc8cff; }
+[data-theme-mode="dark"] .cc-courses-stat svg { color: #58a6ff; }
+[data-theme-mode="dark"] .cc-courses-stat.green svg { color: #3fb950; }
+[data-theme-mode="dark"] .cc-courses-stat.orange svg { color: #f0883e; }
+[data-theme-mode="dark"] .cc-courses-stat.purple svg { color: #bc8cff; }
 
 /* Filter and Search Bar */
 .cc-courses-filter-bar {
@@ -382,13 +382,13 @@
   pointer-events: none;
 }
 
-[data-theme="dark"] .cc-courses-search-wrap input {
+[data-theme-mode="dark"] .cc-courses-search-wrap input {
   background: #161b22 !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-courses-search-wrap input:focus {
+[data-theme-mode="dark"] .cc-courses-search-wrap input:focus {
   border-color: #58a6ff !important;
   box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.18) !important;
 }
@@ -423,18 +423,18 @@
   color: #ffffff;
 }
 
-[data-theme="dark"] .cc-courses-tab {
+[data-theme-mode="dark"] .cc-courses-tab {
   background: #21262d;
   border-color: #30363d;
   color: #8b949e;
 }
 
-[data-theme="dark"] .cc-courses-tab:hover {
+[data-theme-mode="dark"] .cc-courses-tab:hover {
   background: #30363d;
   color: #f0f6fc;
 }
 
-[data-theme="dark"] .cc-courses-tab.active {
+[data-theme-mode="dark"] .cc-courses-tab.active {
   background: #1f6feb;
   border-color: #1f6feb;
   color: #fff;
@@ -465,14 +465,14 @@
   border-color: #0078d4;
 }
 
-[data-theme="dark"] .cc-course-card {
+[data-theme-mode="dark"] .cc-course-card {
   background: #161b22 !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
   box-shadow: 0 3px 12px rgba(1, 4, 9, 0.4) !important;
 }
 
-[data-theme="dark"] .cc-course-card:hover {
+[data-theme-mode="dark"] .cc-course-card:hover {
   border-color: #58a6ff !important;
   box-shadow: 0 8px 24px rgba(1, 4, 9, 0.6) !important;
 }
@@ -540,7 +540,7 @@
   line-height: 1.35;
 }
 
-[data-theme="dark"] .cc-course-card-body h3 {
+[data-theme-mode="dark"] .cc-course-card-body h3 {
   color: #f0f6fc !important;
 }
 
@@ -556,7 +556,7 @@
   overflow: hidden;
 }
 
-[data-theme="dark"] .cc-course-card-body p {
+[data-theme-mode="dark"] .cc-course-card-body p {
   color: #8b949e !important;
 }
 
@@ -568,7 +568,7 @@
   border-top: 1px solid #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-progress-wrap {
+[data-theme-mode="dark"] .cc-course-progress-wrap {
   border-color: #30363d !important;
 }
 
@@ -589,7 +589,7 @@
   font-weight: 700;
 }
 
-[data-theme="dark"] .cc-course-progress-label strong {
+[data-theme-mode="dark"] .cc-course-progress-label strong {
   color: #58a6ff;
 }
 
@@ -600,7 +600,7 @@
   background: #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-progress-bar {
+[data-theme-mode="dark"] .cc-course-progress-bar {
   background: #21262d !important;
 }
 
@@ -612,7 +612,7 @@
   transition: width 0.3s ease;
 }
 
-[data-theme="dark"] .cc-course-progress-bar i {
+[data-theme-mode="dark"] .cc-course-progress-bar i {
   background: #1f6feb;
 }
 
@@ -652,7 +652,7 @@
   flex-wrap: wrap;
 }
 
-[data-theme="dark"] .cc-course-track-bar {
+[data-theme-mode="dark"] .cc-course-track-bar {
   background: #161b22 !important;
   border-color: #30363d !important;
   box-shadow: none !important;
@@ -668,7 +668,7 @@
   background: #0f172a;
 }
 
-[data-theme="dark"] .cc-course-track-thumb {
+[data-theme-mode="dark"] .cc-course-track-thumb {
   border-color: #30363d !important;
 }
 
@@ -698,7 +698,7 @@
   border: 1px solid #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-track-pill {
+[data-theme-mode="dark"] .cc-course-track-pill {
   background: #21262d !important;
   color: #c9d1d9 !important;
   border-color: #30363d !important;
@@ -710,7 +710,7 @@
   color: #0078d4;
 }
 
-[data-theme="dark"] .cc-course-track-pill.blue {
+[data-theme-mode="dark"] .cc-course-track-pill.blue {
   background: #123b59 !important;
   border-color: #1f6feb !important;
   color: #58a6ff !important;
@@ -722,7 +722,7 @@
   color: #16a34a;
 }
 
-[data-theme="dark"] .cc-course-track-pill.green {
+[data-theme-mode="dark"] .cc-course-track-pill.green {
   background: #0e3b20 !important;
   border-color: #238636 !important;
   color: #3fb950 !important;
@@ -746,7 +746,7 @@
   white-space: nowrap;
 }
 
-[data-theme="dark"] .cc-course-track-progress span {
+[data-theme-mode="dark"] .cc-course-track-progress span {
   color: #58a6ff;
 }
 
@@ -772,7 +772,7 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-syllabus-search {
+[data-theme-mode="dark"] .cc-course-syllabus-search {
   border-color: #30363d !important;
 }
 
@@ -793,13 +793,13 @@
   background: #ffffff;
 }
 
-[data-theme="dark"] .cc-course-syllabus-search input {
+[data-theme-mode="dark"] .cc-course-syllabus-search input {
   background: #21262d !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-course-syllabus-search input:focus {
+[data-theme-mode="dark"] .cc-course-syllabus-search input:focus {
   border-color: #58a6ff !important;
 }
 
@@ -836,11 +836,11 @@
   color: #0078d4;
 }
 
-[data-theme="dark"] .cc-course-topic-btn {
+[data-theme-mode="dark"] .cc-course-topic-btn {
   color: #c9d1d9;
 }
 
-[data-theme="dark"] .cc-course-topic-btn:hover {
+[data-theme-mode="dark"] .cc-course-topic-btn:hover {
   background: #21262d;
   color: #58a6ff;
 }
@@ -881,16 +881,16 @@
   font-weight: 700;
 }
 
-[data-theme="dark"] .cc-course-subtopic-btn {
+[data-theme-mode="dark"] .cc-course-subtopic-btn {
   color: #8b949e;
 }
 
-[data-theme="dark"] .cc-course-subtopic-btn:hover {
+[data-theme-mode="dark"] .cc-course-subtopic-btn:hover {
   background: #21262d;
   color: #f0f6fc;
 }
 
-[data-theme="dark"] .cc-course-subtopic-btn.active {
+[data-theme-mode="dark"] .cc-course-subtopic-btn.active {
   background: #1f2a3c !important;
   border-color: #388bfd !important;
   color: #58a6ff !important;
@@ -907,7 +907,7 @@
   font-size: 12px;
 }
 
-[data-theme="dark"] .cc-course-subtopic-dot.completed {
+[data-theme-mode="dark"] .cc-course-subtopic-dot.completed {
   color: #3fb950;
 }
 
@@ -934,7 +934,7 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-content-header {
+[data-theme-mode="dark"] .cc-course-content-header {
   border-color: #30363d !important;
 }
 
@@ -946,7 +946,7 @@
   line-height: 1.3;
 }
 
-[data-theme="dark"] .cc-course-content-header h2 {
+[data-theme-mode="dark"] .cc-course-content-header h2 {
   color: #f0f6fc !important;
 }
 
@@ -963,7 +963,7 @@
   letter-spacing: 0.04em;
 }
 
-[data-theme="dark"] .cc-course-topic-pill {
+[data-theme-mode="dark"] .cc-course-topic-pill {
   background: #123b59;
   border-color: #1f6feb;
   color: #58a6ff;
@@ -979,7 +979,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="dark"] .cc-course-code-wrap {
+[data-theme-mode="dark"] .cc-course-code-wrap {
   border-color: #30363d;
 }
 
@@ -1029,7 +1029,7 @@
   line-height: 1.8;
 }
 
-[data-theme="dark"] .cc-course-body-box {
+[data-theme-mode="dark"] .cc-course-body-box {
   background: #0d1117 !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
@@ -1046,7 +1046,7 @@
   border-top: 1px solid #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-nav-footer {
+[data-theme-mode="dark"] .cc-course-nav-footer {
   border-color: #30363d !important;
 }
 
@@ -1064,7 +1064,7 @@
   color: #0078d4;
 }
 
-[data-theme="dark"] .cc-course-gate-icon {
+[data-theme-mode="dark"] .cc-course-gate-icon {
   color: #58a6ff;
 }
 
@@ -1147,7 +1147,7 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
-[data-theme="dark"] .cc-course-syllabus-filter-tabs {
+[data-theme-mode="dark"] .cc-course-syllabus-filter-tabs {
   border-color: #30363d !important;
 }
 
@@ -1175,15 +1175,15 @@
   border-bottom-color: #0078d4;
 }
 
-[data-theme="dark"] .cc-course-filter-tab-btn {
+[data-theme-mode="dark"] .cc-course-filter-tab-btn {
   color: #8b949e;
 }
 
-[data-theme="dark"] .cc-course-filter-tab-btn:hover {
+[data-theme-mode="dark"] .cc-course-filter-tab-btn:hover {
   color: #f0f6fc;
 }
 
-[data-theme="dark"] .cc-course-filter-tab-btn.active {
+[data-theme-mode="dark"] .cc-course-filter-tab-btn.active {
   color: #58a6ff;
   border-bottom-color: #58a6ff;
 }
@@ -1231,7 +1231,7 @@
   background: #f1f5f9;
 }
 
-[data-theme="dark"] .cc-course-reader-meta-item {
+[data-theme-mode="dark"] .cc-course-reader-meta-item {
   background: #21262d;
   color: #8b949e;
 }
@@ -1256,13 +1256,13 @@
   border-color: #94a3b8;
 }
 
-[data-theme="dark"] .cc-course-reader-ctrl-btn {
+[data-theme-mode="dark"] .cc-course-reader-ctrl-btn {
   background: #21262d;
   border-color: #30363d;
   color: #c9d1d9;
 }
 
-[data-theme="dark"] .cc-course-reader-ctrl-btn:hover {
+[data-theme-mode="dark"] .cc-course-reader-ctrl-btn:hover {
   background: #30363d;
   border-color: #58a6ff;
 }
@@ -1278,7 +1278,7 @@
   overflow-x: auto;
 }
 
-[data-theme="dark"] .cc-course-tabs-bar {
+[data-theme-mode="dark"] .cc-course-tabs-bar {
   border-color: #30363d !important;
 }
 
@@ -1308,15 +1308,15 @@
   border-bottom-color: #0078d4;
 }
 
-[data-theme="dark"] .cc-course-tab-btn {
+[data-theme-mode="dark"] .cc-course-tab-btn {
   color: #8b949e;
 }
 
-[data-theme="dark"] .cc-course-tab-btn:hover {
+[data-theme-mode="dark"] .cc-course-tab-btn:hover {
   color: #f0f6fc;
 }
 
-[data-theme="dark"] .cc-course-tab-btn.active {
+[data-theme-mode="dark"] .cc-course-tab-btn.active {
   color: #58a6ff;
   border-bottom-color: #58a6ff;
 }
@@ -1330,7 +1330,7 @@
   font-weight: 800;
 }
 
-[data-theme="dark"] .cc-course-tab-badge {
+[data-theme-mode="dark"] .cc-course-tab-badge {
   background: rgba(88, 166, 255, 0.15);
   color: #58a6ff;
 }
@@ -1344,7 +1344,7 @@
   margin-top: 14px;
 }
 
-[data-theme="dark"] .cc-course-playground-wrap {
+[data-theme-mode="dark"] .cc-course-playground-wrap {
   border-color: #30363d;
   background: #0d1117;
 }
@@ -1360,7 +1360,7 @@
   gap: 10px;
 }
 
-[data-theme="dark"] .cc-course-playground-bar {
+[data-theme-mode="dark"] .cc-course-playground-bar {
   background: #161b22;
   border-color: #30363d;
 }
@@ -1376,7 +1376,7 @@
   overflow-y: auto;
 }
 
-[data-theme="dark"] .cc-course-terminal-box {
+[data-theme-mode="dark"] .cc-course-terminal-box {
   background: #06090e;
   border-color: #30363d;
 }
@@ -1408,7 +1408,7 @@
   background: #ffffff;
 }
 
-[data-theme="dark"] .cc-course-notes-wrap {
+[data-theme-mode="dark"] .cc-course-notes-wrap {
   border-color: #30363d;
   background: #161b22;
 }
@@ -1427,7 +1427,7 @@
   resize: vertical;
 }
 
-[data-theme="dark"] .cc-course-notes-textarea {
+[data-theme-mode="dark"] .cc-course-notes-textarea {
   background: #0d1117;
   border-color: #30363d;
   color: #c9d1d9;
@@ -1446,7 +1446,7 @@
   background: #ffffff;
 }
 
-[data-theme="dark"] .cc-course-quiz-wrap {
+[data-theme-mode="dark"] .cc-course-quiz-wrap {
   border-color: #30363d;
   background: #161b22;
 }
@@ -1464,7 +1464,7 @@
   font-size: 13px;
 }
 
-[data-theme="dark"] .cc-course-quiz-option {
+[data-theme-mode="dark"] .cc-course-quiz-option {
   border-color: #30363d;
   color: #c9d1d9;
 }
@@ -1474,7 +1474,7 @@
   border-color: #cbd5e1;
 }
 
-[data-theme="dark"] .cc-course-quiz-option:hover {
+[data-theme-mode="dark"] .cc-course-quiz-option:hover {
   background: #21262d;
   border-color: #58a6ff;
 }
@@ -1484,7 +1484,7 @@
   background: rgba(0, 120, 212, 0.08);
 }
 
-[data-theme="dark"] .cc-course-quiz-option.selected {
+[data-theme-mode="dark"] .cc-course-quiz-option.selected {
   border-color: #58a6ff;
   background: rgba(88, 166, 255, 0.12);
 }
@@ -1516,7 +1516,7 @@
   background: #f8fafc;
 }
 
-[data-theme="dark"] .cc-course-takeaway-card {
+[data-theme-mode="dark"] .cc-course-takeaway-card {
   border-color: #30363d;
   background: #161b22;
 }
@@ -1531,7 +1531,7 @@
   gap: 6px;
 }
 
-[data-theme="dark"] .cc-course-takeaway-card h4 {
+[data-theme-mode="dark"] .cc-course-takeaway-card h4 {
   color: #58a6ff;
 }
 
@@ -1542,7 +1542,7 @@
   margin: 0;
 }
 
-[data-theme="dark"] .cc-course-takeaway-card p {
+[data-theme-mode="dark"] .cc-course-takeaway-card p {
   color: #8b949e;
 }
 
@@ -1570,7 +1570,7 @@
   animation: scaleUp 0.3s ease;
 }
 
-[data-theme="dark"] .cc-course-celebrate-modal {
+[data-theme-mode="dark"] .cc-course-celebrate-modal {
   background: #161b22;
   border-color: #30363d;
   color: #f0f6fc;

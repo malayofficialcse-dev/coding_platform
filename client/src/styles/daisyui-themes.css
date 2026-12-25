@@ -1,0 +1,2219 @@
+/* Auto-generated from client/src/constants/themes.js */
+/* Official DaisyUI v5 Theme Store — All 35 themes bridged to --cc-* and Bootstrap 5 tokens */
+
+[data-theme="light"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f2f2;
+  --color-base-300: #e5e6e6;
+  --color-base-content: #1f2937;
+  --color-primary: #491eff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ff41c7;
+  --color-accent: #00d3bb;
+  --color-neutral: #2b3440;
+  --color-info: #00b5ff;
+  --color-success: #00a96e;
+  --color-warning: #ffbe00;
+  --color-error: #ff5861;
+  /* Code Campus design system tokens */
+  --cc-primary: #491eff;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #3a18cc;
+  --cc-primary-soft: #e6dfff;
+  --cc-secondary: #ff41c7;
+  --cc-accent: #00d3bb;
+  --cc-danger: #ff5861;
+  --cc-warning: #ffbe00;
+  --cc-success: #00a96e;
+  --cc-info: #00b5ff;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f2f2f2;
+  --cc-background: #f2f2f2;
+  --cc-border: #e5e6e6;
+  --cc-border-strong: #b9bcc0;
+  --cc-text: #1f2937;
+  --cc-muted: #6b727b;
+  --cc-text-soft: #8b9097;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(73, 30, 255, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f2f2f2;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #1f2937;
+  --bs-body-color-rgb: 31, 41, 55;
+  --bs-emphasis-color: #1f2937;
+  --bs-heading-color: #1f2937;
+  --bs-secondary-color: #6b727b;
+  --bs-tertiary-color: #8b9097;
+  --bs-secondary-bg: #f2f2f2;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e5e6e6;
+  --bs-border-color-translucent: rgba(31, 41, 55, 0.14);
+  --bs-primary: #491eff;
+  --bs-primary-rgb: 73, 30, 255;
+  --bs-link-color: #491eff;
+  --bs-link-hover-color: #3a18cc;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #1d232a;
+  --color-base-200: #191e24;
+  --color-base-300: #15191e;
+  --color-base-content: #ecf9ff;
+  --color-primary: #7480ff;
+  --color-primary-content: #050617;
+  --color-secondary: #ff52d9;
+  --color-accent: #00cdb8;
+  --color-neutral: #2a323c;
+  --color-info: #00b3f0;
+  --color-success: #00a96e;
+  --color-warning: #ffc22d;
+  --color-error: #ff6f70;
+  /* Code Campus design system tokens */
+  --cc-primary: #7480ff;
+  --cc-primary-content: #050617;
+  --cc-primary-dark: #939cff;
+  --cc-primary-soft: #2e3655;
+  --cc-secondary: #ff52d9;
+  --cc-accent: #00cdb8;
+  --cc-danger: #ff6f70;
+  --cc-warning: #ffc22d;
+  --cc-success: #00a96e;
+  --cc-info: #00b3f0;
+  --cc-surface: #1d232a;
+  --cc-surface-muted: #191e24;
+  --cc-background: #191e24;
+  --cc-border: #15191e;
+  --cc-border-strong: #444a50;
+  --cc-text: #ecf9ff;
+  --cc-muted: #a6b0b7;
+  --cc-text-soft: #899299;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(116, 128, 255, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #191e24;
+  --bs-body-bg-rgb: 29, 35, 42;
+  --bs-body-color: #ecf9ff;
+  --bs-body-color-rgb: 236, 249, 255;
+  --bs-emphasis-color: #ecf9ff;
+  --bs-heading-color: #ecf9ff;
+  --bs-secondary-color: #a6b0b7;
+  --bs-tertiary-color: #899299;
+  --bs-secondary-bg: #191e24;
+  --bs-tertiary-bg: #1d232a;
+  --bs-card-bg: #1d232a;
+  --bs-border-color: #15191e;
+  --bs-border-color-translucent: rgba(236, 249, 255, 0.14);
+  --bs-primary: #7480ff;
+  --bs-primary-rgb: 116, 128, 255;
+  --bs-link-color: #7480ff;
+  --bs-link-hover-color: #939cff;
+}
+
+[data-theme="cupcake"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #faf7f5;
+  --color-base-200: #efeae6;
+  --color-base-300: #e7e2df;
+  --color-base-content: #291334;
+  --color-primary: #65c3c8;
+  --color-primary-content: #062b2d;
+  --color-secondary: #ef9fbc;
+  --color-accent: #eeaf3a;
+  --color-neutral: #291334;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #65c3c8;
+  --cc-primary-content: #062b2d;
+  --cc-primary-dark: #519ca0;
+  --cc-primary-soft: #e5f0ef;
+  --cc-secondary: #ef9fbc;
+  --cc-accent: #eeaf3a;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #faf7f5;
+  --cc-surface-muted: #efeae6;
+  --cc-background: #efeae6;
+  --cc-border: #e7e2df;
+  --cc-border-strong: #bdb4b9;
+  --cc-text: #291334;
+  --cc-muted: #706176;
+  --cc-text-soft: #8d8091;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(101, 195, 200, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #efeae6;
+  --bs-body-bg-rgb: 250, 247, 245;
+  --bs-body-color: #291334;
+  --bs-body-color-rgb: 41, 19, 52;
+  --bs-emphasis-color: #291334;
+  --bs-heading-color: #291334;
+  --bs-secondary-color: #706176;
+  --bs-tertiary-color: #8d8091;
+  --bs-secondary-bg: #efeae6;
+  --bs-tertiary-bg: #faf7f5;
+  --bs-card-bg: #faf7f5;
+  --bs-border-color: #e7e2df;
+  --bs-border-color-translucent: rgba(41, 19, 52, 0.14);
+  --bs-primary: #65c3c8;
+  --bs-primary-rgb: 101, 195, 200;
+  --bs-link-color: #65c3c8;
+  --bs-link-hover-color: #519ca0;
+}
+
+[data-theme="bumblebee"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f5f5;
+  --color-base-300: #e5e5e5;
+  --color-base-content: #181830;
+  --color-primary: #f9d72f;
+  --color-primary-content: #181830;
+  --color-secondary: #e0a82e;
+  --color-accent: #181830;
+  --color-neutral: #181830;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #f9d72f;
+  --cc-primary-content: #181830;
+  --cc-primary-dark: #c7ac26;
+  --cc-primary-soft: #fef9e2;
+  --cc-secondary: #e0a82e;
+  --cc-accent: #181830;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f5f5f5;
+  --cc-background: #f5f5f5;
+  --cc-border: #e5e5e5;
+  --cc-border-strong: #b8b8bd;
+  --cc-text: #181830;
+  --cc-muted: #676776;
+  --cc-text-soft: #878793;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(249, 215, 47, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f5f5f5;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #181830;
+  --bs-body-color-rgb: 24, 24, 48;
+  --bs-emphasis-color: #181830;
+  --bs-heading-color: #181830;
+  --bs-secondary-color: #676776;
+  --bs-tertiary-color: #878793;
+  --bs-secondary-bg: #f5f5f5;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e5e5e5;
+  --bs-border-color-translucent: rgba(24, 24, 48, 0.14);
+  --bs-primary: #f9d72f;
+  --bs-primary-rgb: 249, 215, 47;
+  --bs-link-color: #f9d72f;
+  --bs-link-hover-color: #c7ac26;
+}
+
+[data-theme="emerald"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #e8e8e8;
+  --color-base-300: #d4d4d4;
+  --color-base-content: #333c4d;
+  --color-primary: #66cc8a;
+  --color-primary-content: #062a16;
+  --color-secondary: #377cfb;
+  --color-accent: #ea5234;
+  --color-neutral: #333c4d;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #66cc8a;
+  --cc-primary-content: #062a16;
+  --cc-primary-dark: #52a36e;
+  --cc-primary-soft: #eaf8ef;
+  --cc-secondary: #377cfb;
+  --cc-accent: #ea5234;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #e8e8e8;
+  --cc-background: #e8e8e8;
+  --cc-border: #d4d4d4;
+  --cc-border-strong: #b1b3b6;
+  --cc-text: #333c4d;
+  --cc-muted: #787e8a;
+  --cc-text-soft: #959aa2;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(102, 204, 138, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #e8e8e8;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #333c4d;
+  --bs-body-color-rgb: 51, 60, 77;
+  --bs-emphasis-color: #333c4d;
+  --bs-heading-color: #333c4d;
+  --bs-secondary-color: #787e8a;
+  --bs-tertiary-color: #959aa2;
+  --bs-secondary-bg: #e8e8e8;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #d4d4d4;
+  --bs-border-color-translucent: rgba(51, 60, 77, 0.14);
+  --bs-primary: #66cc8a;
+  --bs-primary-rgb: 102, 204, 138;
+  --bs-link-color: #66cc8a;
+  --bs-link-hover-color: #52a36e;
+}
+
+[data-theme="corporate"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f4f8;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #181a2a;
+  --color-primary: #4b6bfb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #7b92b2;
+  --color-accent: #67cba0;
+  --color-neutral: #181a2a;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #4b6bfb;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #3c56c9;
+  --cc-primary-soft: #e6eafe;
+  --cc-secondary: #7b92b2;
+  --cc-accent: #67cba0;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f2f4f8;
+  --cc-background: #f2f4f8;
+  --cc-border: #e2e8f0;
+  --cc-border-strong: #b6bbc4;
+  --cc-text: #181a2a;
+  --cc-muted: #676872;
+  --cc-text-soft: #878890;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(75, 107, 251, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f2f4f8;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #181a2a;
+  --bs-body-color-rgb: 24, 26, 42;
+  --bs-emphasis-color: #181a2a;
+  --bs-heading-color: #181a2a;
+  --bs-secondary-color: #676872;
+  --bs-tertiary-color: #878890;
+  --bs-secondary-bg: #f2f4f8;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e2e8f0;
+  --bs-border-color-translucent: rgba(24, 26, 42, 0.14);
+  --bs-primary: #4b6bfb;
+  --bs-primary-rgb: 75, 107, 251;
+  --bs-link-color: #4b6bfb;
+  --bs-link-hover-color: #3c56c9;
+}
+
+[data-theme="synthwave"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #1a103d;
+  --color-base-200: #150d32;
+  --color-base-300: #100a26;
+  --color-base-content: #f9f7fd;
+  --color-primary: #e779c1;
+  --color-primary-content: #1a103d;
+  --color-secondary: #58c7f3;
+  --color-accent: #f3cc30;
+  --color-neutral: #221551;
+  --color-info: #53c0f3;
+  --color-success: #71ead2;
+  --color-warning: #f3cc30;
+  --color-error: #e24056;
+  /* Code Campus design system tokens */
+  --cc-primary: #e779c1;
+  --cc-primary-content: #1a103d;
+  --cc-primary-dark: #ec96cf;
+  --cc-primary-soft: #432557;
+  --cc-secondary: #58c7f3;
+  --cc-accent: #f3cc30;
+  --cc-danger: #e24056;
+  --cc-warning: #f3cc30;
+  --cc-success: #71ead2;
+  --cc-info: #53c0f3;
+  --cc-surface: #1a103d;
+  --cc-surface-muted: #150d32;
+  --cc-background: #150d32;
+  --cc-border: #100a26;
+  --cc-border-strong: #433e55;
+  --cc-text: #f9f7fd;
+  --cc-muted: #ada8bc;
+  --cc-text-soft: #8e88a1;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(231, 121, 193, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #150d32;
+  --bs-body-bg-rgb: 26, 16, 61;
+  --bs-body-color: #f9f7fd;
+  --bs-body-color-rgb: 249, 247, 253;
+  --bs-emphasis-color: #f9f7fd;
+  --bs-heading-color: #f9f7fd;
+  --bs-secondary-color: #ada8bc;
+  --bs-tertiary-color: #8e88a1;
+  --bs-secondary-bg: #150d32;
+  --bs-tertiary-bg: #1a103d;
+  --bs-card-bg: #1a103d;
+  --bs-border-color: #100a26;
+  --bs-border-color-translucent: rgba(249, 247, 253, 0.14);
+  --bs-primary: #e779c1;
+  --bs-primary-rgb: 231, 121, 193;
+  --bs-link-color: #e779c1;
+  --bs-link-hover-color: #ec96cf;
+}
+
+[data-theme="retro"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ece3ca;
+  --color-base-200: #e4d8b4;
+  --color-base-300: #dbca9a;
+  --color-base-content: #282425;
+  --color-primary: #ef9995;
+  --color-primary-content: #282425;
+  --color-secondary: #a4cbb4;
+  --color-accent: #dc8850;
+  --color-neutral: #7d7259;
+  --color-info: #2563eb;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  /* Code Campus design system tokens */
+  --cc-primary: #ef9995;
+  --cc-primary-content: #282425;
+  --cc-primary-dark: #bf7a77;
+  --cc-primary-soft: #ecd9c3;
+  --cc-secondary: #a4cbb4;
+  --cc-accent: #dc8850;
+  --cc-danger: #dc2626;
+  --cc-warning: #d97706;
+  --cc-success: #16a34a;
+  --cc-info: #2563eb;
+  --cc-surface: #ece3ca;
+  --cc-surface-muted: #e4d8b4;
+  --cc-background: #e4d8b4;
+  --cc-border: #dbca9a;
+  --cc-border-strong: #b4a580;
+  --cc-text: #282425;
+  --cc-muted: #6b655d;
+  --cc-text-soft: #868074;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(239, 153, 149, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #e4d8b4;
+  --bs-body-bg-rgb: 236, 227, 202;
+  --bs-body-color: #282425;
+  --bs-body-color-rgb: 40, 36, 37;
+  --bs-emphasis-color: #282425;
+  --bs-heading-color: #282425;
+  --bs-secondary-color: #6b655d;
+  --bs-tertiary-color: #868074;
+  --bs-secondary-bg: #e4d8b4;
+  --bs-tertiary-bg: #ece3ca;
+  --bs-card-bg: #ece3ca;
+  --bs-border-color: #dbca9a;
+  --bs-border-color-translucent: rgba(40, 36, 37, 0.14);
+  --bs-primary: #ef9995;
+  --bs-primary-rgb: 239, 153, 149;
+  --bs-link-color: #ef9995;
+  --bs-link-hover-color: #bf7a77;
+}
+
+[data-theme="cyberpunk"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffee00;
+  --color-base-200: #f0e000;
+  --color-base-300: #d6c800;
+  --color-base-content: #1a1a00;
+  --color-primary: #ff7598;
+  --color-primary-content: #1a0b10;
+  --color-secondary: #75d1f0;
+  --color-accent: #c07eec;
+  --color-neutral: #423f00;
+  --color-info: #2563eb;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #dc2626;
+  /* Code Campus design system tokens */
+  --cc-primary: #ff7598;
+  --cc-primary-content: #1a0b10;
+  --cc-primary-dark: #cc5e7a;
+  --cc-primary-soft: #ffdd15;
+  --cc-secondary: #75d1f0;
+  --cc-accent: #c07eec;
+  --cc-danger: #dc2626;
+  --cc-warning: #b45309;
+  --cc-success: #15803d;
+  --cc-info: #2563eb;
+  --cc-surface: #ffee00;
+  --cc-surface-muted: #f0e000;
+  --cc-background: #f0e000;
+  --cc-border: #d6c800;
+  --cc-border-strong: #ada200;
+  --cc-text: #1a1a00;
+  --cc-muted: #686200;
+  --cc-text-soft: #888000;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(255, 117, 152, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f0e000;
+  --bs-body-bg-rgb: 255, 238, 0;
+  --bs-body-color: #1a1a00;
+  --bs-body-color-rgb: 26, 26, 0;
+  --bs-emphasis-color: #1a1a00;
+  --bs-heading-color: #1a1a00;
+  --bs-secondary-color: #686200;
+  --bs-tertiary-color: #888000;
+  --bs-secondary-bg: #f0e000;
+  --bs-tertiary-bg: #ffee00;
+  --bs-card-bg: #ffee00;
+  --bs-border-color: #d6c800;
+  --bs-border-color-translucent: rgba(26, 26, 0, 0.14);
+  --bs-primary: #ff7598;
+  --bs-primary-rgb: 255, 117, 152;
+  --bs-link-color: #ff7598;
+  --bs-link-hover-color: #cc5e7a;
+}
+
+[data-theme="valentine"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #fae7f4;
+  --color-base-200: #f5d7ec;
+  --color-base-300: #eec3e0;
+  --color-base-content: #632c3b;
+  --color-primary: #e96d7b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #a991f7;
+  --color-accent: #66b1b3;
+  --color-neutral: #af4670;
+  --color-info: #2563eb;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #e11d48;
+  /* Code Campus design system tokens */
+  --cc-primary: #e96d7b;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #ba5762;
+  --cc-primary-soft: #f8d6e3;
+  --cc-secondary: #a991f7;
+  --cc-accent: #66b1b3;
+  --cc-danger: #e11d48;
+  --cc-warning: #d97706;
+  --cc-success: #16a34a;
+  --cc-info: #2563eb;
+  --cc-surface: #fae7f4;
+  --cc-surface-muted: #f5d7ec;
+  --cc-background: #f5d7ec;
+  --cc-border: #eec3e0;
+  --cc-border-strong: #cfa2bc;
+  --cc-text: #632c3b;
+  --cc-muted: #966c7a;
+  --cc-text-soft: #ab8694;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(233, 109, 123, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f5d7ec;
+  --bs-body-bg-rgb: 250, 231, 244;
+  --bs-body-color: #632c3b;
+  --bs-body-color-rgb: 99, 44, 59;
+  --bs-emphasis-color: #632c3b;
+  --bs-heading-color: #632c3b;
+  --bs-secondary-color: #966c7a;
+  --bs-tertiary-color: #ab8694;
+  --bs-secondary-bg: #f5d7ec;
+  --bs-tertiary-bg: #fae7f4;
+  --bs-card-bg: #fae7f4;
+  --bs-border-color: #eec3e0;
+  --bs-border-color-translucent: rgba(99, 44, 59, 0.14);
+  --bs-primary: #e96d7b;
+  --bs-primary-rgb: 233, 109, 123;
+  --bs-link-color: #e96d7b;
+  --bs-link-hover-color: #ba5762;
+}
+
+[data-theme="halloween"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #212121;
+  --color-base-200: #1a1a1a;
+  --color-base-300: #121212;
+  --color-base-content: #f8f8f2;
+  --color-primary: #f28c18;
+  --color-primary-content: #1f1200;
+  --color-secondary: #6d3a9c;
+  --color-accent: #51a800;
+  --color-neutral: #2f1b05;
+  --color-info: #2563eb;
+  --color-success: #84cc16;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  /* Code Campus design system tokens */
+  --cc-primary: #f28c18;
+  --cc-primary-content: #1f1200;
+  --cc-primary-dark: #f5a54b;
+  --cc-primary-soft: #4b361f;
+  --cc-secondary: #6d3a9c;
+  --cc-accent: #51a800;
+  --cc-danger: #ef4444;
+  --cc-warning: #f59e0b;
+  --cc-success: #84cc16;
+  --cc-info: #2563eb;
+  --cc-surface: #212121;
+  --cc-surface-muted: #1a1a1a;
+  --cc-background: #1a1a1a;
+  --cc-border: #121212;
+  --cc-border-strong: #454543;
+  --cc-text: #f8f8f2;
+  --cc-muted: #afafab;
+  --cc-text-soft: #91918e;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(242, 140, 24, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #1a1a1a;
+  --bs-body-bg-rgb: 33, 33, 33;
+  --bs-body-color: #f8f8f2;
+  --bs-body-color-rgb: 248, 248, 242;
+  --bs-emphasis-color: #f8f8f2;
+  --bs-heading-color: #f8f8f2;
+  --bs-secondary-color: #afafab;
+  --bs-tertiary-color: #91918e;
+  --bs-secondary-bg: #1a1a1a;
+  --bs-tertiary-bg: #212121;
+  --bs-card-bg: #212121;
+  --bs-border-color: #121212;
+  --bs-border-color-translucent: rgba(248, 248, 242, 0.14);
+  --bs-primary: #f28c18;
+  --bs-primary-rgb: 242, 140, 24;
+  --bs-link-color: #f28c18;
+  --bs-link-hover-color: #f5a54b;
+}
+
+[data-theme="garden"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #e9e7e7;
+  --color-base-200: #dedcdc;
+  --color-base-300: #d1cfcf;
+  --color-base-content: #100f0f;
+  --color-primary: #5c7f67;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ecf4e7;
+  --color-accent: #fae5e5;
+  --color-neutral: #5d5656;
+  --color-info: #3abff8;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  /* Code Campus design system tokens */
+  --cc-primary: #5c7f67;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #4a6652;
+  --cc-primary-soft: #d5d8d5;
+  --cc-secondary: #ecf4e7;
+  --cc-accent: #fae5e5;
+  --cc-danger: #ef4444;
+  --cc-warning: #f59e0b;
+  --cc-success: #22c55e;
+  --cc-info: #3abff8;
+  --cc-surface: #e9e7e7;
+  --cc-surface-muted: #dedcdc;
+  --cc-background: #dedcdc;
+  --cc-border: #d1cfcf;
+  --cc-border-strong: #a7a5a5;
+  --cc-text: #100f0f;
+  --cc-muted: #5a5858;
+  --cc-text-soft: #787777;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(92, 127, 103, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #dedcdc;
+  --bs-body-bg-rgb: 233, 231, 231;
+  --bs-body-color: #100f0f;
+  --bs-body-color-rgb: 16, 15, 15;
+  --bs-emphasis-color: #100f0f;
+  --bs-heading-color: #100f0f;
+  --bs-secondary-color: #5a5858;
+  --bs-tertiary-color: #787777;
+  --bs-secondary-bg: #dedcdc;
+  --bs-tertiary-bg: #e9e7e7;
+  --bs-card-bg: #e9e7e7;
+  --bs-border-color: #d1cfcf;
+  --bs-border-color-translucent: rgba(16, 15, 15, 0.14);
+  --bs-primary: #5c7f67;
+  --bs-primary-rgb: 92, 127, 103;
+  --bs-link-color: #5c7f67;
+  --bs-link-hover-color: #4a6652;
+}
+
+[data-theme="forest"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #171212;
+  --color-base-200: #120e0e;
+  --color-base-300: #0d0a0a;
+  --color-base-content: #e4e4e7;
+  --color-primary: #1eb854;
+  --color-primary-content: #00140a;
+  --color-secondary: #1fd65f;
+  --color-accent: #d99330;
+  --color-neutral: #110e0e;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #1eb854;
+  --cc-primary-content: #00140a;
+  --cc-primary-dark: #50c87a;
+  --cc-primary-soft: #18331f;
+  --cc-secondary: #1fd65f;
+  --cc-accent: #d99330;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #171212;
+  --cc-surface-muted: #120e0e;
+  --cc-background: #120e0e;
+  --cc-border: #0d0a0a;
+  --cc-border-strong: #3c3a3b;
+  --cc-text: #e4e4e7;
+  --cc-muted: #9e9d9f;
+  --cc-text-soft: #827f81;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(30, 184, 84, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #120e0e;
+  --bs-body-bg-rgb: 23, 18, 18;
+  --bs-body-color: #e4e4e7;
+  --bs-body-color-rgb: 228, 228, 231;
+  --bs-emphasis-color: #e4e4e7;
+  --bs-heading-color: #e4e4e7;
+  --bs-secondary-color: #9e9d9f;
+  --bs-tertiary-color: #827f81;
+  --bs-secondary-bg: #120e0e;
+  --bs-tertiary-bg: #171212;
+  --bs-card-bg: #171212;
+  --bs-border-color: #0d0a0a;
+  --bs-border-color-translucent: rgba(228, 228, 231, 0.14);
+  --bs-primary: #1eb854;
+  --bs-primary-rgb: 30, 184, 84;
+  --bs-link-color: #1eb854;
+  --bs-link-hover-color: #50c87a;
+}
+
+[data-theme="aqua"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #345da7;
+  --color-base-200: #2b4f90;
+  --color-base-300: #224076;
+  --color-base-content: #f0f9ff;
+  --color-primary: #09ecf3;
+  --color-primary-content: #00232b;
+  --color-secondary: #966fb3;
+  --color-accent: #ffe999;
+  --color-neutral: #3b8ac4;
+  --color-info: #38bdf8;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+  --color-error: #fb7185;
+  /* Code Campus design system tokens */
+  --cc-primary: #09ecf3;
+  --cc-primary-content: #00232b;
+  --cc-primary-dark: #3ff0f6;
+  --cc-primary-soft: #2b7ab6;
+  --cc-secondary: #966fb3;
+  --cc-accent: #ffe999;
+  --cc-danger: #fb7185;
+  --cc-warning: #facc15;
+  --cc-success: #4ade80;
+  --cc-info: #38bdf8;
+  --cc-surface: #345da7;
+  --cc-surface-muted: #2b4f90;
+  --cc-background: #2b4f90;
+  --cc-border: #224076;
+  --cc-border-strong: #4f6994;
+  --cc-text: #f0f9ff;
+  --cc-muted: #b0c4e1;
+  --cc-text-soft: #96aed5;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(9, 236, 243, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #2b4f90;
+  --bs-body-bg-rgb: 52, 93, 167;
+  --bs-body-color: #f0f9ff;
+  --bs-body-color-rgb: 240, 249, 255;
+  --bs-emphasis-color: #f0f9ff;
+  --bs-heading-color: #f0f9ff;
+  --bs-secondary-color: #b0c4e1;
+  --bs-tertiary-color: #96aed5;
+  --bs-secondary-bg: #2b4f90;
+  --bs-tertiary-bg: #345da7;
+  --bs-card-bg: #345da7;
+  --bs-border-color: #224076;
+  --bs-border-color-translucent: rgba(240, 249, 255, 0.14);
+  --bs-primary: #09ecf3;
+  --bs-primary-rgb: 9, 236, 243;
+  --bs-link-color: #09ecf3;
+  --bs-link-hover-color: #3ff0f6;
+}
+
+[data-theme="lofi"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f2f2;
+  --color-base-300: #e6e5e5;
+  --color-base-content: #0d0d0d;
+  --color-primary: #0d0d0d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #1a1919;
+  --color-accent: #262626;
+  --color-neutral: #000000;
+  --color-info: #0070f3;
+  --color-success: #21cc51;
+  --color-warning: #ff6154;
+  --color-error: #de1c8d;
+  /* Code Campus design system tokens */
+  --cc-primary: #0d0d0d;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #0a0a0a;
+  --cc-primary-soft: #dddddd;
+  --cc-secondary: #1a1919;
+  --cc-accent: #262626;
+  --cc-danger: #de1c8d;
+  --cc-warning: #ff6154;
+  --cc-success: #21cc51;
+  --cc-info: #0070f3;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f2f2f2;
+  --cc-background: #f2f2f2;
+  --cc-border: #e6e5e5;
+  --cc-border-strong: #b6b5b5;
+  --cc-text: #0d0d0d;
+  --cc-muted: #5f5f5f;
+  --cc-text-soft: #818181;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(13, 13, 13, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f2f2f2;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #0d0d0d;
+  --bs-body-color-rgb: 13, 13, 13;
+  --bs-emphasis-color: #0d0d0d;
+  --bs-heading-color: #0d0d0d;
+  --bs-secondary-color: #5f5f5f;
+  --bs-tertiary-color: #818181;
+  --bs-secondary-bg: #f2f2f2;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e6e5e5;
+  --bs-border-color-translucent: rgba(13, 13, 13, 0.14);
+  --bs-primary: #0d0d0d;
+  --bs-primary-rgb: 13, 13, 13;
+  --bs-link-color: #0d0d0d;
+  --bs-link-hover-color: #0a0a0a;
+}
+
+[data-theme="pastel"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f9fafb;
+  --color-base-300: #e5e7eb;
+  --color-base-content: #334155;
+  --color-primary: #d1c1d7;
+  --color-primary-content: #2d1e33;
+  --color-secondary: #f6cbd1;
+  --color-accent: #b4e9d6;
+  --color-neutral: #70acc7;
+  --color-info: #38bdf8;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #fb7185;
+  /* Code Campus design system tokens */
+  --cc-primary: #d1c1d7;
+  --cc-primary-content: #2d1e33;
+  --cc-primary-dark: #a79aac;
+  --cc-primary-soft: #f9f6f9;
+  --cc-secondary: #f6cbd1;
+  --cc-accent: #b4e9d6;
+  --cc-danger: #fb7185;
+  --cc-warning: #fbbf24;
+  --cc-success: #4ade80;
+  --cc-info: #38bdf8;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f9fafb;
+  --cc-background: #f9fafb;
+  --cc-border: #e5e7eb;
+  --cc-border-strong: #bec2ca;
+  --cc-text: #334155;
+  --cc-muted: #78828f;
+  --cc-text-soft: #959ca7;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(209, 193, 215, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f9fafb;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #334155;
+  --bs-body-color-rgb: 51, 65, 85;
+  --bs-emphasis-color: #334155;
+  --bs-heading-color: #334155;
+  --bs-secondary-color: #78828f;
+  --bs-tertiary-color: #959ca7;
+  --bs-secondary-bg: #f9fafb;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e5e7eb;
+  --bs-border-color-translucent: rgba(51, 65, 85, 0.14);
+  --bs-primary: #d1c1d7;
+  --bs-primary-rgb: 209, 193, 215;
+  --bs-link-color: #d1c1d7;
+  --bs-link-hover-color: #a79aac;
+}
+
+[data-theme="fantasy"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f4f6;
+  --color-base-300: #e5e7eb;
+  --color-base-content: #1f2937;
+  --color-primary: #6e0b75;
+  --color-primary-content: #ffffff;
+  --color-secondary: #007ebd;
+  --color-accent: #f8860d;
+  --color-neutral: #1f2937;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #6e0b75;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #58095e;
+  --cc-primary-soft: #ebddec;
+  --cc-secondary: #007ebd;
+  --cc-accent: #f8860d;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f3f4f6;
+  --cc-background: #f3f4f6;
+  --cc-border: #e5e7eb;
+  --cc-border-strong: #b9bdc3;
+  --cc-text: #1f2937;
+  --cc-muted: #6b727b;
+  --cc-text-soft: #8b9097;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(110, 11, 117, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f3f4f6;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #1f2937;
+  --bs-body-color-rgb: 31, 41, 55;
+  --bs-emphasis-color: #1f2937;
+  --bs-heading-color: #1f2937;
+  --bs-secondary-color: #6b727b;
+  --bs-tertiary-color: #8b9097;
+  --bs-secondary-bg: #f3f4f6;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e5e7eb;
+  --bs-border-color-translucent: rgba(31, 41, 55, 0.14);
+  --bs-primary: #6e0b75;
+  --bs-primary-rgb: 110, 11, 117;
+  --bs-link-color: #6e0b75;
+  --bs-link-hover-color: #58095e;
+}
+
+[data-theme="wireframe"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #eeeeee;
+  --color-base-300: #dddddd;
+  --color-base-content: #111111;
+  --color-primary: #b8b8b8;
+  --color-primary-content: #111111;
+  --color-secondary: #b8b8b8;
+  --color-accent: #b8b8b8;
+  --color-neutral: #ebebeb;
+  --color-info: #0000ff;
+  --color-success: #008000;
+  --color-warning: #a6a659;
+  --color-error: #ff0000;
+  /* Code Campus design system tokens */
+  --cc-primary: #b8b8b8;
+  --cc-primary-content: #111111;
+  --cc-primary-dark: #939393;
+  --cc-primary-soft: #f5f5f5;
+  --cc-secondary: #b8b8b8;
+  --cc-accent: #b8b8b8;
+  --cc-danger: #ff0000;
+  --cc-warning: #a6a659;
+  --cc-success: #008000;
+  --cc-info: #0000ff;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #eeeeee;
+  --cc-background: #eeeeee;
+  --cc-border: #dddddd;
+  --cc-border-strong: #b0b0b0;
+  --cc-text: #111111;
+  --cc-muted: #626262;
+  --cc-text-soft: #838383;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(184, 184, 184, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #eeeeee;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #111111;
+  --bs-body-color-rgb: 17, 17, 17;
+  --bs-emphasis-color: #111111;
+  --bs-heading-color: #111111;
+  --bs-secondary-color: #626262;
+  --bs-tertiary-color: #838383;
+  --bs-secondary-bg: #eeeeee;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #dddddd;
+  --bs-border-color-translucent: rgba(17, 17, 17, 0.14);
+  --bs-primary: #b8b8b8;
+  --bs-primary-rgb: 184, 184, 184;
+  --bs-link-color: #b8b8b8;
+  --bs-link-hover-color: #939393;
+}
+
+[data-theme="black"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #000000;
+  --color-base-200: #0d0d0d;
+  --color-base-300: #1a1a1a;
+  --color-base-content: #e5e5e5;
+  --color-primary: #373737;
+  --color-primary-content: #ffffff;
+  --color-secondary: #373737;
+  --color-accent: #373737;
+  --color-neutral: #373737;
+  --color-info: #0070f3;
+  --color-success: #00a96e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  /* Code Campus design system tokens */
+  --cc-primary: #373737;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #636363;
+  --cc-primary-soft: #0b0b0b;
+  --cc-secondary: #373737;
+  --cc-accent: #373737;
+  --cc-danger: #ef4444;
+  --cc-warning: #f59e0b;
+  --cc-success: #00a96e;
+  --cc-info: #0070f3;
+  --cc-surface: #000000;
+  --cc-surface-muted: #0d0d0d;
+  --cc-background: #0d0d0d;
+  --cc-border: #1a1a1a;
+  --cc-border-strong: #474747;
+  --cc-text: #e5e5e5;
+  --cc-muted: #979797;
+  --cc-text-soft: #777777;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(55, 55, 55, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #0d0d0d;
+  --bs-body-bg-rgb: 0, 0, 0;
+  --bs-body-color: #e5e5e5;
+  --bs-body-color-rgb: 229, 229, 229;
+  --bs-emphasis-color: #e5e5e5;
+  --bs-heading-color: #e5e5e5;
+  --bs-secondary-color: #979797;
+  --bs-tertiary-color: #777777;
+  --bs-secondary-bg: #0d0d0d;
+  --bs-tertiary-bg: #000000;
+  --bs-card-bg: #000000;
+  --bs-border-color: #1a1a1a;
+  --bs-border-color-translucent: rgba(229, 229, 229, 0.14);
+  --bs-primary: #373737;
+  --bs-primary-rgb: 55, 55, 55;
+  --bs-link-color: #373737;
+  --bs-link-hover-color: #636363;
+}
+
+[data-theme="luxury"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #09090b;
+  --color-base-200: #171618;
+  --color-base-300: #2e2d2f;
+  --color-base-content: #dca54c;
+  --color-primary: #ffffff;
+  --color-primary-content: #09090b;
+  --color-secondary: #152747;
+  --color-accent: #513448;
+  --color-neutral: #331800;
+  --color-info: #66c6ff;
+  --color-success: #87d039;
+  --color-warning: #e2d562;
+  --color-error: #ff6f6f;
+  /* Code Campus design system tokens */
+  --cc-primary: #ffffff;
+  --cc-primary-content: #09090b;
+  --cc-primary-dark: #ffffff;
+  --cc-primary-soft: #3a3a3c;
+  --cc-secondary: #152747;
+  --cc-accent: #513448;
+  --cc-danger: #ff6f6f;
+  --cc-warning: #e2d562;
+  --cc-success: #87d039;
+  --cc-info: #66c6ff;
+  --cc-surface: #09090b;
+  --cc-surface-muted: #171618;
+  --cc-background: #171618;
+  --cc-border: #2e2d2f;
+  --cc-border-strong: #544735;
+  --cc-text: #dca54c;
+  --cc-muted: #947036;
+  --cc-text-soft: #775a2d;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #171618;
+  --bs-body-bg-rgb: 9, 9, 11;
+  --bs-body-color: #dca54c;
+  --bs-body-color-rgb: 220, 165, 76;
+  --bs-emphasis-color: #dca54c;
+  --bs-heading-color: #dca54c;
+  --bs-secondary-color: #947036;
+  --bs-tertiary-color: #775a2d;
+  --bs-secondary-bg: #171618;
+  --bs-tertiary-bg: #09090b;
+  --bs-card-bg: #09090b;
+  --bs-border-color: #2e2d2f;
+  --bs-border-color-translucent: rgba(220, 165, 76, 0.14);
+  --bs-primary: #ffffff;
+  --bs-primary-rgb: 255, 255, 255;
+  --bs-link-color: #ffffff;
+  --bs-link-hover-color: #ffffff;
+}
+
+[data-theme="dracula"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #282a36;
+  --color-base-200: #21222c;
+  --color-base-300: #191a21;
+  --color-base-content: #f8f8f2;
+  --color-primary: #ff79c6;
+  --color-primary-content: #282a36;
+  --color-secondary: #bd93f9;
+  --color-accent: #ffb86c;
+  --color-neutral: #414558;
+  --color-info: #8be9fd;
+  --color-success: #50fa7b;
+  --color-warning: #f1fa8c;
+  --color-error: #ff5555;
+  /* Code Campus design system tokens */
+  --cc-primary: #ff79c6;
+  --cc-primary-content: #282a36;
+  --cc-primary-dark: #ff96d3;
+  --cc-primary-soft: #533a53;
+  --cc-secondary: #bd93f9;
+  --cc-accent: #ffb86c;
+  --cc-danger: #ff5555;
+  --cc-warning: #f1fa8c;
+  --cc-success: #50fa7b;
+  --cc-info: #8be9fd;
+  --cc-surface: #282a36;
+  --cc-surface-muted: #21222c;
+  --cc-background: #21222c;
+  --cc-border: #191a21;
+  --cc-border-strong: #4a4b4f;
+  --cc-text: #f8f8f2;
+  --cc-muted: #b1b2b2;
+  --cc-text-soft: #949598;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(255, 121, 198, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #21222c;
+  --bs-body-bg-rgb: 40, 42, 54;
+  --bs-body-color: #f8f8f2;
+  --bs-body-color-rgb: 248, 248, 242;
+  --bs-emphasis-color: #f8f8f2;
+  --bs-heading-color: #f8f8f2;
+  --bs-secondary-color: #b1b2b2;
+  --bs-tertiary-color: #949598;
+  --bs-secondary-bg: #21222c;
+  --bs-tertiary-bg: #282a36;
+  --bs-card-bg: #282a36;
+  --bs-border-color: #191a21;
+  --bs-border-color-translucent: rgba(248, 248, 242, 0.14);
+  --bs-primary: #ff79c6;
+  --bs-primary-rgb: 255, 121, 198;
+  --bs-link-color: #ff79c6;
+  --bs-link-hover-color: #ff96d3;
+}
+
+[data-theme="cmyk"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f5f5;
+  --color-base-300: #e5e5e5;
+  --color-base-content: #1a1a1a;
+  --color-primary: #45aeee;
+  --color-primary-content: #082032;
+  --color-secondary: #e8488a;
+  --color-accent: #fff232;
+  --color-neutral: #1a1a1a;
+  --color-info: #4aa8c0;
+  --color-success: #823290;
+  --color-warning: #ee8133;
+  --color-error: #e93f33;
+  /* Code Campus design system tokens */
+  --cc-primary: #45aeee;
+  --cc-primary-content: #082032;
+  --cc-primary-dark: #378bbe;
+  --cc-primary-soft: #e5f4fd;
+  --cc-secondary: #e8488a;
+  --cc-accent: #fff232;
+  --cc-danger: #e93f33;
+  --cc-warning: #ee8133;
+  --cc-success: #823290;
+  --cc-info: #4aa8c0;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f5f5f5;
+  --cc-background: #f5f5f5;
+  --cc-border: #e5e5e5;
+  --cc-border-strong: #b8b8b8;
+  --cc-text: #1a1a1a;
+  --cc-muted: #686868;
+  --cc-text-soft: #888888;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(69, 174, 238, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f5f5f5;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #1a1a1a;
+  --bs-body-color-rgb: 26, 26, 26;
+  --bs-emphasis-color: #1a1a1a;
+  --bs-heading-color: #1a1a1a;
+  --bs-secondary-color: #686868;
+  --bs-tertiary-color: #888888;
+  --bs-secondary-bg: #f5f5f5;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e5e5e5;
+  --bs-border-color-translucent: rgba(26, 26, 26, 0.14);
+  --bs-primary: #45aeee;
+  --bs-primary-rgb: 69, 174, 238;
+  --bs-link-color: #45aeee;
+  --bs-link-hover-color: #378bbe;
+}
+
+[data-theme="autumn"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #f1f1f1;
+  --color-base-200: #e5e2df;
+  --color-base-300: #d6d1cd;
+  --color-base-content: #281f1a;
+  --color-primary: #8c0327;
+  --color-primary-content: #ffffff;
+  --color-secondary: #d85251;
+  --color-accent: #d59b6a;
+  --color-neutral: #826a5c;
+  --color-info: #42adbb;
+  --color-success: #499380;
+  --color-warning: #e97f14;
+  --color-error: #df1a2f;
+  /* Code Campus design system tokens */
+  --cc-primary: #8c0327;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #70021f;
+  --cc-primary-soft: #e3d0d5;
+  --cc-secondary: #d85251;
+  --cc-accent: #d59b6a;
+  --cc-danger: #df1a2f;
+  --cc-warning: #e97f14;
+  --cc-success: #499380;
+  --cc-info: #42adbb;
+  --cc-surface: #f1f1f1;
+  --cc-surface-muted: #e5e2df;
+  --cc-background: #e5e2df;
+  --cc-border: #d6d1cd;
+  --cc-border-strong: #b0aaa6;
+  --cc-text: #281f1a;
+  --cc-muted: #6c6663;
+  --cc-text-soft: #888481;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(140, 3, 39, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #e5e2df;
+  --bs-body-bg-rgb: 241, 241, 241;
+  --bs-body-color: #281f1a;
+  --bs-body-color-rgb: 40, 31, 26;
+  --bs-emphasis-color: #281f1a;
+  --bs-heading-color: #281f1a;
+  --bs-secondary-color: #6c6663;
+  --bs-tertiary-color: #888481;
+  --bs-secondary-bg: #e5e2df;
+  --bs-tertiary-bg: #f1f1f1;
+  --bs-card-bg: #f1f1f1;
+  --bs-border-color: #d6d1cd;
+  --bs-border-color-translucent: rgba(40, 31, 26, 0.14);
+  --bs-primary: #8c0327;
+  --bs-primary-rgb: 140, 3, 39;
+  --bs-link-color: #8c0327;
+  --bs-link-hover-color: #70021f;
+}
+
+[data-theme="business"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #202020;
+  --color-base-200: #1a1a1a;
+  --color-base-300: #141414;
+  --color-base-content: #f1f5f9;
+  --color-primary: #1c4e80;
+  --color-primary-content: #ffffff;
+  --color-secondary: #7c909a;
+  --color-accent: #ea6947;
+  --color-neutral: #23282e;
+  --color-info: #0091d5;
+  --color-success: #6bb187;
+  --color-warning: #dbae59;
+  --color-error: #ac3e31;
+  /* Code Campus design system tokens */
+  --cc-primary: #1c4e80;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #4e759c;
+  --cc-primary-soft: #1f2933;
+  --cc-secondary: #7c909a;
+  --cc-accent: #ea6947;
+  --cc-danger: #ac3e31;
+  --cc-warning: #dbae59;
+  --cc-success: #6bb187;
+  --cc-info: #0091d5;
+  --cc-surface: #202020;
+  --cc-surface-muted: #1a1a1a;
+  --cc-background: #1a1a1a;
+  --cc-border: #141414;
+  --cc-border-strong: #454646;
+  --cc-text: #f1f5f9;
+  --cc-muted: #aaadaf;
+  --cc-text-soft: #8d8f91;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(28, 78, 128, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #1a1a1a;
+  --bs-body-bg-rgb: 32, 32, 32;
+  --bs-body-color: #f1f5f9;
+  --bs-body-color-rgb: 241, 245, 249;
+  --bs-emphasis-color: #f1f5f9;
+  --bs-heading-color: #f1f5f9;
+  --bs-secondary-color: #aaadaf;
+  --bs-tertiary-color: #8d8f91;
+  --bs-secondary-bg: #1a1a1a;
+  --bs-tertiary-bg: #202020;
+  --bs-card-bg: #202020;
+  --bs-border-color: #141414;
+  --bs-border-color-translucent: rgba(241, 245, 249, 0.14);
+  --bs-primary: #1c4e80;
+  --bs-primary-rgb: 28, 78, 128;
+  --bs-link-color: #1c4e80;
+  --bs-link-hover-color: #4e759c;
+}
+
+[data-theme="acid"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #fafafa;
+  --color-base-200: #f0f0f5;
+  --color-base-300: #e0e0ec;
+  --color-base-content: #191a3f;
+  --color-primary: #ff00f4;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ff7400;
+  --color-accent: #cbfd03;
+  --color-neutral: #191a3f;
+  --color-info: #3194f6;
+  --color-success: #5ec992;
+  --color-warning: #f7e135;
+  --color-error: #e91600;
+  /* Code Campus design system tokens */
+  --cc-primary: #ff00f4;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #cc00c3;
+  --cc-primary-soft: #fbd7f9;
+  --cc-secondary: #ff7400;
+  --cc-accent: #cbfd03;
+  --cc-danger: #e91600;
+  --cc-warning: #f7e135;
+  --cc-success: #5ec992;
+  --cc-info: #3194f6;
+  --cc-surface: #fafafa;
+  --cc-surface-muted: #f0f0f5;
+  --cc-background: #f0f0f5;
+  --cc-border: #e0e0ec;
+  --cc-border-strong: #b4b4c6;
+  --cc-text: #191a3f;
+  --cc-muted: #66667f;
+  --cc-text-soft: #858699;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(255, 0, 244, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f0f0f5;
+  --bs-body-bg-rgb: 250, 250, 250;
+  --bs-body-color: #191a3f;
+  --bs-body-color-rgb: 25, 26, 63;
+  --bs-emphasis-color: #191a3f;
+  --bs-heading-color: #191a3f;
+  --bs-secondary-color: #66667f;
+  --bs-tertiary-color: #858699;
+  --bs-secondary-bg: #f0f0f5;
+  --bs-tertiary-bg: #fafafa;
+  --bs-card-bg: #fafafa;
+  --bs-border-color: #e0e0ec;
+  --bs-border-color-translucent: rgba(25, 26, 63, 0.14);
+  --bs-primary: #ff00f4;
+  --bs-primary-rgb: 255, 0, 244;
+  --bs-link-color: #ff00f4;
+  --bs-link-hover-color: #cc00c3;
+}
+
+[data-theme="lemonade"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f7ec;
+  --color-base-300: #e7ebd8;
+  --color-base-content: #1e2918;
+  --color-primary: #519903;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e9e92f;
+  --color-accent: #f7f9ca;
+  --color-neutral: #191a3f;
+  --color-info: #3abff8;
+  --color-success: #36d399;
+  --color-warning: #fbbd23;
+  --color-error: #f87272;
+  /* Code Campus design system tokens */
+  --cc-primary: #519903;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #417a02;
+  --cc-primary-soft: #e7f1dc;
+  --cc-secondary: #e9e92f;
+  --cc-accent: #f7f9ca;
+  --cc-danger: #f87272;
+  --cc-warning: #fbbd23;
+  --cc-success: #36d399;
+  --cc-info: #3abff8;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f5f7ec;
+  --cc-background: #f5f7ec;
+  --cc-border: #e7ebd8;
+  --cc-border-strong: #bbc0ae;
+  --cc-text: #1e2918;
+  --cc-muted: #6b7267;
+  --cc-text-soft: #8a9087;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(81, 153, 3, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f5f7ec;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #1e2918;
+  --bs-body-color-rgb: 30, 41, 24;
+  --bs-emphasis-color: #1e2918;
+  --bs-heading-color: #1e2918;
+  --bs-secondary-color: #6b7267;
+  --bs-tertiary-color: #8a9087;
+  --bs-secondary-bg: #f5f7ec;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e7ebd8;
+  --bs-border-color-translucent: rgba(30, 41, 24, 0.14);
+  --bs-primary: #519903;
+  --bs-primary-rgb: 81, 153, 3;
+  --bs-link-color: #519903;
+  --bs-link-hover-color: #417a02;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #0f172a;
+  --color-base-200: #0b1120;
+  --color-base-300: #1e293b;
+  --color-base-content: #e2e8f0;
+  --color-primary: #38bdf8;
+  --color-primary-content: #082f49;
+  --color-secondary: #818cf8;
+  --color-accent: #f471b5;
+  --color-neutral: #1e293b;
+  --color-info: #0ca5e9;
+  --color-success: #2dd4bf;
+  --color-warning: #f4bf50;
+  --color-error: #fb7085;
+  /* Code Campus design system tokens */
+  --cc-primary: #38bdf8;
+  --cc-primary-content: #082f49;
+  --cc-primary-dark: #64ccfa;
+  --cc-primary-soft: #173853;
+  --cc-secondary: #818cf8;
+  --cc-accent: #f471b5;
+  --cc-danger: #fb7085;
+  --cc-warning: #f4bf50;
+  --cc-success: #2dd4bf;
+  --cc-info: #0ca5e9;
+  --cc-surface: #0f172a;
+  --cc-surface-muted: #0b1120;
+  --cc-background: #0b1120;
+  --cc-border: #1e293b;
+  --cc-border-strong: #495363;
+  --cc-text: #e2e8f0;
+  --cc-muted: #9aa1ad;
+  --cc-text-soft: #7d8491;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #0b1120;
+  --bs-body-bg-rgb: 15, 23, 42;
+  --bs-body-color: #e2e8f0;
+  --bs-body-color-rgb: 226, 232, 240;
+  --bs-emphasis-color: #e2e8f0;
+  --bs-heading-color: #e2e8f0;
+  --bs-secondary-color: #9aa1ad;
+  --bs-tertiary-color: #7d8491;
+  --bs-secondary-bg: #0b1120;
+  --bs-tertiary-bg: #0f172a;
+  --bs-card-bg: #0f172a;
+  --bs-border-color: #1e293b;
+  --bs-border-color-translucent: rgba(226, 232, 240, 0.14);
+  --bs-primary: #38bdf8;
+  --bs-primary-rgb: 56, 189, 248;
+  --bs-link-color: #38bdf8;
+  --bs-link-hover-color: #64ccfa;
+}
+
+[data-theme="coffee"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #20161f;
+  --color-base-200: #181017;
+  --color-base-300: #120c12;
+  --color-base-content: #f0e1cf;
+  --color-primary: #db924b;
+  --color-primary-content: #20161f;
+  --color-secondary: #263e3f;
+  --color-accent: #10576d;
+  --color-neutral: #120c12;
+  --color-info: #8dcac1;
+  --color-success: #9db787;
+  --color-warning: #ffd25f;
+  --color-error: #fc9581;
+  /* Code Campus design system tokens */
+  --cc-primary: #db924b;
+  --cc-primary-content: #20161f;
+  --cc-primary-dark: #e3aa73;
+  --cc-primary-soft: #452f28;
+  --cc-secondary: #263e3f;
+  --cc-accent: #10576d;
+  --cc-danger: #fc9581;
+  --cc-warning: #ffd25f;
+  --cc-success: #9db787;
+  --cc-info: #8dcac1;
+  --cc-surface: #20161f;
+  --cc-surface-muted: #181017;
+  --cc-background: #181017;
+  --cc-border: #120c12;
+  --cc-border-strong: #433b3c;
+  --cc-text: #f0e1cf;
+  --cc-muted: #a99c93;
+  --cc-text-soft: #8c807b;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(219, 146, 75, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #181017;
+  --bs-body-bg-rgb: 32, 22, 31;
+  --bs-body-color: #f0e1cf;
+  --bs-body-color-rgb: 240, 225, 207;
+  --bs-emphasis-color: #f0e1cf;
+  --bs-heading-color: #f0e1cf;
+  --bs-secondary-color: #a99c93;
+  --bs-tertiary-color: #8c807b;
+  --bs-secondary-bg: #181017;
+  --bs-tertiary-bg: #20161f;
+  --bs-card-bg: #20161f;
+  --bs-border-color: #120c12;
+  --bs-border-color-translucent: rgba(240, 225, 207, 0.14);
+  --bs-primary: #db924b;
+  --bs-primary-rgb: 219, 146, 75;
+  --bs-link-color: #db924b;
+  --bs-link-hover-color: #e3aa73;
+}
+
+[data-theme="winter"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f7ff;
+  --color-base-300: #e3e9f4;
+  --color-base-content: #394e6a;
+  --color-primary: #047aff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #463aa2;
+  --color-accent: #c148ac;
+  --color-neutral: #021431;
+  --color-info: #93e7fb;
+  --color-success: #81cfd1;
+  --color-warning: #efd7bb;
+  --color-error: #e58b8b;
+  /* Code Campus design system tokens */
+  --cc-primary: #047aff;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #0362cc;
+  --cc-primary-soft: #dcecff;
+  --cc-secondary: #463aa2;
+  --cc-accent: #c148ac;
+  --cc-danger: #e58b8b;
+  --cc-warning: #efd7bb;
+  --cc-success: #81cfd1;
+  --cc-info: #93e7fb;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f2f7ff;
+  --cc-background: #f2f7ff;
+  --cc-border: #e3e9f4;
+  --cc-border-strong: #bec7d6;
+  --cc-text: #394e6a;
+  --cc-muted: #7c8a9d;
+  --cc-text-soft: #98a3b2;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(4, 122, 255, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f2f7ff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: #394e6a;
+  --bs-body-color-rgb: 57, 78, 106;
+  --bs-emphasis-color: #394e6a;
+  --bs-heading-color: #394e6a;
+  --bs-secondary-color: #7c8a9d;
+  --bs-tertiary-color: #98a3b2;
+  --bs-secondary-bg: #f2f7ff;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #e3e9f4;
+  --bs-border-color-translucent: rgba(57, 78, 106, 0.14);
+  --bs-primary: #047aff;
+  --bs-primary-rgb: 4, 122, 255;
+  --bs-link-color: #047aff;
+  --bs-link-hover-color: #0362cc;
+}
+
+[data-theme="dim"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #2a303c;
+  --color-base-200: #242933;
+  --color-base-300: #20252e;
+  --color-base-content: #e2e8f0;
+  --color-primary: #9fe88d;
+  --color-primary-content: #152610;
+  --color-secondary: #ff7d5c;
+  --color-accent: #c792e9;
+  --color-neutral: #1c212b;
+  --color-info: #28ebff;
+  --color-success: #62efbd;
+  --color-warning: #efd057;
+  --color-error: #ffae9b;
+  /* Code Campus design system tokens */
+  --cc-primary: #9fe88d;
+  --cc-primary-content: #152610;
+  --cc-primary-dark: #b4eda6;
+  --cc-primary-soft: #41554c;
+  --cc-secondary: #ff7d5c;
+  --cc-accent: #c792e9;
+  --cc-danger: #ffae9b;
+  --cc-warning: #efd057;
+  --cc-success: #62efbd;
+  --cc-info: #28ebff;
+  --cc-surface: #2a303c;
+  --cc-surface-muted: #242933;
+  --cc-background: #242933;
+  --cc-border: #20252e;
+  --cc-border-strong: #4b5059;
+  --cc-text: #e2e8f0;
+  --cc-muted: #a3a9b3;
+  --cc-text-soft: #8a909a;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(159, 232, 141, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #242933;
+  --bs-body-bg-rgb: 42, 48, 60;
+  --bs-body-color: #e2e8f0;
+  --bs-body-color-rgb: 226, 232, 240;
+  --bs-emphasis-color: #e2e8f0;
+  --bs-heading-color: #e2e8f0;
+  --bs-secondary-color: #a3a9b3;
+  --bs-tertiary-color: #8a909a;
+  --bs-secondary-bg: #242933;
+  --bs-tertiary-bg: #2a303c;
+  --bs-card-bg: #2a303c;
+  --bs-border-color: #20252e;
+  --bs-border-color-translucent: rgba(226, 232, 240, 0.14);
+  --bs-primary: #9fe88d;
+  --bs-primary-rgb: 159, 232, 141;
+  --bs-link-color: #9fe88d;
+  --bs-link-hover-color: #b4eda6;
+}
+
+[data-theme="nord"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #eceff4;
+  --color-base-200: #e5e9f0;
+  --color-base-300: #d8dee9;
+  --color-base-content: #2e3440;
+  --color-primary: #5e81ac;
+  --color-primary-content: #ffffff;
+  --color-secondary: #81a1c1;
+  --color-accent: #88c0d0;
+  --color-neutral: #4c566a;
+  --color-info: #b48ead;
+  --color-success: #a3be8c;
+  --color-warning: #ebcb8b;
+  --color-error: #bf616a;
+  /* Code Campus design system tokens */
+  --cc-primary: #5e81ac;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #4b678a;
+  --cc-primary-soft: #d8e0ea;
+  --cc-secondary: #81a1c1;
+  --cc-accent: #88c0d0;
+  --cc-danger: #bf616a;
+  --cc-warning: #ebcb8b;
+  --cc-success: #a3be8c;
+  --cc-info: #b48ead;
+  --cc-surface: #eceff4;
+  --cc-surface-muted: #e5e9f0;
+  --cc-background: #e5e9f0;
+  --cc-border: #d8dee9;
+  --cc-border-strong: #b3b9c4;
+  --cc-text: #2e3440;
+  --cc-muted: #6f747d;
+  --cc-text-soft: #898e96;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(94, 129, 172, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #e5e9f0;
+  --bs-body-bg-rgb: 236, 239, 244;
+  --bs-body-color: #2e3440;
+  --bs-body-color-rgb: 46, 52, 64;
+  --bs-emphasis-color: #2e3440;
+  --bs-heading-color: #2e3440;
+  --bs-secondary-color: #6f747d;
+  --bs-tertiary-color: #898e96;
+  --bs-secondary-bg: #e5e9f0;
+  --bs-tertiary-bg: #eceff4;
+  --bs-card-bg: #eceff4;
+  --bs-border-color: #d8dee9;
+  --bs-border-color-translucent: rgba(46, 52, 64, 0.14);
+  --bs-primary: #5e81ac;
+  --bs-primary-rgb: 94, 129, 172;
+  --bs-link-color: #5e81ac;
+  --bs-link-hover-color: #4b678a;
+}
+
+[data-theme="sunset"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #121c22;
+  --color-base-200: #0e171c;
+  --color-base-300: #1c2a33;
+  --color-base-content: #e2edf2;
+  --color-primary: #ff865b;
+  --color-primary-content: #1f0b04;
+  --color-secondary: #fd6f9c;
+  --color-accent: #b387fa;
+  --color-neutral: #252936;
+  --color-info: #89e0eb;
+  --color-success: #addfad;
+  --color-warning: #f1c891;
+  --color-error: #ffbbbd;
+  /* Code Campus design system tokens */
+  --cc-primary: #ff865b;
+  --cc-primary-content: #1f0b04;
+  --cc-primary-dark: #ffa17f;
+  --cc-primary-soft: #41312d;
+  --cc-secondary: #fd6f9c;
+  --cc-accent: #b387fa;
+  --cc-danger: #ffbbbd;
+  --cc-warning: #f1c891;
+  --cc-success: #addfad;
+  --cc-info: #89e0eb;
+  --cc-surface: #121c22;
+  --cc-surface-muted: #0e171c;
+  --cc-background: #0e171c;
+  --cc-border: #1c2a33;
+  --cc-border-strong: #48555d;
+  --cc-text: #e2edf2;
+  --cc-muted: #9ba6ab;
+  --cc-text-soft: #7e898e;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(255, 134, 91, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #0e171c;
+  --bs-body-bg-rgb: 18, 28, 34;
+  --bs-body-color: #e2edf2;
+  --bs-body-color-rgb: 226, 237, 242;
+  --bs-emphasis-color: #e2edf2;
+  --bs-heading-color: #e2edf2;
+  --bs-secondary-color: #9ba6ab;
+  --bs-tertiary-color: #7e898e;
+  --bs-secondary-bg: #0e171c;
+  --bs-tertiary-bg: #121c22;
+  --bs-card-bg: #121c22;
+  --bs-border-color: #1c2a33;
+  --bs-border-color-translucent: rgba(226, 237, 242, 0.14);
+  --bs-primary: #ff865b;
+  --bs-primary-rgb: 255, 134, 91;
+  --bs-link-color: #ff865b;
+  --bs-link-hover-color: #ffa17f;
+}
+
+[data-theme="caramellatte"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #fff7ed;
+  --color-base-200: #f7e8d8;
+  --color-base-300: #ebd5bc;
+  --color-base-content: #3f2412;
+  --color-primary: #7a4d2c;
+  --color-primary-content: #fff7ed;
+  --color-secondary: #b87333;
+  --color-accent: #d49a6a;
+  --color-neutral: #4a2c2a;
+  --color-info: #38bdf8;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  /* Code Campus design system tokens */
+  --cc-primary: #7a4d2c;
+  --cc-primary-content: #fff7ed;
+  --cc-primary-dark: #623e23;
+  --cc-primary-soft: #ecdfd2;
+  --cc-secondary: #b87333;
+  --cc-accent: #d49a6a;
+  --cc-danger: #dc2626;
+  --cc-warning: #d97706;
+  --cc-success: #16a34a;
+  --cc-info: #38bdf8;
+  --cc-surface: #fff7ed;
+  --cc-surface-muted: #f7e8d8;
+  --cc-background: #f7e8d8;
+  --cc-border: #ebd5bc;
+  --cc-border-strong: #c5ae97;
+  --cc-text: #3f2412;
+  --cc-muted: #806c5c;
+  --cc-text-soft: #9b897b;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(122, 77, 44, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #f7e8d8;
+  --bs-body-bg-rgb: 255, 247, 237;
+  --bs-body-color: #3f2412;
+  --bs-body-color-rgb: 63, 36, 18;
+  --bs-emphasis-color: #3f2412;
+  --bs-heading-color: #3f2412;
+  --bs-secondary-color: #806c5c;
+  --bs-tertiary-color: #9b897b;
+  --bs-secondary-bg: #f7e8d8;
+  --bs-tertiary-bg: #fff7ed;
+  --bs-card-bg: #fff7ed;
+  --bs-border-color: #ebd5bc;
+  --bs-border-color-translucent: rgba(63, 36, 18, 0.14);
+  --bs-primary: #7a4d2c;
+  --bs-primary-rgb: 122, 77, 44;
+  --bs-link-color: #7a4d2c;
+  --bs-link-hover-color: #623e23;
+}
+
+[data-theme="abyss"] {
+  color-scheme: dark;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #001e29;
+  --color-base-200: #001720;
+  --color-base-300: #0a2a38;
+  --color-base-content: #d7f0eb;
+  --color-primary: #b8ff3c;
+  --color-primary-content: #06150f;
+  --color-secondary: #9e7aff;
+  --color-accent: #2de2e6;
+  --color-neutral: #182d36;
+  --color-info: #38bdf8;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+  --color-error: #fb7185;
+  /* Code Campus design system tokens */
+  --cc-primary: #b8ff3c;
+  --cc-primary-content: #06150f;
+  --cc-primary-dark: #c8ff67;
+  --cc-primary-soft: #254b2d;
+  --cc-secondary: #9e7aff;
+  --cc-accent: #2de2e6;
+  --cc-danger: #fb7185;
+  --cc-warning: #facc15;
+  --cc-success: #4ade80;
+  --cc-info: #38bdf8;
+  --cc-surface: #001e29;
+  --cc-surface-muted: #001720;
+  --cc-background: #001720;
+  --cc-border: #0a2a38;
+  --cc-border-strong: #37565f;
+  --cc-text: #d7f0eb;
+  --cc-muted: #8ea9a9;
+  --cc-text-soft: #708b8e;
+  --cc-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --cc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --cc-focus-ring: 0 0 0 3px rgba(184, 255, 60, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #001720;
+  --bs-body-bg-rgb: 0, 30, 41;
+  --bs-body-color: #d7f0eb;
+  --bs-body-color-rgb: 215, 240, 235;
+  --bs-emphasis-color: #d7f0eb;
+  --bs-heading-color: #d7f0eb;
+  --bs-secondary-color: #8ea9a9;
+  --bs-tertiary-color: #708b8e;
+  --bs-secondary-bg: #001720;
+  --bs-tertiary-bg: #001e29;
+  --bs-card-bg: #001e29;
+  --bs-border-color: #0a2a38;
+  --bs-border-color-translucent: rgba(215, 240, 235, 0.14);
+  --bs-primary: #b8ff3c;
+  --bs-primary-rgb: 184, 255, 60;
+  --bs-link-color: #b8ff3c;
+  --bs-link-hover-color: #c8ff67;
+}
+
+[data-theme="silk"] {
+  color-scheme: light;
+  /* DaisyUI v5 palette tokens */
+  --color-base-100: #f8f7f4;
+  --color-base-200: #efede8;
+  --color-base-300: #e3e0d8;
+  --color-base-content: #1c1c1e;
+  --color-primary: #1c1c1e;
+  --color-primary-content: #ffffff;
+  --color-secondary: #48484a;
+  --color-accent: #636366;
+  --color-neutral: #2c2c2e;
+  --color-info: #2563eb;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  /* Code Campus design system tokens */
+  --cc-primary: #1c1c1e;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #161618;
+  --cc-primary-soft: #d9d8d6;
+  --cc-secondary: #48484a;
+  --cc-accent: #636366;
+  --cc-danger: #dc2626;
+  --cc-warning: #d97706;
+  --cc-success: #16a34a;
+  --cc-info: #2563eb;
+  --cc-surface: #f8f7f4;
+  --cc-surface-muted: #efede8;
+  --cc-background: #efede8;
+  --cc-border: #e3e0d8;
+  --cc-border-strong: #b7b5af;
+  --cc-text: #1c1c1e;
+  --cc-muted: #676667;
+  --cc-text-soft: #868585;
+  --cc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.09);
+  --cc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --cc-focus-ring: 0 0 0 3px rgba(28, 28, 30, 0.25);
+  /* Bootstrap 5 semantic bridge */
+  --bs-body-bg: #efede8;
+  --bs-body-bg-rgb: 248, 247, 244;
+  --bs-body-color: #1c1c1e;
+  --bs-body-color-rgb: 28, 28, 30;
+  --bs-emphasis-color: #1c1c1e;
+  --bs-heading-color: #1c1c1e;
+  --bs-secondary-color: #676667;
+  --bs-tertiary-color: #868585;
+  --bs-secondary-bg: #efede8;
+  --bs-tertiary-bg: #f8f7f4;
+  --bs-card-bg: #f8f7f4;
+  --bs-border-color: #e3e0d8;
+  --bs-border-color-translucent: rgba(28, 28, 30, 0.14);
+  --bs-primary: #1c1c1e;
+  --bs-primary-rgb: 28, 28, 30;
+  --bs-link-color: #1c1c1e;
+  --bs-link-hover-color: #161618;
+}
+
+/* Global theme bridge across Bootstrap & Code Campus surfaces */
+html[data-theme],
+html[data-theme] body {
+  background-color: var(--cc-background) !important;
+  color: var(--cc-text) !important;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Cards, modals, dropdowns, offcanvas, list groups, header & footer */
+html[data-theme] .card,
+html[data-theme] .modal-content,
+html[data-theme] .dropdown-menu,
+html[data-theme] .offcanvas,
+html[data-theme] .list-group-item,
+html[data-theme] .cc-card,
+html[data-theme] .cc-site-header,
+html[data-theme] .cc-site-footer {
+  background-color: var(--cc-surface) !important;
+  color: var(--cc-text) !important;
+  border-color: var(--cc-border) !important;
+}
+
+html[data-theme] .card-header,
+html[data-theme] .card-footer,
+html[data-theme] .modal-header,
+html[data-theme] .modal-footer {
+  background-color: var(--cc-surface-muted) !important;
+  border-color: var(--cc-border) !important;
+  color: var(--cc-text) !important;
+}
+
+html[data-theme] .dropdown-item {
+  color: var(--cc-text) !important;
+}
+html[data-theme] .dropdown-item:hover,
+html[data-theme] .dropdown-item:focus {
+  background-color: var(--cc-primary-soft) !important;
+  color: var(--cc-text) !important;
+}
+
+/* Bootstrap background & text utilities follow the active DaisyUI theme */
+html[data-theme] .bg-white,
+html[data-theme] .bg-body {
+  background-color: var(--cc-surface) !important;
+  color: var(--cc-text) !important;
+}
+html[data-theme] .bg-light,
+html[data-theme] .bg-body-tertiary,
+html[data-theme] .bg-body-secondary {
+  background-color: var(--cc-surface-muted) !important;
+  color: var(--cc-text) !important;
+}
+html[data-theme] .text-dark,
+html[data-theme] .text-body {
+  color: var(--cc-text) !important;
+}
+html[data-theme] .text-muted,
+html[data-theme] .text-secondary {
+  color: var(--cc-muted) !important;
+}
+
+/* Forms */
+html[data-theme] .form-control,
+html[data-theme] .form-select,
+html[data-theme] .cc-input,
+html[data-theme] .cc-select,
+html[data-theme] .cc-textarea {
+  background-color: var(--cc-surface-muted) !important;
+  color: var(--cc-text) !important;
+  border-color: var(--cc-border) !important;
+}
+html[data-theme] .form-control:focus,
+html[data-theme] .form-select:focus {
+  border-color: var(--cc-primary) !important;
+  box-shadow: var(--cc-focus-ring) !important;
+}
+html[data-theme] .form-control::placeholder,
+html[data-theme] textarea::placeholder,
+html[data-theme] input::placeholder {
+  color: var(--cc-text-soft) !important;
+}
+
+/* Primary button follows theme primary */
+html[data-theme] .btn-primary,
+html[data-theme] .cc-btn-primary {
+  background-color: var(--cc-primary) !important;
+  border-color: var(--cc-primary) !important;
+  color: var(--cc-primary-content, #ffffff) !important;
+}
+html[data-theme] .btn-primary:hover,
+html[data-theme] .cc-btn-primary:hover {
+  background-color: var(--cc-primary-dark) !important;
+  border-color: var(--cc-primary-dark) !important;
+}
+html[data-theme] .btn-outline-primary {
+  color: var(--cc-primary) !important;
+  border-color: var(--cc-primary) !important;
+}
+html[data-theme] .btn-outline-primary:hover {
+  background-color: var(--cc-primary) !important;
+  color: var(--cc-primary-content, #ffffff) !important;
+}
+
+/* Tables */
+html[data-theme] .table {
+  --bs-table-bg: var(--cc-surface);
+  --bs-table-color: var(--cc-text);
+  --bs-table-border-color: var(--cc-border);
+  --bs-table-hover-bg: var(--cc-primary-soft);
+  --bs-table-striped-bg: var(--cc-surface-muted);
+  color: var(--cc-text) !important;
+}
+
+/* Header & Footer links follow active theme */
+html[data-theme] .cc-site-header .nav-link,
+html[data-theme] .cc-site-footer .small,
+html[data-theme] .cc-site-footer li,
+html[data-theme] .cc-site-footer a {
+  color: var(--cc-muted) !important;
+}
+html[data-theme] .cc-site-header .nav-link:hover,
+html[data-theme] .cc-site-header .nav-link.active,
+html[data-theme] .cc-site-footer a:hover {
+  color: var(--cc-primary) !important;
+}
+html[data-theme] .cc-site-footer .fw-bold,
+html[data-theme] .cc-site-footer .fs-5 {
+  color: var(--cc-text) !important;
+}
+
+/* Border helpers */
+html[data-theme] .border,
+html[data-theme] .border-top,
+html[data-theme] .border-bottom,
+html[data-theme] .border-start,
+html[data-theme] .border-end {
+  border-color: var(--cc-border) !important;
+}
+
+/* CodeBot AI Chatbot adapts to every DaisyUI theme */
+html[data-theme] .ai-chatbot-window {
+  background: var(--cc-surface) !important;
+  border-color: var(--cc-border) !important;
+  color: var(--cc-text) !important;
+  box-shadow: var(--cc-shadow-md) !important;
+}
+html[data-theme] .ai-chat-header {
+  background: var(--cc-primary-soft) !important;
+  border-bottom-color: var(--cc-border) !important;
+}
+html[data-theme] .ai-title {
+  color: var(--cc-text) !important;
+}
+html[data-theme] .ai-status {
+  color: var(--cc-muted) !important;
+}
+html[data-theme] .ai-icon-btn {
+  background: var(--cc-surface) !important;
+  color: var(--cc-muted) !important;
+  border: 1px solid var(--cc-border) !important;
+}
+html[data-theme] .ai-bubble.assistant .ai-bubble-content {
+  background: var(--cc-surface-muted) !important;
+  border-color: var(--cc-border) !important;
+  color: var(--cc-text) !important;
+}
+html[data-theme] .ai-bubble.user .ai-bubble-content {
+  background: var(--cc-primary) !important;
+  color: var(--cc-primary-content, #ffffff) !important;
+}
+html[data-theme] .ai-input-area {
+  background: var(--cc-surface-muted) !important;
+  border-top-color: var(--cc-border) !important;
+}
+html[data-theme] .ai-input {
+  background: var(--cc-surface) !important;
+  border-color: var(--cc-border) !important;
+  color: var(--cc-text) !important;
+}
+html[data-theme] .ai-send-btn {
+  background: var(--cc-primary) !important;
+  color: var(--cc-primary-content, #ffffff) !important;
+}
+html[data-theme] .ai-chatbot-trigger {
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-secondary)) !important;
+}

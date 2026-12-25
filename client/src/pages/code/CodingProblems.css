@@ -910,172 +910,172 @@
 /* =========================================================
    DARK MODE SYSTEM (MATCHING PROFILE & LEETCODE PALETTE)
    ========================================================= */
-[data-theme="dark"] .cc-problems-shell {
+[data-theme-mode="dark"] .cc-problems-shell {
   background: transparent !important;
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-problems-card,
-[data-theme="dark"] .cc-leetcode-table-card,
-[data-theme="dark"] .cc-problem-item-card,
-[data-theme="dark"] .cc-multiselect-menu,
-[data-theme="dark"] .cc-problems-empty-box {
+[data-theme-mode="dark"] .cc-problems-card,
+[data-theme-mode="dark"] .cc-leetcode-table-card,
+[data-theme-mode="dark"] .cc-problem-item-card,
+[data-theme-mode="dark"] .cc-multiselect-menu,
+[data-theme-mode="dark"] .cc-problems-empty-box {
   background: #161b22 !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
 }
 
-[data-theme="dark"] .cc-problems-eyebrow {
+[data-theme-mode="dark"] .cc-problems-eyebrow {
   color: #58a6ff !important;
 }
 
-[data-theme="dark"] .cc-problems-heading h1,
-[data-theme="dark"] .cc-problems-section-title h2,
-[data-theme="dark"] .cc-donut-solved-num,
-[data-theme="dark"] .cc-diff-counts,
-[data-theme="dark"] .cc-session-stat-val,
-[data-theme="dark"] .cc-table-problem-link,
-[data-theme="dark"] .cc-problem-item-title,
-[data-theme="dark"] .cc-problems-empty-box h3 {
+[data-theme-mode="dark"] .cc-problems-heading h1,
+[data-theme-mode="dark"] .cc-problems-section-title h2,
+[data-theme-mode="dark"] .cc-donut-solved-num,
+[data-theme-mode="dark"] .cc-diff-counts,
+[data-theme-mode="dark"] .cc-session-stat-val,
+[data-theme-mode="dark"] .cc-table-problem-link,
+[data-theme-mode="dark"] .cc-problem-item-title,
+[data-theme-mode="dark"] .cc-problems-empty-box h3 {
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-problems-heading p,
-[data-theme="dark"] .cc-problems-section-meta,
-[data-theme="dark"] .cc-donut-total-num,
-[data-theme="dark"] .cc-donut-label,
-[data-theme="dark"] .cc-diff-counts span,
-[data-theme="dark"] .cc-session-stat-label,
-[data-theme="dark"] .cc-table-topic-tag,
-[data-theme="dark"] .cc-problem-item-desc,
-[data-theme="dark"] .cc-problem-item-meta,
-[data-theme="dark"] .cc-problems-empty-box p {
+[data-theme-mode="dark"] .cc-problems-heading p,
+[data-theme-mode="dark"] .cc-problems-section-meta,
+[data-theme-mode="dark"] .cc-donut-total-num,
+[data-theme-mode="dark"] .cc-donut-label,
+[data-theme-mode="dark"] .cc-diff-counts span,
+[data-theme-mode="dark"] .cc-session-stat-label,
+[data-theme-mode="dark"] .cc-table-topic-tag,
+[data-theme-mode="dark"] .cc-problem-item-desc,
+[data-theme-mode="dark"] .cc-problem-item-meta,
+[data-theme-mode="dark"] .cc-problems-empty-box p {
   color: #8b949e !important;
 }
 
-[data-theme="dark"] .cc-problems-section-title,
-[data-theme="dark"] .cc-leetcode-table thead th,
-[data-theme="dark"] .cc-leetcode-table tbody tr,
-[data-theme="dark"] .cc-problem-item-footer,
-[data-theme="dark"] .cc-multiselect-menu-header {
+[data-theme-mode="dark"] .cc-problems-section-title,
+[data-theme-mode="dark"] .cc-leetcode-table thead th,
+[data-theme-mode="dark"] .cc-leetcode-table tbody tr,
+[data-theme-mode="dark"] .cc-problem-item-footer,
+[data-theme-mode="dark"] .cc-multiselect-menu-header {
   border-color: #30363d !important;
 }
 
-[data-theme="dark"] .cc-leetcode-table thead th {
+[data-theme-mode="dark"] .cc-leetcode-table thead th {
   background: #1c2128 !important;
 }
 
-[data-theme="dark"] .cc-leetcode-table tbody tr:hover {
+[data-theme-mode="dark"] .cc-leetcode-table tbody tr:hover {
   background: #1c2128 !important;
 }
 
-[data-theme="dark"] .cc-donut-bg-ring,
-[data-theme="dark"] .cc-diff-track {
+[data-theme-mode="dark"] .cc-donut-bg-ring,
+[data-theme-mode="dark"] .cc-diff-track {
   stroke: #21262d;
   background: #21262d !important;
 }
 
-[data-theme="dark"] .cc-leetcode-session-panel,
-[data-theme="dark"] .cc-search-input-wrap input,
-[data-theme="dark"] .cc-multiselect-trigger,
-[data-theme="dark"] .cc-topic-pill-btn,
-[data-theme="dark"] .cc-view-switcher {
+[data-theme-mode="dark"] .cc-leetcode-session-panel,
+[data-theme-mode="dark"] .cc-search-input-wrap input,
+[data-theme-mode="dark"] .cc-multiselect-trigger,
+[data-theme-mode="dark"] .cc-topic-pill-btn,
+[data-theme-mode="dark"] .cc-view-switcher {
   background: #21262d !important;
   color: #c9d1d9 !important;
   border-color: #30363d !important;
 }
 
-[data-theme="dark"] .cc-view-toggle-btn.active {
+[data-theme-mode="dark"] .cc-view-toggle-btn.active {
   background: #30363d !important;
   color: #58a6ff !important;
 }
 
-[data-theme="dark"] .cc-multiselect-item {
+[data-theme-mode="dark"] .cc-multiselect-item {
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-multiselect-item:hover {
+[data-theme-mode="dark"] .cc-multiselect-item:hover {
   background: #30363d !important;
 }
 
-[data-theme="dark"] .cc-problems-action-btn,
-[data-theme="dark"] .cc-reset-btn {
+[data-theme-mode="dark"] .cc-problems-action-btn,
+[data-theme-mode="dark"] .cc-reset-btn {
   background: #21262d !important;
   border-color: #30363d !important;
   color: #c9d1d9 !important;
 }
 
-[data-theme="dark"] .cc-problems-action-btn:hover {
+[data-theme-mode="dark"] .cc-problems-action-btn:hover {
   background: #30363d !important;
   border-color: #58a6ff !important;
   color: #58a6ff !important;
 }
 
-[data-theme="dark"] .cc-topic-pill-btn:hover {
+[data-theme-mode="dark"] .cc-topic-pill-btn:hover {
   background: #30363d !important;
   color: #58a6ff !important;
   border-color: #58a6ff !important;
 }
 
-[data-theme="dark"] .cc-topic-pill-btn.active {
+[data-theme-mode="dark"] .cc-topic-pill-btn.active {
   background: #1f6feb !important;
   border-color: #1f6feb !important;
   color: #fff !important;
 }
 
-[data-theme="dark"] .cc-chip-badge.basic {
+[data-theme-mode="dark"] .cc-chip-badge.basic {
   background: rgba(124, 58, 237, 0.18) !important;
   color: #a78bfa !important;
 }
 
-[data-theme="dark"] .cc-chip-badge.easy {
+[data-theme-mode="dark"] .cc-chip-badge.easy {
   background: rgba(35, 134, 54, 0.2) !important;
   color: #3fb950 !important;
 }
 
-[data-theme="dark"] .cc-chip-badge.medium {
+[data-theme-mode="dark"] .cc-chip-badge.medium {
   background: rgba(217, 119, 6, 0.18) !important;
   color: #fbbf24 !important;
 }
 
-[data-theme="dark"] .cc-chip-badge.hard {
+[data-theme-mode="dark"] .cc-chip-badge.hard {
   background: rgba(239, 68, 68, 0.18) !important;
   color: #f87171 !important;
 }
 
-[data-theme="dark"] .cc-chip-topic {
+[data-theme-mode="dark"] .cc-chip-topic {
   background: rgba(56, 139, 253, 0.15) !important;
   color: #58a6ff !important;
 }
 
-[data-theme="dark"] .cc-chip-solved {
+[data-theme-mode="dark"] .cc-chip-solved {
   background: rgba(35, 134, 54, 0.2) !important;
   color: #3fb950 !important;
 }
 
-[data-theme="dark"] .cc-problem-item-solve-btn,
-[data-theme="dark"] .cc-table-solve-btn {
+[data-theme-mode="dark"] .cc-problem-item-solve-btn,
+[data-theme-mode="dark"] .cc-table-solve-btn {
   background: #1f6feb !important;
   border-color: #1f6feb !important;
   color: #fff !important;
 }
 
-[data-theme="dark"] .cc-problem-item-solve-btn:hover,
-[data-theme="dark"] .cc-table-solve-btn:hover {
+[data-theme-mode="dark"] .cc-problem-item-solve-btn:hover,
+[data-theme-mode="dark"] .cc-table-solve-btn:hover {
   background: #388bfd !important;
   border-color: #388bfd !important;
 }
 
-[data-theme="dark"] .cc-problem-item-solve-btn.solved,
-[data-theme="dark"] .cc-table-solve-btn.solved {
+[data-theme-mode="dark"] .cc-problem-item-solve-btn.solved,
+[data-theme-mode="dark"] .cc-table-solve-btn.solved {
   background: rgba(35, 134, 54, 0.18) !important;
   border-color: rgba(35, 134, 54, 0.4) !important;
   color: #3fb950 !important;
 }
 
-[data-theme="dark"] .cc-problem-item-solve-btn.solved:hover,
-[data-theme="dark"] .cc-table-solve-btn.solved:hover {
+[data-theme-mode="dark"] .cc-problem-item-solve-btn.solved:hover,
+[data-theme-mode="dark"] .cc-table-solve-btn.solved:hover {
   background: #238636 !important;
   color: #fff !important;
 }

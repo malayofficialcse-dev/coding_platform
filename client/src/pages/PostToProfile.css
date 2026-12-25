@@ -17,15 +17,15 @@
 .cc-public-profile-section .cc-public-profile-card { padding: 16px; }
 .cc-public-profile-section .cc-public-profile-card h5 { color: #172033; font-size: 15px; }
 .cc-public-profile-section .cc-public-profile-card p { color: #697687; font-size: 12px; }
-[data-theme="dark"] .cc-public-profile-shell { background: #0d1117; color: #c9d1d9; }
-[data-theme="dark"] .cc-public-profile-card { background: #161b22; border-color: #30363d; color: #c9d1d9; }
-[data-theme="dark"] .cc-public-profile-avatar { border-color: #161b22; }
-[data-theme="dark"] .cc-public-profile-details h3,
-[data-theme="dark"] .cc-public-profile-section > h4,
-[data-theme="dark"] .cc-public-profile-section .cc-public-profile-card h5,
-[data-theme="dark"] .cc-public-profile-meta b { color: #c9d1d9; }
-[data-theme="dark"] .cc-public-profile-handle,
-[data-theme="dark"] .cc-public-profile-meta,
-[data-theme="dark"] .cc-public-profile-section .cc-public-profile-card p { color: #8b949e; }
-[data-theme="dark"] .cc-public-profile-role { background: #1f6feb; color: #fff; }
+[data-theme-mode="dark"] .cc-public-profile-shell { background: #0d1117; color: #c9d1d9; }
+[data-theme-mode="dark"] .cc-public-profile-card { background: #161b22; border-color: #30363d; color: #c9d1d9; }
+[data-theme-mode="dark"] .cc-public-profile-avatar { border-color: #161b22; }
+[data-theme-mode="dark"] .cc-public-profile-details h3,
+[data-theme-mode="dark"] .cc-public-profile-section > h4,
+[data-theme-mode="dark"] .cc-public-profile-section .cc-public-profile-card h5,
+[data-theme-mode="dark"] .cc-public-profile-meta b { color: #c9d1d9; }
+[data-theme-mode="dark"] .cc-public-profile-handle,
+[data-theme-mode="dark"] .cc-public-profile-meta,
+[data-theme-mode="dark"] .cc-public-profile-section .cc-public-profile-card p { color: #8b949e; }
+[data-theme-mode="dark"] .cc-public-profile-role { background: #1f6feb; color: #fff; }
 @media (max-width: 640px) { .cc-public-profile-shell { margin-inline: -12px; padding: 20px 12px 36px; }.cc-public-profile-cover { height: 140px; }.cc-public-profile-identity-body { align-items: flex-start; flex-direction: column; padding-inline: 18px; }.cc-public-profile-avatar { margin-top: -54px; }.cc-public-profile-details { margin-top: -6px; } }

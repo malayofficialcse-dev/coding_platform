@@ -215,9 +215,9 @@
 .cd-module-link:hover { opacity: .85; color: #fff; }
 
 /* ── Dark mode ───────────────────────────────────── */
-[data-theme="dark"] .cd-table tbody tr:hover { background: rgba(255,255,255,.04); }
-[data-theme="dark"] .cd-status.published { background: rgba(22,101,52,.3); color: #86efac; }
-[data-theme="dark"] .cd-status.draft     { background: rgba(133,77,14,.3); color: #fde68a; }
+[data-theme-mode="dark"] .cd-table tbody tr:hover { background: rgba(255,255,255,.04); }
+[data-theme-mode="dark"] .cd-status.published { background: rgba(22,101,52,.3); color: #86efac; }
+[data-theme-mode="dark"] .cd-status.draft     { background: rgba(133,77,14,.3); color: #fde68a; }
 
 /* ── Responsive ──────────────────────────────────── */
 @media (max-width: 768px) {

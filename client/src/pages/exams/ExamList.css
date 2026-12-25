@@ -335,97 +335,97 @@
   font-size: 13px;
 }
 
-/* ── Dark Theme Overrides (Matching [data-theme="dark"] .cc-profile-shell) ─ */
-[data-theme="dark"] .exl-shell {
+/* ── Dark Theme Overrides (Matching [data-theme-mode="dark"] .cc-profile-shell) ─ */
+[data-theme-mode="dark"] .exl-shell {
   background: var(--cc-background) !important;
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .exl-heading h1,
-[data-theme="dark"] .exl-card-title,
-[data-theme="dark"] .exl-empty-title {
+[data-theme-mode="dark"] .exl-heading h1,
+[data-theme-mode="dark"] .exl-card-title,
+[data-theme-mode="dark"] .exl-empty-title {
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .exl-heading p,
-[data-theme="dark"] .exl-card-meta,
-[data-theme="dark"] .exl-card-desc,
-[data-theme="dark"] .exl-counter-label,
-[data-theme="dark"] .exl-empty-sub {
+[data-theme-mode="dark"] .exl-heading p,
+[data-theme-mode="dark"] .exl-card-meta,
+[data-theme-mode="dark"] .exl-card-desc,
+[data-theme-mode="dark"] .exl-counter-label,
+[data-theme-mode="dark"] .exl-empty-sub {
   color: var(--cc-muted) !important;
 }
 
-[data-theme="dark"] .exl-search-card,
-[data-theme="dark"] .exl-card,
-[data-theme="dark"] .exl-empty-card {
+[data-theme-mode="dark"] .exl-search-card,
+[data-theme-mode="dark"] .exl-card,
+[data-theme-mode="dark"] .exl-empty-card {
   background: var(--cc-surface) !important;
   border-color: var(--cc-border) !important;
   color: var(--cc-text) !important;
   box-shadow: var(--cc-shadow-sm) !important;
 }
 
-[data-theme="dark"] .exl-search-input {
+[data-theme-mode="dark"] .exl-search-input {
   background: var(--cc-surface-muted) !important;
   color: var(--cc-text) !important;
   border-color: var(--cc-border) !important;
 }
 
-[data-theme="dark"] .exl-search-input:focus {
+[data-theme-mode="dark"] .exl-search-input:focus {
   background: var(--cc-surface) !important;
   border-color: var(--cc-primary) !important;
 }
 
-[data-theme="dark"] .exl-card-footer {
+[data-theme-mode="dark"] .exl-card-footer {
   border-color: var(--cc-border) !important;
 }
 
-[data-theme="dark"] .exl-card-icon {
+[data-theme-mode="dark"] .exl-card-icon {
   background: rgba(80, 181, 242, 0.15) !important;
   color: var(--cc-primary) !important;
 }
 
-[data-theme="dark"] .exl-header-count {
-  background: rgba(80, 181, 242, 0.15) !important;
-  color: var(--cc-primary) !important;
-  border-color: rgba(80, 181, 242, 0.3) !important;
-}
-
-[data-theme="dark"] .exl-pill-questions {
+[data-theme-mode="dark"] .exl-header-count {
   background: rgba(80, 181, 242, 0.15) !important;
   color: var(--cc-primary) !important;
   border-color: rgba(80, 181, 242, 0.3) !important;
 }
 
-[data-theme="dark"] .exl-pill-duration {
+[data-theme-mode="dark"] .exl-pill-questions {
+  background: rgba(80, 181, 242, 0.15) !important;
+  color: var(--cc-primary) !important;
+  border-color: rgba(80, 181, 242, 0.3) !important;
+}
+
+[data-theme-mode="dark"] .exl-pill-duration {
   background: rgba(251, 191, 36, 0.15) !important;
   color: #fbbf24 !important;
   border-color: rgba(251, 191, 36, 0.3) !important;
 }
 
-[data-theme="dark"] .exl-badge-given {
+[data-theme-mode="dark"] .exl-badge-given {
   background: rgba(34, 197, 94, 0.18) !important;
   color: #4ade80 !important;
   border-color: rgba(74, 222, 128, 0.3) !important;
 }
 
-[data-theme="dark"] .exl-pill-score {
+[data-theme-mode="dark"] .exl-pill-score {
   background: rgba(16, 185, 129, 0.18) !important;
   color: #34d399 !important;
   border-color: rgba(52, 211, 153, 0.3) !important;
 }
 
-[data-theme="dark"] .exl-action-btn-view {
+[data-theme-mode="dark"] .exl-action-btn-view {
   background: rgba(0, 120, 212, 0.15) !important;
   color: #60a5fa !important;
   border-color: rgba(96, 165, 250, 0.3) !important;
 }
 
-[data-theme="dark"] .exl-action-btn-given {
+[data-theme-mode="dark"] .exl-action-btn-given {
   background: rgba(51, 65, 85, 0.6) !important;
   color: #94a3b8 !important;
   border-color: rgba(71, 85, 105, 0.6) !important;
 }
 
-[data-theme="dark"] .exl-card--given {
+[data-theme-mode="dark"] .exl-card--given {
   border-color: rgba(34, 197, 94, 0.3) !important;
 }

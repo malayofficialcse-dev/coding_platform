@@ -350,47 +350,47 @@
 }
 
 /* ── Dark Theme Overrides (Matches Profile.css) ──────────────────────────── */
-[data-theme="dark"] .res-shell {
+[data-theme-mode="dark"] .res-shell {
   background: var(--cc-background) !important;
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .res-heading h1,
-[data-theme="dark"] .res-question-text,
-[data-theme="dark"] .res-section-title,
-[data-theme="dark"] .res-stat-card strong {
+[data-theme-mode="dark"] .res-heading h1,
+[data-theme-mode="dark"] .res-question-text,
+[data-theme-mode="dark"] .res-section-title,
+[data-theme-mode="dark"] .res-stat-card strong {
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .res-heading p,
-[data-theme="dark"] .res-stat-card small,
-[data-theme="dark"] .res-stat-card span,
-[data-theme="dark"] .res-outcome-info p {
+[data-theme-mode="dark"] .res-heading p,
+[data-theme-mode="dark"] .res-stat-card small,
+[data-theme-mode="dark"] .res-stat-card span,
+[data-theme-mode="dark"] .res-outcome-info p {
   color: var(--cc-muted) !important;
 }
 
-[data-theme="dark"] .res-outcome-card,
-[data-theme="dark"] .res-stat-card,
-[data-theme="dark"] .res-question-card {
+[data-theme-mode="dark"] .res-outcome-card,
+[data-theme-mode="dark"] .res-stat-card,
+[data-theme-mode="dark"] .res-question-card {
   background: var(--cc-surface) !important;
   border-color: var(--cc-border) !important;
   color: var(--cc-text) !important;
   box-shadow: var(--cc-shadow-sm) !important;
 }
 
-[data-theme="dark"] .res-option-row {
+[data-theme-mode="dark"] .res-option-row {
   background: var(--cc-surface-muted) !important;
   border-color: var(--cc-border) !important;
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .res-action-btn {
+[data-theme-mode="dark"] .res-action-btn {
   background: var(--cc-surface-muted) !important;
   color: var(--cc-text) !important;
   border-color: var(--cc-border) !important;
 }
 
-[data-theme="dark"] .res-action-btn-primary {
+[data-theme-mode="dark"] .res-action-btn-primary {
   background: var(--cc-primary) !important;
   color: #07111f !important;
   border-color: var(--cc-primary) !important;

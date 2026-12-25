@@ -13,7 +13,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-[data-theme="dark"] .cc-skeleton-stat {
+[data-theme-mode="dark"] .cc-skeleton-stat {
   background: #161b22 !important;
   border-color: #30363d !important;
   box-shadow: none !important;
@@ -30,7 +30,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-[data-theme="dark"] .cc-skeleton-course-card {
+[data-theme-mode="dark"] .cc-skeleton-course-card {
   background: #161b22 !important;
   border-color: #30363d !important;
   box-shadow: 0 3px 12px rgba(1, 4, 9, 0.4) !important;
@@ -68,7 +68,7 @@
   border-top: 1px solid var(--cc-border, #e2e8f0);
 }
 
-[data-theme="dark"] .cc-skeleton-course-meta-row {
+[data-theme-mode="dark"] .cc-skeleton-course-meta-row {
   border-color: #30363d !important;
 }
 
@@ -86,7 +86,7 @@
   flex-wrap: wrap;
 }
 
-[data-theme="dark"] .cc-skeleton-track-bar {
+[data-theme-mode="dark"] .cc-skeleton-track-bar {
   background: #161b22 !important;
   border-color: #30363d !important;
   box-shadow: none !important;
@@ -101,7 +101,7 @@
   background: var(--cc-surface-muted, #f8fafc);
 }
 
-[data-theme="dark"] .cc-skeleton-syllabus-module {
+[data-theme-mode="dark"] .cc-skeleton-syllabus-module {
   background: #1c2128 !important;
   border-color: #30363d !important;
 }
@@ -115,7 +115,7 @@
   border-bottom: 1px solid var(--cc-border, #e2e8f0);
 }
 
-[data-theme="dark"] .cc-skeleton-syllabus-module-header {
+[data-theme-mode="dark"] .cc-skeleton-syllabus-module-header {
   background: #161b22 !important;
   border-color: #30363d !important;
 }
@@ -138,7 +138,7 @@
   border-bottom: 1px solid var(--cc-border, #e2e8f0);
 }
 
-[data-theme="dark"] .cc-skeleton-content-header {
+[data-theme-mode="dark"] .cc-skeleton-content-header {
   border-color: #30363d !important;
 }
 

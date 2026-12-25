@@ -1,26 +1,66 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  DAISYUI_THEMES,
+  DEFAULT_THEME_ID,
+  THEME_MAP,
+  getThemeMeta,
+} from "../constants/themes";
 
 const ThemeContext = createContext();
 
+function resolveInitialTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved && THEME_MAP[saved]) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_THEME_ID;
+}
+
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "light";
-  });
+  const [theme, setThemeState] = useState(resolveInitialTheme);
+
+  const currentTheme = useMemo(() => getThemeMeta(theme), [theme]);
+  const isDark = currentTheme.scheme === "dark";
+  const colorScheme = isDark ? "dark" : "light";
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-theme-mode", colorScheme);
+    root.style.colorScheme = colorScheme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme, colorScheme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
+  const setTheme = useCallback((nextTheme) => {
+    if (THEME_MAP[nextTheme]) {
+      setThemeState(nextTheme);
+    }
+  }, []);
 
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => (getThemeMeta(prev).scheme === "dark" ? "light" : "dark"));
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme,
+      toggleTheme,
+      isDark,
+      colorScheme,
+      themes: DAISYUI_THEMES,
+      currentTheme,
+    }),
+    [theme, setTheme, toggleTheme, isDark, colorScheme, currentTheme]
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

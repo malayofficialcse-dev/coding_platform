@@ -17,8 +17,8 @@
 }
 
 /* Dark theme overrides */
-[data-theme="dark"] .cc-coding-shell,
-body[data-theme="dark"] .cc-coding-shell {
+[data-theme-mode="dark"] .cc-coding-shell,
+body[data-theme-mode="dark"] .cc-coding-shell {
   --ink: #f1f5f9;
   --muted: #94a3b8;
   --line: #334155;
@@ -1492,7 +1492,7 @@ body[data-theme="dark"] .cc-coding-shell {
   font-weight: 600;
 }
 
-[data-theme="dark"] .sp-authentic-badge {
+[data-theme-mode="dark"] .sp-authentic-badge {
   color: #4ade80;
 }
 
@@ -1572,7 +1572,7 @@ body[data-theme="dark"] .cc-coding-shell {
   color: #8b5cf6;
 }
 
-[data-theme="dark"] .sp-pattern-tag {
+[data-theme-mode="dark"] .sp-pattern-tag {
   color: #a78bfa;
 }
 
@@ -1596,7 +1596,7 @@ body[data-theme="dark"] .cc-coding-shell {
   gap: 6px;
 }
 
-[data-theme="dark"] .sp-diag-title {
+[data-theme-mode="dark"] .sp-diag-title {
   color: #facc15;
 }
 

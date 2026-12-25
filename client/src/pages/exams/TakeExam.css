@@ -816,95 +816,95 @@
   background: #991b1b;
 }
 
-/* ── Dark Theme Overrides (Matching [data-theme="dark"] Profile.css) ────── */
-[data-theme="dark"] .cc-exam-shell,
-[data-theme="dark"] .cc-exam-start-shell {
+/* ── Dark Theme Overrides (Matching [data-theme-mode="dark"] Profile.css) ────── */
+[data-theme-mode="dark"] .cc-exam-shell,
+[data-theme-mode="dark"] .cc-exam-start-shell {
   background: var(--cc-background) !important;
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .cc-exam-header,
-[data-theme="dark"] .cc-exam-workspace,
-[data-theme="dark"] .cc-exam-rail-card,
-[data-theme="dark"] .cc-exam-start-card,
-[data-theme="dark"] .cc-exam-modal {
+[data-theme-mode="dark"] .cc-exam-header,
+[data-theme-mode="dark"] .cc-exam-workspace,
+[data-theme-mode="dark"] .cc-exam-rail-card,
+[data-theme-mode="dark"] .cc-exam-start-card,
+[data-theme-mode="dark"] .cc-exam-modal {
   background: var(--cc-surface) !important;
   border-color: var(--cc-border) !important;
   color: var(--cc-text) !important;
   box-shadow: var(--cc-shadow-sm) !important;
 }
 
-[data-theme="dark"] .cc-exam-question-title-row h1,
-[data-theme="dark"] .cc-exam-rail-heading h2,
-[data-theme="dark"] .cc-exam-heartbeat h2,
-[data-theme="dark"] .cc-exam-start-card h1,
-[data-theme="dark"] .cc-exam-modal-head h2 {
+[data-theme-mode="dark"] .cc-exam-question-title-row h1,
+[data-theme-mode="dark"] .cc-exam-rail-heading h2,
+[data-theme-mode="dark"] .cc-exam-heartbeat h2,
+[data-theme-mode="dark"] .cc-exam-start-card h1,
+[data-theme-mode="dark"] .cc-exam-modal-head h2 {
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .cc-exam-breadcrumb,
-[data-theme="dark"] .cc-exam-status-cards small,
-[data-theme="dark"] .cc-exam-modal-body p,
-[data-theme="dark"] .cc-exam-agreement {
+[data-theme-mode="dark"] .cc-exam-breadcrumb,
+[data-theme-mode="dark"] .cc-exam-status-cards small,
+[data-theme-mode="dark"] .cc-exam-modal-body p,
+[data-theme-mode="dark"] .cc-exam-agreement {
   color: var(--cc-muted) !important;
 }
 
-[data-theme="dark"] .cc-exam-status-cards > div,
-[data-theme="dark"] .cc-start-check-item,
-[data-theme="dark"] .cc-exam-modal-stat {
+[data-theme-mode="dark"] .cc-exam-status-cards > div,
+[data-theme-mode="dark"] .cc-start-check-item,
+[data-theme-mode="dark"] .cc-exam-modal-stat {
   background: var(--cc-surface-muted) !important;
   border-color: var(--cc-border) !important;
 }
 
-[data-theme="dark"] .cc-exam-status-cards strong,
-[data-theme="dark"] .cc-exam-option,
-[data-theme="dark"] .cc-exam-modal-stat strong {
+[data-theme-mode="dark"] .cc-exam-status-cards strong,
+[data-theme-mode="dark"] .cc-exam-option,
+[data-theme-mode="dark"] .cc-exam-modal-stat strong {
   color: var(--cc-text) !important;
 }
 
-[data-theme="dark"] .cc-matrix-tabs {
+[data-theme-mode="dark"] .cc-matrix-tabs {
   background: var(--cc-surface-muted) !important;
 }
-[data-theme="dark"] .cc-matrix-tab {
+[data-theme-mode="dark"] .cc-matrix-tab {
   color: var(--cc-muted) !important;
 }
-[data-theme="dark"] .cc-matrix-tab.active {
+[data-theme-mode="dark"] .cc-matrix-tab.active {
   background: var(--cc-surface) !important;
   color: var(--cc-primary) !important;
 }
 
-[data-theme="dark"] .cc-exam-option {
+[data-theme-mode="dark"] .cc-exam-option {
   background: var(--cc-surface) !important;
   border-color: var(--cc-border) !important;
 }
 
-[data-theme="dark"] .cc-exam-option:hover:not(:disabled),
-[data-theme="dark"] .cc-exam-option.is-selected {
+[data-theme-mode="dark"] .cc-exam-option:hover:not(:disabled),
+[data-theme-mode="dark"] .cc-exam-option.is-selected {
   background: rgba(80, 181, 242, 0.12) !important;
   border-color: var(--cc-primary) !important;
 }
 
-[data-theme="dark"] .cc-exam-matrix button {
+[data-theme-mode="dark"] .cc-exam-matrix button {
   background: var(--cc-surface-muted) !important;
   color: var(--cc-text) !important;
   border-color: var(--cc-border) !important;
 }
 
-[data-theme="dark"] .cc-exam-matrix button.is-current {
+[data-theme-mode="dark"] .cc-exam-matrix button.is-current {
   background: var(--cc-primary) !important;
   color: #07111f !important;
   border-color: var(--cc-primary) !important;
 }
 
-[data-theme="dark"] .cc-exam-matrix button.is-answered:not(.is-current) {
+[data-theme-mode="dark"] .cc-exam-matrix button.is-answered:not(.is-current) {
   background: rgba(74, 222, 128, 0.16) !important;
   color: #bbf7d0 !important;
   border-color: rgba(74, 222, 128, 0.65) !important;
 }
 
-[data-theme="dark"] .cc-exam-header-button,
-[data-theme="dark"] .cc-exam-footer-button,
-[data-theme="dark"] .cc-exam-clear-button {
+[data-theme-mode="dark"] .cc-exam-header-button,
+[data-theme-mode="dark"] .cc-exam-footer-button,
+[data-theme-mode="dark"] .cc-exam-clear-button {
   background: var(--cc-surface-muted) !important;
   color: var(--cc-text) !important;
   border-color: var(--cc-border) !important;

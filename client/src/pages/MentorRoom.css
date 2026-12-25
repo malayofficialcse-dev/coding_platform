@@ -890,8 +890,8 @@
   text-align: right;
 }
 
-/* ── Dark theme support via [data-theme="dark"] ────────────── */
-[data-theme="dark"] .mr-page {
+/* ── Dark theme support via [data-theme-mode="dark"] ────────────── */
+[data-theme-mode="dark"] .mr-page {
   --mr-bg: var(--cc-background, #0f172a);
   --mr-surface: var(--cc-surface, #1e293b);
   --mr-surface2: var(--cc-surface-muted, #172033);
