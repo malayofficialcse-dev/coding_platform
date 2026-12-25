@@ -1043,6 +1043,20 @@
   font-size: 12px;
 }
 
+.cc-profile-mfa-card {
+  margin-top: 1rem;
+}
+
+.cc-profile-mfa-card .cc-profile-section-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-profile-mfa-card .cc-profile-section-title h2 svg {
+  color: #0878d1;
+}
+
 .cc-profile-password-button {
   margin-top: 14px;
   min-height: 36px;

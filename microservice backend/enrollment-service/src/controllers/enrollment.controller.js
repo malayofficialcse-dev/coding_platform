@@ -5,10 +5,41 @@ import { normalizeId, resolveShardId } from "../database/shardResolver.js";
 import { shardCount } from "../config/db.js";
 
 const userIdFrom = (req) => normalizeId(req.user?._id || req.user?.id);
-const modelForUser = (userId, mode = "write") => getEnrollmentModel(resolveShardId(userId), mode);
+const isMissingEnrollmentTable = (error) =>
+  error?.original?.code === "42P01" ||
+  error?.parent?.code === "42P01" ||
+  /relation [\"']?enrollments[\"']? does not exist/i.test(error?.message || "");
+
+const queryEnrollmentModel = async (shardId, mode, method, args) => {
+  const model = getEnrollmentModel(shardId, mode);
+  try {
+    return await model[method](...args);
+  } catch (error) {
+    // A configured read replica can lag behind schema creation. Keep reads
+    // available from the shard primary until the replica has the table.
+    if (mode !== "read" || !isMissingEnrollmentTable(error)) throw error;
+    console.warn(`[Enrollment Service] enrollments table missing on shard ${shardId} read connection; using primary.`);
+    return getEnrollmentModel(shardId, "write")[method](...args);
+  }
+};
+
+const modelForUser = (userId, mode = "write") => {
+  const shardId = resolveShardId(userId);
+  if (mode !== "read") return getEnrollmentModel(shardId, mode);
+
+  const model = getEnrollmentModel(shardId, mode);
+  return new Proxy(model, {
+    get(target, property, receiver) {
+      if (["findOne", "findAll", "findByPk"].includes(property)) {
+        return (...args) => queryEnrollmentModel(shardId, "read", property, args);
+      }
+      return Reflect.get(target, property, receiver);
+    },
+  });
+};
 const findAcrossShards = async (options, mode = "read") => {
   for (let shardId = 0; shardId < shardCount; shardId += 1) {
-    const row = await getEnrollmentModel(shardId, mode).findOne(options);
+    const row = await queryEnrollmentModel(shardId, mode, "findOne", [options]);
     if (row) return row;
   }
   return null;
@@ -244,10 +275,10 @@ export const getEnrollmentsByNumber = async (req, res) => {
 
     const allEnrollments = [];
     for (let shardId = 0; shardId < shardCount; shardId += 1) {
-      const rows = await getEnrollmentModel(shardId, "read").findAll({
+      const rows = await queryEnrollmentModel(shardId, "read", "findAll", [{
         where: { enrollmentNumber: num },
         order: [["createdAt", "DESC"]],
-      });
+      }]);
       if (rows.length > 0) {
         allEnrollments.push(...rows);
       }
@@ -537,7 +568,7 @@ export const verifyCertificate = async (req, res) => {
     const { certificateNumber } = req.params;
     const directoryEntry = await CertificateDirectory.findByPk(certificateNumber);
     const enrollment = directoryEntry
-      ? await getEnrollmentModel(Number(directoryEntry.shardId), "read").findByPk(directoryEntry.enrollmentId)
+      ? await queryEnrollmentModel(Number(directoryEntry.shardId), "read", "findByPk", [directoryEntry.enrollmentId])
       : await findAcrossShards({ where: { certificateNumber } }, "read");
     if (!enrollment) {
       return res.status(404).json({ error: "Invalid certificate number. No record found." });

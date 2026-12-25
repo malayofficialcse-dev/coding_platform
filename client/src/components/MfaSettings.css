@@ -1,0 +1,22 @@
+.cc-mfa-settings { display: grid; gap: 12px; margin-top: 14px; }
+.cc-mfa-summary { display: grid; gap: 3px; padding: 11px 12px; border: 1px solid var(--cc-border, #d8dee8); border-radius: 7px; background: var(--cc-surface, #fff); }
+.cc-mfa-summary strong, .cc-mfa-factor strong { color: var(--cc-text, #172033); font-size: 13px; }
+.cc-mfa-summary span, .cc-mfa-factor span, .cc-mfa-note { color: var(--cc-muted, #64748b); font-size: 12px; }
+.cc-mfa-factor { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--cc-border, #d8dee8); border-radius: 7px; }
+.cc-mfa-factor > div { display: grid; gap: 2px; min-width: 0; }
+.cc-mfa-remove, .cc-mfa-secondary { min-height: 34px; padding: 0 10px; border: 1px solid var(--cc-border, #d8dee8); border-radius: 5px; background: transparent; color: var(--cc-text, #334155); font-weight: 700; cursor: pointer; }
+.cc-mfa-remove { color: #c62828; }
+.cc-mfa-form { display: grid; gap: 10px; }
+.cc-mfa-form label { display: grid; gap: 5px; color: var(--cc-text, #334155); font-size: 12px; font-weight: 700; }
+.cc-mfa-form input, .cc-mfa-form select { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid var(--cc-border, #cbd5e1); border-radius: 5px; background: var(--cc-surface, #fff); color: var(--cc-text, #172033); }
+.cc-mfa-primary { min-height: 38px; padding: 0 12px; border: 1px solid #0878d1; border-radius: 5px; background: #0878d1; color: #fff; font-weight: 700; cursor: pointer; }
+.cc-mfa-primary:disabled, .cc-mfa-remove:disabled, .cc-mfa-secondary:disabled { cursor: not-allowed; opacity: .55; }
+.cc-mfa-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-mfa-qr { display: grid; justify-items: center; gap: 8px; padding: 12px; border: 1px solid var(--cc-border, #d8dee8); border-radius: 7px; overflow: hidden; }
+.cc-mfa-qr img { width: min(100%, 210px); height: auto; }
+.cc-mfa-qr span { overflow-wrap: anywhere; color: var(--cc-muted, #64748b); font-size: 11px; }
+.cc-mfa-message { padding: 9px 11px; border-radius: 5px; font-size: 12px; }
+.cc-mfa-message.is-info { background: #e8f2ff; color: #174a7e; }
+.cc-mfa-message.is-success { background: #e7f6ed; color: #17643a; }
+.cc-mfa-message.is-error { background: #fce8e8; color: #8b1e1e; }
+.cc-mfa-settings button:focus-visible, .cc-mfa-settings input:focus-visible, .cc-mfa-settings select:focus-visible { outline: 2px solid #1685dc; outline-offset: 2px; }

@@ -11,6 +11,7 @@ import { MY_PROFILE_PAGE_QUERY } from "../graphql/profile/documents";
 import { optimizedImageUrl } from "../utils/imageUrl";
 import { formatDateTime } from "../utils/formatDateTime";
 import CourseCertificate from "../components/CourseCertificate";
+import MfaSettings from "../components/MfaSettings";
 import { ProfileSkeleton } from "../components/skeletons/ProfileSkeleton";
 import "./Profile.css";
 import "./ProfileContributions.css";
@@ -608,6 +609,10 @@ export default function Profile() {
               {selectedFile && <div className="cc-profile-upload"><div><span>{uploading ? "Uploading photo" : "Photo ready"}</span><strong>{uploadProgress}%</strong></div><div className="cc-profile-progress"><i style={{ width: `${Math.max(uploadProgress, selectedFile ? 8 : 0)}%` }} /></div><button onClick={handleImageUpload} disabled={uploading}>{uploading ? "Uploading…" : "Update photo"}</button></div>}
               <div className="cc-profile-actions"><button onClick={() => setEditingProfile(true)}><FaEdit /> Edit profile</button><button onClick={() => setShowAnalytics((value) => !value)}><FaChartLine /> {showAnalytics ? "Hide analytics" : "Analytics"}</button></div>
             </div>
+          </section>
+          <section className="cc-profile-card cc-profile-mfa-card">
+            <div className="cc-profile-section-title"><div><h2><FaShieldAlt /> Account security</h2><span>Protect sign-ins with a second factor</span></div><Link to="/account/security">Full view <FaArrowRight /></Link></div>
+            <MfaSettings />
           </section>
           <section className="cc-profile-card cc-profile-specialties"><div className="cc-profile-section-title"><h2>Verified specialties</h2><span>Learning signals</span></div><div className="cc-profile-tags"><span><FaCode /> Problem solving</span><span><FaBookOpen /> {user?.degree || "Technical learning"}</span><span><FaShieldAlt /> {user?.role || "Learner"}</span><span><FaGraduationCap /> {user?.college || "Code Campus"}</span></div></section>
           <section className="cc-profile-card" style={{ marginTop: "1rem" }}>
