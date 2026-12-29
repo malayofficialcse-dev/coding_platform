@@ -4,6 +4,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import api from "../../api/api";
 import { toast } from "react-toastify";
 import AuthLayout from "./AuthLayout";
+import { homePathFor } from "../../lib/homePath";
 import { exchangeSupabaseSession, supabaseAuth } from "../../api/supabaseAuth";
 
 export default function OAuthCallback() {
@@ -54,7 +55,7 @@ export default function OAuthCallback() {
           const exchanged = await exchangeSupabaseSession(session);
           if (!active) return;
           login(exchanged.accessToken, exchanged.user);
-          navigate("/");
+          navigate(homePathFor(exchanged.user));
           return;
         }
         // Fetch current authenticated user with the newly received token
@@ -71,16 +72,7 @@ export default function OAuthCallback() {
         toast.success(`Welcome back, ${userData.name || "Coder"}!`);
 
         // Navigate based on user role
-        const role = userData?.role;
-        if (role === "super_admin") {
-          navigate("/admin/rbac");
-        } else if (role === "admin") {
-          navigate("/admin");
-        } else if (["exam_coordinator", "course_coordinator", "feed_coordinator"].includes(role)) {
-          navigate("/coordinator");
-        } else {
-          navigate("/");
-        }
+        navigate(homePathFor(userData));
       } catch (err) {
         console.error("[OAuth Callback Error]:", err);
         if (active) {

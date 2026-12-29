@@ -7,7 +7,7 @@ import PageHero from "./PageHero";
 import { Button } from "./ui/button";
 
 const FEATURES = [
-  { to: "/", label: "Community feed", detail: "Ask questions, share snippets and run other people’s code right in the post.", icon: Rss, tone: "--cc-primary" },
+  { to: "/dashboard", label: "Community feed", detail: "Ask questions, share snippets and run other people’s code right in the post.", icon: Rss, tone: "--cc-primary" },
   { to: "/courses", label: "Courses", detail: "Structured modules with progress tracking and a certificate when you finish.", icon: BookOpen, tone: "--cc-mod-course" },
   { to: "/exams", label: "Exams", detail: "Timed papers with instant scoring and a full breakdown of your answers.", icon: ClipboardCheck, tone: "--cc-mod-exam" },
   { to: "/coding", label: "Coding problems", detail: "Data structures and algorithms practice, tested in the browser.", icon: Code2, tone: "--cc-mod-code" },
@@ -20,7 +20,8 @@ export default function AboutPage() {
   return (
     <div className="cc-shell">
       <PageHero
-        kind="code"
+        compact
+        kind="course"
         title="One campus for learning to code"
         description="Code Campus brings courses, exams, coding practice, mentors and a community together, so nothing you learn happens in isolation."
         actions={!user && <Button asChild size="lg"><Link to="/signup">Create an account</Link></Button>}

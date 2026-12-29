@@ -13,7 +13,7 @@
   background: var(--canvas);
   color: var(--ink);
   padding: 18px 22px 36px;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--cc-font-sans);
 }
 
 /* Dark theme overrides */

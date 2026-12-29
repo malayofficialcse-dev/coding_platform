@@ -25,6 +25,7 @@ import NotificationBell from "./NotificationBell";
 import CodeCampus from "../assets/image1.jpeg";
 import ThemePicker from "./ThemePicker";
 import CommandPalette from "./CommandPalette";
+import SiteHeader from "./SiteHeader";
 import { Avatar } from "./ui/avatar";
 import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
@@ -37,7 +38,7 @@ import {
 } from "./ui/dropdown-menu";
 
 const NAV = {
-  home: { to: "/", label: "Home", icon: House, tone: "--cc-primary" },
+  home: { to: "/dashboard", label: "Home", icon: House, tone: "--cc-primary" },
   courses: { to: "/courses", label: "Courses", icon: BookOpen, tone: "--cc-mod-course" },
   exams: { to: "/exams", label: "Exams", icon: ClipboardCheck, tone: "--cc-mod-exam" },
   coding: { to: "/coding", label: "Coding", icon: Code2, tone: "--cc-mod-code" },
@@ -52,7 +53,6 @@ const COORDINATORS = ["exam_coordinator", "course_coordinator", "feed_coordinato
 
 /** Coordinators only see their own module plus whatever was explicitly granted. */
 function navigationFor(user) {
-  if (!user) return [NAV.home, NAV.about];
   if (!COORDINATORS.includes(user.role)) {
     const known = ["super_admin", "admin", "student", "user", "teacher", "mentor"].includes(user.role);
     if (known) {
@@ -86,9 +86,16 @@ const ACCOUNT_LINKS = [
   { to: "/account/security", label: "Security", icon: ShieldCheck },
 ];
 
-const isActivePath = (pathname, to) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
+const isActivePath = (pathname, to) => pathname === to || pathname.startsWith(`${to}/`);
 
+/** Visitors, and anyone on the website itself, get the short public bar. */
 export default function Header() {
+  const { user } = useContext(AuthContext);
+  const { pathname } = useLocation();
+  return user && pathname !== "/" ? <AppHeader /> : <SiteHeader />;
+}
+
+function AppHeader() {
   const { user, logout } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -111,12 +118,13 @@ export default function Header() {
   }, []);
 
   const signOut = () => {
-    logout();
     setMenuOpen(false);
+    navigate("/");
+    logout();
   };
 
   const drawerLink = ({ to, label, icon: Icon }) => (
-    <NavLink key={to} to={to} end={to === "/"} onClick={() => setMenuOpen(false)} className="cc-drawer-link">
+    <NavLink key={to} to={to} onClick={() => setMenuOpen(false)} className="cc-drawer-link">
       {React.createElement(Icon, { size: 18, "aria-hidden": true })} {label}
     </NavLink>
   );
@@ -124,7 +132,7 @@ export default function Header() {
   return (
     <header className="cc-topbar">
       <div className="cc-topbar-inner">
-        <Link to="/" className="cc-topbar-brand" aria-label="Code Campus home">
+        <Link to="/dashboard" className="cc-topbar-brand" aria-label="Code Campus home">
           <img src={CodeCampus} alt="" />
           <span>Code Campus</span>
         </Link>
@@ -157,39 +165,30 @@ export default function Header() {
           <div className="cc-topbar-theme">
             <ThemePicker variant="popover" />
           </div>
-          {user ? (
-            <>
-              <NotificationBell />
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button type="button" className="cc-topbar-avatar" aria-label="Open account menu">
-                    <Avatar src={user.profileImage} name={displayName} size={36} />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  <div className="tw:px-2.5 tw:pt-1.5 tw:pb-2">
-                    <div className="tw:truncate tw:text-sm tw:font-semibold">{displayName}</div>
-                    <div className="tw:truncate tw:text-xs tw:text-dim">@{user.username}</div>
-                  </div>
-                  <DropdownMenuSeparator />
-                  {[...ACCOUNT_LINKS, ...staffLinks].map(({ to, label, icon: Icon }) => (
-                    <DropdownMenuItem key={to} onSelect={() => navigate(to)}>
-                      {React.createElement(Icon, { size: 16, "aria-hidden": true })} {label}
-                    </DropdownMenuItem>
-                  ))}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem danger onSelect={signOut}>
-                    <LogOut size={16} aria-hidden="true" /> Log out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </>
-          ) : (
-            <div className="cc-topbar-guest">
-              <Button asChild variant="ghost" size="sm"><Link to="/login">Log in</Link></Button>
-              <Button asChild size="sm"><Link to="/signup">Sign up</Link></Button>
-            </div>
-          )}
+          <NotificationBell />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button type="button" className="cc-topbar-avatar" aria-label="Open account menu">
+                <Avatar src={user.profileImage} name={displayName} size={36} />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <div className="tw:px-2.5 tw:pt-1.5 tw:pb-2">
+                <div className="tw:truncate tw:text-sm tw:font-semibold">{displayName}</div>
+                <div className="tw:truncate tw:text-xs tw:text-dim">@{user.username}</div>
+              </div>
+              <DropdownMenuSeparator />
+              {[...ACCOUNT_LINKS, ...staffLinks].map(({ to, label, icon: Icon }) => (
+                <DropdownMenuItem key={to} onSelect={() => navigate(to)}>
+                  {React.createElement(Icon, { size: 16, "aria-hidden": true })} {label}
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem danger onSelect={signOut}>
+                <LogOut size={16} aria-hidden="true" /> Log out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <button type="button" className="cc-topbar-burger" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Menu size={20} aria-hidden="true" />
           </button>
@@ -217,25 +216,18 @@ export default function Header() {
               <Search size={18} aria-hidden="true" /> Search
             </button>
             {navItems.map(drawerLink)}
-            {user && drawerLink({ to: "/notifications", label: "Notifications", icon: Bell })}
+            {drawerLink({ to: "/notifications", label: "Notifications", icon: Bell })}
             <hr className="tw:my-2 tw:border-line" />
-            {user && [...ACCOUNT_LINKS, ...staffLinks].map(drawerLink)}
+            {[...ACCOUNT_LINKS, ...staffLinks].map(drawerLink)}
             <ThemePicker variant="drawer" onSelect={() => setMenuOpen(false)} />
-            {user ? (
-              <button type="button" className="cc-drawer-link is-danger" onClick={signOut}>
-                <LogOut size={18} aria-hidden="true" /> Log out
-              </button>
-            ) : (
-              <div className="tw:mt-2 tw:grid tw:grid-cols-2 tw:gap-2">
-                <Button asChild variant="outline"><Link to="/login" onClick={() => setMenuOpen(false)}>Log in</Link></Button>
-                <Button asChild><Link to="/signup" onClick={() => setMenuOpen(false)}>Sign up</Link></Button>
-              </div>
-            )}
+            <button type="button" className="cc-drawer-link is-danger" onClick={signOut}>
+              <LogOut size={18} aria-hidden="true" /> Log out
+            </button>
           </div>
         </DialogContent>
       </Dialog>
 
-      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} pages={[...navItems, ...(user ? ACCOUNT_LINKS : []), ...staffLinks]} />
+      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} pages={[...navItems, ...ACCOUNT_LINKS, ...staffLinks]} />
     </header>
   );
 }

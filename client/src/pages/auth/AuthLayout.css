@@ -6,7 +6,7 @@
   background: var(--cc-surface);
 }
 
-/* The stage is always dark ink, so the 3D emblem reads the same in every theme. */
+/* Always dark ink, in every theme. */
 .cc-auth-intro {
   position: sticky;
   top: var(--cc-topbar-h);
@@ -19,21 +19,10 @@
   background: #0a1522;
   color: #f2f6fb;
 }
-.cc-auth-intro::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(150, 180, 220, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(150, 180, 220, 0.13) 1px, transparent 1px);
-  background-position: center;
-  background-size: 48px 48px;
-  content: "";
-  mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, #000, transparent);
-}
-.cc-auth-scene { flex: 1; }
-.cc-auth-intro-text { padding: 0 clamp(28px, 4.4vw, 64px) clamp(32px, 5vw, 60px); }
-.cc-auth-intro h1 { max-width: 12ch; margin: 0; color: #fff; font-size: clamp(38px, 4.6vw, 64px); font-weight: 780; line-height: 1; letter-spacing: -0.045em; }
+/* The product runs off the edge, as if the page continues. */
+.cc-auth-shot { flex: none; width: 1080px; max-width: none; height: auto; margin-left: clamp(28px, 4.4vw, 64px); border-radius: 4px 0 0; box-shadow: 0 0 0 1px rgba(150, 180, 220, 0.25); }
+.cc-auth-intro-text { padding: clamp(36px, 7vh, 84px) clamp(28px, 4.4vw, 64px) clamp(30px, 5vh, 52px); }
+.cc-auth-intro h1 { max-width: 12ch; margin: 0; color: #fff; font-size: clamp(34px, 3.6vw, 50px); font-weight: 730; line-height: 1.05; letter-spacing: -0.035em; }
 .cc-auth-intro p { max-width: 44ch; margin: 18px 0 0; color: #b3c3d6; font-size: 16.5px; }
 
 .cc-auth-form-panel { display: flex; justify-content: center; align-items: center; padding: 48px clamp(20px, 5vw, 72px); }
@@ -153,8 +142,8 @@
 
 @media (max-width: 899px) {
   .cc-auth-page { grid-template-columns: 1fr; }
-  .cc-auth-intro { position: static; height: auto; min-height: 0; padding-top: 34px; }
-  .cc-auth-scene { display: none; }
+  .cc-auth-intro { position: static; height: auto; min-height: 0; }
+  .cc-auth-shot { display: none; }
   .cc-auth-intro h1 { max-width: none; font-size: 32px; }
   .cc-auth-intro-text { padding-bottom: 30px; }
   .cc-auth-form-panel { padding-block: 32px 48px; }

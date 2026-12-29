@@ -4,6 +4,7 @@ import { AuthContext } from "../../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import AuthLayout from "./AuthLayout";
+import { homePathFor } from "../../lib/homePath";
 import OAuthButtons from "./OAuthButtons";
 import { exchangeSupabaseSession, supabaseAuth } from "../../api/supabaseAuth";
 
@@ -52,7 +53,7 @@ export default function Signup() {
         navigate("/mentorship");
       } else {
         toast.success("Student account created.");
-        navigate("/");
+        navigate(homePathFor(authResponse.user));
       }
     } catch (error) {
       const responseMessage = error.response?.data?.error || error.response?.data?.message;

@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { AuthContext } from "../contexts/AuthContext";
 
 const LEARN = [
@@ -9,7 +9,7 @@ const LEARN = [
   { to: "/mentorship", label: "Mentorship" },
 ];
 const COMMUNITY = [
-  { to: "/", label: "Home feed" },
+  { to: "/dashboard", label: "Home feed" },
   { to: "/messages", label: "Messages" },
   { to: "/profile", label: "Profile" },
   { to: "/about", label: "About" },
@@ -24,11 +24,13 @@ const MANAGE = [
 
 export default function Footer() {
   const { user } = useContext(AuthContext);
+  const { pathname } = useLocation();
   const isAdmin = ["admin", "super_admin"].includes(user?.role);
-  const columns = [["Learn", LEARN], ["Community", COMMUNITY], ...(isAdmin ? [["Manage", MANAGE]] : [])];
+  // Every app link needs an account, so visitors only see the brand and contact.
+  const columns = user && pathname !== "/" ? [["Learn", LEARN], ["Community", COMMUNITY], ...(isAdmin ? [["Manage", MANAGE]] : [])] : [];
 
   return (
-    <footer className="cc-foot">
+    <footer className="cc-foot" data-theme={pathname === "/" ? "campus" : undefined}>
       <div className="cc-foot-inner">
         <div className="cc-foot-brand">
           <strong>Code Campus</strong>

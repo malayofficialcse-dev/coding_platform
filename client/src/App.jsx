@@ -1,14 +1,16 @@
 import React, { lazy, Suspense, useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-import { AuthProvider } from "./contexts/AuthContext";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PrivateRoute from "./components/PrivateRoute";
+import GuestRoute from "./components/GuestRoute";
 import AIChatbot from "./components/AIChatbot/AIChatbot";
 import { useCardTilt } from "./lib/useAmbientMotion";
 import { useTheme } from "./contexts/ThemeContext";
 
+const Landing        = lazy(() => import("./pages/Landing"));
 const Dashboard      = lazy(() => import("./pages/Dashboard"));
 const Login          = lazy(() => import("./pages/auth/Login"));
 const Signup         = lazy(() => import("./pages/auth/Signup"));
@@ -87,6 +89,13 @@ function RouteStage({ children }) {
   return <main ref={stage} className="cc-site-main">{children}</main>;
 }
 
+/** The tutor belongs to the app, not to the public website. */
+function MemberAssistant() {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  return user && pathname !== "/" ? <AIChatbot /> : null;
+}
+
 function App() {
   useCardTilt();
   const { isDark } = useTheme();
@@ -98,15 +107,16 @@ function App() {
           <Suspense fallback={<div className="cc-route-loading" role="status"><span className="tw:loading tw:loading-bars tw:text-primary" aria-hidden="true" /><span className="visually-hidden">Loading page</span></div>}>
             <Routes>
               {/* ── Public ── */}
-              <Route path="/"        element={<Dashboard />} />
+              <Route path="/"        element={<Landing />} />
               <Route path="/about"   element={<AboutPage />} />
-              <Route path="/login"   element={<Login />} />
-              <Route path="/signup"  element={<Signup />} />
+              <Route path="/login"   element={<GuestRoute><Login /></GuestRoute>} />
+              <Route path="/signup"  element={<GuestRoute><Signup /></GuestRoute>} />
               <Route path="/oauth-callback" element={<OAuthCallback />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/unauthorized" element={<PrivateRoute><Unauthorized /></PrivateRoute>} />
 
               {/* ── Authenticated ── */}
+              <Route path="/dashboard"     element={<PrivateRoute><Dashboard /></PrivateRoute>} />
               <Route path="/notifications" element={<PrivateRoute><Notifications /></PrivateRoute>} />
               <Route path="/profile"       element={<PrivateRoute><Profile /></PrivateRoute>} />
               <Route path="/account/security" element={<PrivateRoute><Security /></PrivateRoute>} />
@@ -180,7 +190,7 @@ function App() {
           </Suspense>
         </RouteStage>
         <Footer />
-        <AIChatbot />
+        <MemberAssistant />
         <ToastContainer position="bottom-left" autoClose={4000} theme={isDark ? "dark" : "light"} />
       </BrowserRouter>
     </AuthProvider>

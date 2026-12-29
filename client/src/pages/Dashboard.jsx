@@ -11,7 +11,6 @@ import PostCard from "../components/PostCard";
 import PostFormModal from "../components/PostFormModal";
 import ConnectionBadge from "../components/ConnectionBadge";
 import PageHero from "../components/PageHero";
-import SceneMount from "../components/three/SceneMount";
 import { Avatar } from "../components/ui/avatar";
 import { Button } from "../components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "../components/ui/dialog";
@@ -436,31 +435,17 @@ export default function Dashboard() {
 
   return (
     <div id="dashboard-page" className="cc-shell">
-      {user ? (
-        <PageHero
-          kind="community"
-          title={`Welcome back, ${displayName.split(" ")[0]}`}
-          description="See what your campus is building, or pick up where you left off."
-          actions={
-            <>
-              <Button asChild><Link to="/courses">Continue learning</Link></Button>
-              <Button asChild variant="outline"><Link to="/coding">Practice coding</Link></Button>
-            </>
-          }
-        />
-      ) : (
-        <section className="cc-landing">
-          <div className="cc-landing-copy">
-            <h1>Learn to code with your whole campus.</h1>
-            <p>Take structured courses, solve problems in the browser, sit timed exams and book live sessions with mentors.</p>
-            <div className="cc-hero-actions">
-              <Button asChild size="lg"><Link to="/signup">Create a free account</Link></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/login">Log in</Link></Button>
-            </div>
-          </div>
-          <SceneMount kind="code" zoom={0.95} className="cc-landing-scene" />
-        </section>
-      )}
+      <PageHero
+        kind="community"
+        title={`Welcome back, ${displayName.split(" ")[0]}`}
+        description="See what your campus is building, or pick up where you left off."
+        actions={
+          <>
+            <Button asChild><Link to="/courses">Continue learning</Link></Button>
+            <Button asChild variant="outline"><Link to="/coding">Practice coding</Link></Button>
+          </>
+        }
+      />
 
       <div className="cc-home">
         <aside className="cc-home-side">

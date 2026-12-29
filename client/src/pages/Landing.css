@@ -1,0 +1,53 @@
+/* Public website: the product's own screens on a quiet page. */
+.cc-site-main:has(> .lp) { padding-bottom: 0; }
+.lp { --lp-gap: clamp(72px, 8.5vw, 120px); background: var(--cc-surface); color: var(--cc-text); font-size: 17px; }
+.lp-wrap { width: min(100% - 40px, 1240px); margin-inline: auto; }
+.lp p { margin: 0; color: var(--cc-muted); }
+.lp h2 { margin: 0; color: var(--cc-text); font-size: clamp(27px, 2.9vw, 38px); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; }
+.lp-shot { display: block; width: 100%; height: auto; border: 1px solid var(--cc-border); border-radius: 4px; background: var(--cc-background); }
+
+/* The tint stops partway down the screenshot, which carries the eye on. */
+.lp-hero { padding-top: clamp(48px, 6.2vw, 88px); background: linear-gradient(var(--cc-primary-soft) 0 calc(100% - 180px), transparent 0); }
+.lp-hero-copy { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 32px clamp(32px, 6vw, 96px); margin-bottom: clamp(36px, 4.4vw, 60px); }
+.lp-hero h1 { max-width: 14ch; margin: 0; color: var(--cc-text); font-size: clamp(38px, 5vw, 66px); font-weight: 730; line-height: 1.03; letter-spacing: -0.04em; }
+.lp-hero p { max-width: 44ch; margin-bottom: 26px; font-size: 18.5px; line-height: 1.55; }
+.lp-hero .lp-shot { box-shadow: var(--cc-shadow-lg); }
+
+.lp-lead { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px clamp(32px, 6vw, 96px); padding-block: 52px var(--lp-gap); }
+.lp-lead h2 { max-width: 16ch; }
+
+.lp-features { display: grid; gap: var(--lp-gap); padding-bottom: var(--lp-gap); }
+.lp-features section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; gap: clamp(32px, 5.5vw, 84px); }
+.lp-features section:nth-child(even) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.lp-features section:nth-child(even) > div { order: 2; }
+.lp-features p { margin-top: 14px; }
+.lp-features ul { margin: 24px 0 0; padding: 0; list-style: none; }
+.lp-features li { padding: 11px 0; border-top: 1px solid var(--cc-border); font-size: 16px; font-weight: 550; }
+.lp-features .lp-shot { box-shadow: var(--cc-shadow-md); }
+
+.lp-all { padding-block: var(--lp-gap); background: var(--cc-background); }
+.lp-all dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(24px, 3vw, 44px); margin: 44px 0 0; }
+.lp-all dt { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 650; }
+.lp-all svg { flex: none; color: var(--cc-primary); }
+.lp-all dd { margin: 8px 0 0; color: var(--cc-muted); font-size: 15.5px; }
+
+.lp-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 28px clamp(32px, 5.5vw, 84px); padding-block: var(--lp-gap); }
+.lp-faq dl { margin: 0; }
+.lp-faq dl > div { padding: 20px 0; border-top: 1px solid var(--cc-border); }
+.lp-faq dt { font-size: 17.5px; font-weight: 650; }
+.lp-faq dd { max-width: 62ch; margin: 5px 0 0; color: var(--cc-muted); }
+
+.lp-close { padding-block: clamp(56px, 6.5vw, 88px); background: var(--cc-text); }
+.lp-close .lp-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.lp-close h2 { max-width: 20ch; color: #fff; }
+
+@media (max-width: 899px) {
+  .lp-hero { background: linear-gradient(var(--cc-primary-soft) 0 calc(100% - 90px), transparent 0); }
+  .lp-hero-copy, .lp-lead, .lp-faq, .lp-features section, .lp-features section:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .lp-features section:nth-child(even) > div { order: 0; }
+  .lp-all dl { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) { .lp-all dl { grid-template-columns: 1fr; gap: 24px; } }
+
+/* The footer lines up with the page above it. */
+.cc-site-main:has(> .lp) + .cc-foot :is(.cc-foot-inner, .cc-foot-base) { width: min(100% - 40px, 1240px); }

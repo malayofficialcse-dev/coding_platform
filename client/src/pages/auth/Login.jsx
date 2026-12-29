@@ -4,6 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import AuthLayout from "./AuthLayout";
 import OAuthButtons from "./OAuthButtons";
+import { homePathFor } from "../../lib/homePath";
 import { exchangeSupabaseSession, supabaseAuth } from "../../api/supabaseAuth";
 
 export default function Login() {
@@ -80,16 +81,7 @@ export default function Login() {
       login(res.accessToken, res.user);
       toast.success("Login successful!");
 
-      const role = res.user?.role;
-      if (role === "super_admin") {
-        nav("/admin/rbac");
-      } else if (role === "admin") {
-        nav("/admin");
-      } else if (["exam_coordinator", "course_coordinator", "feed_coordinator"].includes(role)) {
-        nav("/coordinator");
-      } else {
-        nav("/");
-      }
+      nav(homePathFor(res.user));
     } catch (err) {
       const responseMessage = err.response?.data?.message || err.response?.data?.error;
       const message = /invalid credentials/i.test(responseMessage || "")

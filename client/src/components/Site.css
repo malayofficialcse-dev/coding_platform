@@ -1,0 +1,12 @@
+/* Public bar and buttons. Plain CSS, so they never depend on utility classes. */
+.site-bar { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--cc-border); background: var(--cc-surface); color: var(--cc-text); }
+.site-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100% - 40px, 1240px); height: var(--cc-topbar-h); margin-inline: auto; }
+.site-brand, .site-brand:hover { display: inline-flex; align-items: center; gap: 11px; color: var(--cc-text); font: 750 19px/1 var(--cc-font-display); letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.site-brand img { width: 36px; height: 36px; border-radius: 4px; object-fit: cover; }
+.site-join { display: flex; flex-wrap: wrap; gap: 10px; min-height: 40px; }
+.site-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 17px; border: 1px solid var(--cc-border-strong); border-radius: 4px; background: var(--cc-surface); color: var(--cc-text); font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 150ms ease, border-color 150ms ease; }
+.site-btn:hover { border-color: var(--cc-text); color: var(--cc-text); }
+.site-btn--main { border-color: var(--cc-primary); background: var(--cc-primary); color: var(--cc-primary-content); }
+.site-btn--main:hover { border-color: var(--cc-primary-dark); background: var(--cc-primary-dark); color: var(--cc-primary-content); }
+.site-btn--lg { height: 50px; padding: 0 26px; font-size: 16px; }
+@media (max-width: 400px) { .site-brand img { display: none; } .site-bar .site-btn { padding: 0 13px; } }

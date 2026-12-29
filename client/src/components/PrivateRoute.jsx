@@ -1,6 +1,7 @@
-import { useContext } from "react";
+import { useContext, useRef } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { Navigate } from "react-router-dom";
+import { homePathFor } from "../lib/homePath";
 
 /**
  * PrivateRoute
@@ -13,6 +14,8 @@ import { Navigate } from "react-router-dom";
  */
 export default function PrivateRoute({ children, adminOnly, roles, requirePerm, moduleAccess }) {
   const { user, loading, hasRole, hasPermission } = useContext(AuthContext);
+  const wasSignedIn = useRef(false);
+  if (user) wasSignedIn.current = true;
 
   if (loading) {
     return (
@@ -28,11 +31,12 @@ export default function PrivateRoute({ children, adminOnly, roles, requirePerm, 
     );
   }
 
-  if (!user) return <Navigate to="/login" replace />;
+  // Logging out returns to the website; arriving signed out asks for a login.
+  if (!user) return <Navigate to={wasSignedIn.current ? "/" : "/login"} replace />;
 
   // Legacy adminOnly prop
   if (adminOnly && !["admin", "super_admin"].includes(user.role)) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={homePathFor(user)} replace />;
   }
 
   // Role-based guard

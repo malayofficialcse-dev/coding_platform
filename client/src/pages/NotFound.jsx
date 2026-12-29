@@ -1,6 +1,5 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import SceneMount from "../components/three/SceneMount";
 import { Button } from "../components/ui/button";
 
 export default function NotFound() {
@@ -15,7 +14,6 @@ export default function NotFound() {
           <Button variant="outline" onClick={() => navigate(-1)}>Go back</Button>
         </div>
       </div>
-      <SceneMount kind="code" />
     </div>
   );
 }

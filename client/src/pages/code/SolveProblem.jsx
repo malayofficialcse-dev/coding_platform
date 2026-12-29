@@ -688,6 +688,8 @@ export function SolveProblem() {
               value={code}
               fontSize={font}
               onChange={setCode}
+              // Ace draws the line numbers before the font size applies; redraw them to match.
+              onLoad={(editor) => requestAnimationFrame(() => editor.renderer.updateFull(true))}
               name="coding-problem-editor"
               editorProps={{ $blockScrolling: true }}
               width="100%"
