@@ -104,7 +104,7 @@ export default function CodeSnippetSandboxModal({ show, onClose, initialCode = "
               style={{
                 width: 28,
                 height: 28,
-                borderRadius: 6,
+                borderRadius: 4,
                 background: "linear-gradient(135deg, #4f46e5, #06b6d4)",
                 color: "#fff",
                 display: "grid",

@@ -3,6 +3,20 @@ import { Link } from "react-router-dom";
 import api from "../../api/api";
 import { exportToExcel } from "../../utils/excelExport";
 import ExportExcelButton from "../../components/ExportExcelButton";
+import PageHero from "../../components/PageHero";
+import { Button } from "../../components/ui/button";
+import { BookOpen, ChartColumn, ChartSpline, ClipboardCheck, Code2, GraduationCap, MessageSquareText, ShieldCheck } from "lucide-react";
+
+const TOOLS = [
+  { to: "/admin/exams", label: "Exams", detail: "Edit papers, timings and answers", icon: ClipboardCheck, tone: "--cc-mod-exam" },
+  { to: "/admin/analytics", label: "Exam analytics", detail: "Pass rates by college and batch", icon: ChartColumn, tone: "--cc-mod-exam" },
+  { to: "/admin/courses", label: "Courses", detail: "Modules, lessons and pricing", icon: BookOpen, tone: "--cc-mod-course" },
+  { to: "/admin/coding-problems", label: "Coding problems", detail: "Statements, tests and starters", icon: Code2, tone: "--cc-mod-code" },
+  { to: "/admin/coding-analytics", label: "Coding analytics", detail: "Submissions and leaderboards", icon: ChartSpline, tone: "--cc-mod-code" },
+  { to: "/admin/post-control", label: "Posts", detail: "Moderate the community feed", icon: MessageSquareText, tone: "--cc-mod-mentor" },
+  { to: "/admin/students", label: "Students", detail: "Accounts, courses and attempts", icon: GraduationCap, tone: "--cc-primary" },
+  { to: "/admin/admins", label: "Administrators", detail: "Who can manage the campus", icon: ShieldCheck, tone: "--cc-primary" },
+];
 
 export default function AdminDashboard() {
   const [exams, setExams] = useState([]);
@@ -87,154 +101,52 @@ export default function AdminDashboard() {
     });
   };
 
+  const lists = [
+    { title: "Exams", items: exams, empty: "No exams yet. Create one to get started.", onExport: handleExportExams, to: (e) => `/admin/exams/${e._id}`, detail: (e) => `${e.questions?.length || 0} questions, ${e.duration || 0} min` },
+    { title: "Courses", items: courses, empty: "No courses yet. Add one to get started.", onExport: handleExportCourses, to: (c) => `/admin/courses/${c._id}/edit`, detail: (c) => `${c.topics?.length || 0} modules` },
+  ];
+
   return (
-    <div className="container py-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <h2 className="fw-bold text-primary m-0">Admin Dashboard</h2>
-        <ExportExcelButton
-          onClick={handleExportAll}
-          loading={exporting}
-          label="Export All to Excel"
-          title="Export both Exams and Courses data into an Excel spreadsheet"
-        />
+    <div className="cc-shell">
+      <PageHero
+        kind="admin"
+        title="Run the campus"
+        description={`${exams.length} exams and ${courses.length} courses are set up.`}
+        actions={
+          <>
+            <Button asChild><Link to="/admin/create">Create exam</Link></Button>
+            <Button asChild variant="outline"><Link to="/admin/courses/create">Add course</Link></Button>
+            <ExportExcelButton onClick={handleExportAll} loading={exporting} label="Export all" title="Export exams and courses to an Excel file" />
+          </>
+        }
+      />
+
+      <div className="cc-action-grid cc-stagger tw:mb-6">
+        {TOOLS.map(({ to, label, detail, icon: Icon, tone }) => (
+          <Link key={to} to={to} className="cc-action-tile" style={{ "--tone": `var(${tone})` }}>
+            <span>{React.createElement(Icon, { size: 20, "aria-hidden": true })}</span>
+            <strong>{label}</strong>
+            <small>{detail}</small>
+          </Link>
+        ))}
       </div>
 
-      <div className="row g-4 justify-content-center mb-4">
-        <div className="col-md-4 col-12">
-          <div className="card shadow-sm border-0 h-100">
-            <div className="card-body d-flex flex-column align-items-center justify-content-center">
-              <Link
-                to="/admin/exams"
-                className="btn btn-primary btn-lg w-100 mb-2"
-              >
-                Manage Exams
-              </Link>
-              <Link
-                to="/admin/create"
-                className="btn btn-success btn-lg w-100 mb-2"
-              >
-                Create New Exam
-              </Link>
-              <Link
-                to="/admin/analytics"
-                className="btn btn-warning btn-lg w-100"
-              >
-                Exam Analytics
-              </Link>
+      <div className="tw:grid tw:gap-5 tw:lg:grid-cols-2">
+        {lists.map(({ title, items, empty, onExport, to, detail }) => (
+          <section key={title} className="cc-panel tw:self-start">
+            <div className="cc-panel-head">
+              <h2>{title}</h2>
+              <ExportExcelButton size="sm" onClick={onExport} disabled={items.length === 0} label="Export" />
             </div>
-          </div>
-        </div>
-        <div className="col-md-4 col-12">
-          <div className="card shadow-sm border-0 h-100">
-            <div className="card-body d-flex flex-column align-items-center justify-content-center">
-              <Link
-                to="/admin/students"
-                className="btn btn-info btn-lg w-100 mb-2"
-              >
-                All Students
-              </Link>
-              <Link
-                to="/admin/admins"
-                className="btn btn-secondary btn-lg w-100 mb-2"
-              >
-                All Admins
-              </Link>
-              <Link to="/admin/courses" className="btn btn-info btn-lg w-100">
-                Manage Courses
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-4 col-12">
-          <div className="card shadow-sm border-0 h-100">
-            <div className="card-body d-flex flex-column align-items-center justify-content-center">
-              <Link
-                to="/admin/coding-problems"
-                className="btn btn-dark btn-lg w-100 mb-2"
-              >
-                Manage Coding Problems
-              </Link>
-              <Link
-                to="/admin/post-control"
-                className="btn btn-danger btn-lg w-100 mb-2"
-              >
-                Control All Posts
-              </Link>
-              <Link
-                to="/admin/coding-analytics"
-                className="btn btn-lg w-100"
-                style={{ background: "linear-gradient(135deg,#7c3aed,#4f46e5)", color: "#fff", fontWeight: 700 }}
-              >
-                📊 Coding Analytics
-              </Link>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      {/* List of Exams */}
-      <div className="mb-4">
-        <div className="d-flex justify-content-between align-items-center mb-2">
-          <h4 className="fw-bold m-0">Exams Created</h4>
-          <ExportExcelButton
-            size="sm"
-            onClick={handleExportExams}
-            disabled={exams.length === 0}
-            label="Export Exams"
-          />
-        </div>
-        <ul className="list-group">
-          {exams.length === 0 && (
-            <li className="list-group-item text-muted">No exams yet.</li>
-          )}
-          {exams.map((exam) => (
-            <li
-              key={exam._id}
-              className="list-group-item d-flex justify-content-between align-items-center"
-            >
-              <span>{exam.title}</span>
-              <Link
-                to={`/admin/exams/${exam._id}`}
-                className="btn btn-outline-primary btn-sm"
-              >
-                Edit
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* List of Courses */}
-      <div>
-        <div className="d-flex justify-content-between align-items-center mb-2">
-          <h4 className="fw-bold m-0">Courses Created</h4>
-          <ExportExcelButton
-            size="sm"
-            onClick={handleExportCourses}
-            disabled={courses.length === 0}
-            label="Export Courses"
-          />
-        </div>
-        <ul className="list-group">
-          {courses.length === 0 && (
-            <li className="list-group-item text-muted">No courses yet.</li>
-          )}
-          {courses.map((course) => (
-            <li
-              key={course._id}
-              className="list-group-item d-flex justify-content-between align-items-center"
-            >
-              <span>{course.title}</span>
-              <Link
-                to={`/admin/courses/${course._id}/edit`}
-                className="btn btn-outline-primary btn-sm"
-              >
-                Edit
-              </Link>
-            </li>
-          ))}
-        </ul>
+            {items.length === 0 && <p className="cc-empty">{empty}</p>}
+            {items.map((item) => (
+              <div key={item._id} className="cc-row">
+                <div className="cc-row-title">{item.title}<small>{detail(item)}</small></div>
+                <Button asChild variant="outline" size="sm"><Link to={to(item)}>Edit</Link></Button>
+              </div>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   );

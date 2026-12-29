@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import { Link } from "react-router-dom";
 import api from "../../api/api";
 import { formatDateTime } from "../../utils/formatDateTime";
@@ -341,12 +342,11 @@ export default function CoordinatorDashboard() {
   return (
     <div className="cd-panel">
       {/* Role Banner */}
-      <div className="cd-banner" style={{ background: meta.gradient }}>
-        <div className="cd-banner-icon">{meta.icon}</div>
-        <div>
-          <div className="cd-banner-label">Your Dashboard</div>
-          <h1 className="cd-banner-title">{meta.title}</h1>
-          <p className="cd-banner-sub">{meta.description}</p>
+      <div className="cc-hero cc-hero--inline cc-hero--admin">
+        <SceneMount kind="admin" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>{meta.title}</h1>
+          <p>{meta.description}</p>
         </div>
         <div className="cd-banner-user">
           <div className="cd-banner-avatar">{user?.name?.[0]?.toUpperCase()}</div>

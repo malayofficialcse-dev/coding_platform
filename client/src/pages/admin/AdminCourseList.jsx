@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PageHero from "../../components/PageHero";
 import api from "../../api/api";
 import { Link, useNavigate } from "react-router-dom";
 import { exportToExcel } from "../../utils/excelExport";
@@ -50,21 +51,19 @@ export default function AdminCourseList() {
   };
 
   return (
-    <div className="container py-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-        <h2 className="fw-bold text-primary m-0">All Courses</h2>
-        <div className="d-flex gap-2">
+    <div className="cc-shell">
+      <PageHero compact kind="course" title={"Manage courses"} description={"Edit the catalogue, add lessons and export the full list."} actions={<>
+
           <ExportExcelButton
             onClick={handleExport}
             loading={exporting}
             disabled={courses.length === 0}
             label="Export to Excel"
           />
-          <Link to="/admin/courses/create" className="btn btn-success">
-            + Add Course
+          <Link to="/admin/courses/create" className="btn btn-primary">
+            Add course
           </Link>
-        </div>
-      </div>
+        </>} />
       <div className="table-responsive">
         <table className="table table-bordered table-hover align-middle">
           <thead className="table-light">
@@ -84,18 +83,18 @@ export default function AdminCourseList() {
                 <td>
                   <Link
                     to={`/admin/courses/${c._id}/edit`}
-                    className="btn btn-primary btn-sm me-2"
+                    className="btn btn-outline-primary btn-sm me-2"
                   >
                     Edit
                   </Link>
                   <Link
                     to={`/admin/courses/${c._id}/content`}
-                    className="btn btn-warning btn-sm me-2"
+                    className="btn btn-outline-secondary btn-sm me-2"
                   >
                     Add Content
                   </Link>
                   <button
-                    className="btn btn-danger btn-sm"
+                    className="btn btn-outline-danger btn-sm"
                     onClick={() => remove(c._id)}
                   >
                     Delete

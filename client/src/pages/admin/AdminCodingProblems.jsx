@@ -1030,7 +1030,7 @@ export function AdminCodingProblems() {
       <div className="mb-3 d-flex flex-wrap gap-2 align-items-start justify-content-between">
         <div style={{ flex: 1 }}>
           <div className="d-flex align-items-center gap-3">
-            <h4 className="mb-0">Admin — Coding Problems</h4>
+            <h1 className="mb-0 fs-3 fw-bold">Manage coding problems</h1>
             <ExportExcelButton
               size="sm"
               onClick={handleExport}
@@ -1042,7 +1042,7 @@ export function AdminCodingProblems() {
           <div className="form-text mt-1">Use a valid admin JWT to create/update/delete problems.</div>
         </div>
         <div style={{ width: 420 }}>
-          <input className="form-control mb-2" placeholder="Admin JWT (token only or Bearer ...)" value={token} onChange={(e) => setToken(e.target.value)} />
+          <input type="password" autoComplete="off" aria-label="Admin access token" className="form-control mb-2" placeholder="Admin JWT (token only or Bearer ...)" value={token} onChange={(e) => setToken(e.target.value)} />
           <div className="d-flex gap-2">
             <button className="btn btn-sm btn-outline-secondary" onClick={() => { setToken(""); setAccessToken(null); }}>Clear</button>
             <button className="btn btn-sm btn-primary" onClick={fetchProblems}>{loading ? "Refreshing..." : "Refresh"}</button>

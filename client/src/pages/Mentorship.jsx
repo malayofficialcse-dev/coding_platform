@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import SceneMount from "../components/three/SceneMount";
 import { Link } from "react-router-dom";
 import { io } from "socket.io-client";
 import { getAccessToken } from "../api/accessToken";
@@ -14,7 +15,7 @@ const formatNames = {
   group_class: "Masterclass",
   small_group: "Small Group",
 };
-const formatIcons = { one_to_one: "👤", group_class: "🎓", small_group: "👥" };
+const formatIcons = { one_to_one: "", group_class: "", small_group: "" };
 const formatColors = {
   one_to_one: "mc-badge--blue",
   group_class: "mc-badge--purple",
@@ -92,8 +93,8 @@ function SessionCard({ session, user, onEnroll, onJoin }) {
         </span>
         <span className="mc-card-time">
           {session.status === "live"
-            ? "🔴 Happening now"
-            : `🗓 ${when(session.scheduled_at)} · ${countdown(session.scheduled_at)}`}
+            ? "Happening now"
+            : `${when(session.scheduled_at)} · ${countdown(session.scheduled_at)}`}
         </span>
       </div>
 
@@ -139,7 +140,7 @@ function SessionCard({ session, user, onEnroll, onJoin }) {
             </Link>
           )}
           {session.enrolled && session.status === "scheduled" && !canJoin && (
-            <span className="mc-registered-pill">✓ Registered</span>
+            <span className="mc-registered-pill">Registered</span>
           )}
         </div>
       </div>
@@ -161,15 +162,15 @@ function HistoryCard({ session, user, onViewAttendees }) {
     <article className="mc-card mc-card--history">
       <div className="mc-card-header">
         <span className={`mc-badge ${formatColors[session.format] || "mc-badge--blue"}`}>
-          {formatIcons[session.format] || "🎓"} {formatNames[session.format] || "Masterclass"}
+          {formatIcons[session.format] || ""} {formatNames[session.format] || "Masterclass"}
         </span>
         <span className="mc-history-completed-pill">
-          ✓ Completed
+          Completed
         </span>
       </div>
 
       <div className="mc-history-time">
-        🗓 Held on {when(session.scheduled_at)} · {session.duration_minutes || 60} mins
+        Held on {when(session.scheduled_at)} · {session.duration_minutes || 60} mins
       </div>
 
       <h3 className="mc-card-title">{session.title}</h3>
@@ -188,16 +189,16 @@ function HistoryCard({ session, user, onViewAttendees }) {
       <div className="mc-card-footer mc-history-footer">
         <div className="mc-history-stats-row">
           <span className="mc-history-stat-badge">
-            👥 <strong>{attendedCount}</strong> joined ({enrolledCount} registered)
+            <strong>{attendedCount}</strong> joined ({enrolledCount} registered)
           </span>
           {isHost && (
-            <span className="mc-role-badge mc-role-badge--host">👑 You Hosted</span>
+            <span className="mc-role-badge mc-role-badge--host">You Hosted</span>
           )}
           {!isHost && didJoin && (
-            <span className="mc-role-badge mc-role-badge--attended">✅ You Attended</span>
+            <span className="mc-role-badge mc-role-badge--attended">You Attended</span>
           )}
           {!isHost && wasEnrolled && !didJoin && (
-            <span className="mc-role-badge mc-role-badge--missed">⚠️ Registered (Missed)</span>
+            <span className="mc-role-badge mc-role-badge--missed">Registered (Missed)</span>
           )}
         </div>
 
@@ -208,7 +209,7 @@ function HistoryCard({ session, user, onViewAttendees }) {
               className="mc-btn mc-btn--secondary"
               onClick={() => onViewAttendees(session)}
             >
-              👥 View Attendees ({attendeesList.length || enrolledCount})
+              View Attendees ({attendeesList.length || enrolledCount})
             </button>
           ) : (
             <button
@@ -216,7 +217,7 @@ function HistoryCard({ session, user, onViewAttendees }) {
               className="mc-btn mc-btn--ghost"
               onClick={() => onViewAttendees(session)}
             >
-              ℹ️ Session Details
+              Session Details
             </button>
           )}
         </div>
@@ -305,7 +306,7 @@ function AttendeesModal({ session, user, onClose }) {
                     <div className="mc-attendee-status">
                       {joined ? (
                         <span className="mc-status-pill mc-status-pill--success">
-                          ✅ Attended {a.joined_at ? `(${when(a.joined_at)})` : ""}
+                          Attended {a.joined_at ? `(${when(a.joined_at)})` : ""}
                         </span>
                       ) : (
                         <span className="mc-status-pill mc-status-pill--muted">
@@ -434,7 +435,7 @@ export default function Mentorship() {
         bio: applicationForm.bio,
       });
       setApplication(res.data);
-      toast.success("🎉 Application submitted! The admin will review it shortly.");
+      toast.success("Application submitted! The admin will review it shortly.");
     } catch (err) {
       toast.error(err.response?.data?.error || "Could not submit application.");
     } finally { setSaving(false); }
@@ -443,7 +444,7 @@ export default function Mentorship() {
   const reviewApplication = async (item, decision) => {
     try {
       await api.patch(`/mentor/admin/applications/${item.id}`, { decision });
-      toast.success(decision === "approved" ? `✅ ${item.name} is now a mentor!` : "Application declined.");
+      toast.success(decision === "approved" ? `${item.name} is now a mentor!` : "Application declined.");
       await load();
     } catch (err) { toast.error(err.response?.data?.error || "Could not review."); }
   };
@@ -463,7 +464,7 @@ export default function Mentorship() {
         maxParticipants: Number(sessionForm.maxParticipants),
         scheduledAt: startTime.toISOString(),
       });
-      toast.success("🎓 Masterclass scheduled!");
+      toast.success("Masterclass scheduled!");
       setSessionForm({ ...sessionForm, title: "", topic: "", description: "", scheduledAt: "" });
       await load();
       setTab("sessions");
@@ -475,7 +476,7 @@ export default function Mentorship() {
   const enroll = async (session) => {
     try {
       await api.post(`/mentor/sessions/${session.id}/enroll`);
-      toast.success("🎉 Registered! You'll be notified when the session starts.");
+      toast.success("Registered! You'll be notified when the session starts.");
       await load();
     } catch (err) { toast.error(err.response?.data?.error || "Could not register."); }
   };
@@ -530,28 +531,22 @@ export default function Mentorship() {
 
   /* tabs config */
   const tabs = [
-    { id: "sessions", label: "Upcoming Sessions", icon: "🎓" },
-    { id: "history", label: `Session History ${historySessions.length > 0 ? `(${historySessions.length})` : ""}`, icon: "📜" },
-    ...(isMentor ? [{ id: "create", label: "Schedule Class", icon: "➕" }] : []),
-    ...(!isMentor && !isAdmin ? [{ id: "apply", label: "Become a Mentor", icon: "🌟" }] : []),
-    ...(isAdmin ? [{ id: "review", label: `Review Applications ${applications.length > 0 ? `(${applications.length})` : ""}`, icon: "👮" }] : []),
+    { id: "sessions", label: "Upcoming Sessions", icon: "" },
+    { id: "history", label: `Session History ${historySessions.length > 0 ? `(${historySessions.length})` : ""}`, icon: "" },
+    ...(isMentor ? [{ id: "create", label: "Schedule Class", icon: "" }] : []),
+    ...(!isMentor && !isAdmin ? [{ id: "apply", label: "Become a Mentor", icon: "" }] : []),
+    ...(isAdmin ? [{ id: "review", label: `Review Applications ${applications.length > 0 ? `(${applications.length})` : ""}`, icon: "" }] : []),
   ];
 
   return (
     <div className="mc-page">
       {/* ─── Hero ──────────────────────────────────────────────────────── */}
-      <div className="mc-hero">
-        <div className="mc-hero-inner">
+      <div className="cc-hero cc-hero--mentor">
+        <SceneMount kind="mentor" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
           <div className="mc-hero-text">
-            <div className="mc-hero-eyebrow">🎓 Code Campus Live</div>
-            <h1 className="mc-hero-title">
-              Learn from the best.<br />
-              <span className="mc-hero-highlight">Live Masterclasses</span>
-            </h1>
-            <p className="mc-hero-sub">
-              Join live coding sessions, workshops, and 1:1 mentoring from
-              industry experts. Interactive, real-time learning.
-            </p>
+            <h1>Learn live with a mentor</h1>
+            <p>Join a class, a small group or a one-to-one session, with shared code, chat and polls.</p>
             <div className="mc-hero-stats">
               <div className="mc-stat">
                 <strong>{liveCount}</strong>
@@ -571,17 +566,6 @@ export default function Mentorship() {
               </div>
             </div>
           </div>
-          <div className="mc-hero-art">
-            <div className="mc-art-card">
-              <div className="mc-art-screen" />
-              <div className="mc-art-row">
-                <div className="mc-art-avatar" />
-                <div className="mc-art-lines">
-                  <div /><div />
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -595,7 +579,7 @@ export default function Mentorship() {
             {/* search / filter bar */}
             <div className="mc-filter-bar">
               <div className="mc-search-wrap">
-                <span className="mc-search-icon">🔍</span>
+                <span className="mc-search-icon"></span>
                 <input
                   className="mc-search"
                   placeholder="Search by title, topic, or mentor…"
@@ -610,11 +594,11 @@ export default function Mentorship() {
                     className={`mc-chip ${filter === f ? "mc-chip--active" : ""}`}
                     onClick={() => setFilter(f)}
                   >
-                    {f === "all" ? "All" : f === "live" ? "🔴 Live" : f === "enrolled" ? "✓ Registered" : "My Sessions"}
+                    {f === "all" ? "All" : f === "live" ? "Live" : f === "enrolled" ? "Registered" : "My Sessions"}
                   </button>
                 ))}
               </div>
-              <button className="mc-btn mc-btn--ghost" onClick={load}>↺ Refresh</button>
+              <button className="mc-btn mc-btn--ghost" onClick={load}>Refresh</button>
             </div>
 
             {loading ? (
@@ -623,7 +607,7 @@ export default function Mentorship() {
               </div>
             ) : filtered.length === 0 ? (
               <div className="mc-empty">
-                <div className="mc-empty-icon">📅</div>
+                <div className="mc-empty-icon"></div>
                 <h3>No sessions found</h3>
                 <p>
                   {sessions.length === 0
@@ -658,7 +642,7 @@ export default function Mentorship() {
             {/* search / filter bar */}
             <div className="mc-filter-bar">
               <div className="mc-search-wrap">
-                <span className="mc-search-icon">🔍</span>
+                <span className="mc-search-icon"></span>
                 <input
                   className="mc-search"
                   placeholder="Search history by title, topic, or mentor…"
@@ -669,9 +653,9 @@ export default function Mentorship() {
               <div className="mc-filter-chips">
                 {[
                   { id: "all", label: `All History (${historySessions.length})` },
-                  ...(isMentor || isAdmin ? [{ id: "hosted", label: "👑 Hosted by Me" }] : []),
-                  { id: "attended", label: "✅ Attended" },
-                  { id: "enrolled", label: "✓ Registered" },
+                  ...(isMentor || isAdmin ? [{ id: "hosted", label: "Hosted by Me" }] : []),
+                  { id: "attended", label: "Attended" },
+                  { id: "enrolled", label: "Registered" },
                 ].map((f) => (
                   <button
                     key={f.id}
@@ -682,7 +666,7 @@ export default function Mentorship() {
                   </button>
                 ))}
               </div>
-              <button className="mc-btn mc-btn--ghost" onClick={load}>↺ Refresh</button>
+              <button className="mc-btn mc-btn--ghost" onClick={load}>Refresh</button>
             </div>
 
             {loading ? (
@@ -691,7 +675,7 @@ export default function Mentorship() {
               </div>
             ) : filteredHistory.length === 0 ? (
               <div className="mc-empty">
-                <div className="mc-empty-icon">📜</div>
+                <div className="mc-empty-icon"></div>
                 <h3>No session history found</h3>
                 <p>
                   {historySessions.length === 0
@@ -755,9 +739,9 @@ export default function Mentorship() {
                 Session Format *
                 <div className="mc-format-grid">
                   {[
-                    { val: "group_class", label: "Masterclass", desc: "Broadcast to unlimited students. You present, they watch & chat.", icon: "🎓" },
-                    { val: "small_group", label: "Small Group", desc: "Interactive session with up to 6 learners. All cameras on.", icon: "👥" },
-                    { val: "one_to_one", label: "1:1 Mentoring", desc: "Private session with one learner. Focused & personal.", icon: "👤" },
+                    { val: "group_class", label: "Masterclass", desc: "Broadcast to unlimited students. You present, they watch & chat.", icon: "" },
+                    { val: "small_group", label: "Small Group", desc: "Interactive session with up to 6 learners. All cameras on.", icon: "" },
+                    { val: "one_to_one", label: "1:1 Mentoring", desc: "Private session with one learner. Focused & personal.", icon: "" },
                   ].map((opt) => (
                     <button
                       type="button" key={opt.val}
@@ -824,7 +808,7 @@ export default function Mentorship() {
                   Cancel
                 </button>
                 <button type="submit" className="mc-btn mc-btn--primary" disabled={saving}>
-                  {saving ? "Scheduling…" : "🎓 Schedule Masterclass →"}
+                  {saving ? "Scheduling…" : "Schedule Masterclass →"}
                 </button>
               </div>
             </form>
@@ -839,12 +823,12 @@ export default function Mentorship() {
                 <div>
                   <h2>
                     {application?.status === "pending"
-                      ? "⏳ Application Under Review"
+                      ? "Application Under Review"
                       : application?.status === "approved"
-                        ? "✅ You're an Approved Mentor"
+                        ? "You're an Approved Mentor"
                         : application?.status === "rejected"
-                          ? "❌ Update and Resubmit"
-                          : "🌟 Apply to Become a Mentor"}
+                          ? "Update and Resubmit"
+                          : "Apply to Become a Mentor"}
                   </h2>
                   <p>
                     {application?.status === "pending"
@@ -858,7 +842,7 @@ export default function Mentorship() {
 
               {application?.status === "pending" ? (
                 <div className="mc-status-card mc-status-card--pending">
-                  <div className="mc-status-icon">⏳</div>
+                  <div className="mc-status-icon"></div>
                   <div>
                     <strong>Application submitted on {when(application.created_at)}</strong>
                     <p>You can still use all student features while waiting. Once approved and after re-logging in, mentor tools will unlock.</p>
@@ -866,7 +850,7 @@ export default function Mentorship() {
                 </div>
               ) : application?.status === "approved" ? (
                 <div className="mc-status-card mc-status-card--approved">
-                  <div className="mc-status-icon">✅</div>
+                  <div className="mc-status-icon"></div>
                   <div>
                     <strong>Your mentor application was approved!</strong>
                     <p>Sign out and back in to start scheduling sessions.</p>
@@ -916,10 +900,10 @@ export default function Mentorship() {
             <div className="mc-perks">
               <h3>Why mentor on Code Campus?</h3>
               {[
-                { icon: "🎙", title: "Reach thousands", desc: "Broadcast live to a large audience of eager learners." },
-                { icon: "💬", title: "Real-time interaction", desc: "Live chat, polls, and Q&A during your sessions." },
-                { icon: "🎥", title: "HD video rooms", desc: "Professional-grade video powered by LiveKit." },
-                { icon: "📊", title: "Engagement analytics", desc: "See who attended and how they engaged." },
+                { icon: "", title: "Reach thousands", desc: "Broadcast live to a large audience of eager learners." },
+                { icon: "", title: "Real-time interaction", desc: "Live chat, polls, and Q&A during your sessions." },
+                { icon: "", title: "HD video rooms", desc: "Professional-grade video powered by LiveKit." },
+                { icon: "", title: "Engagement analytics", desc: "See who attended and how they engaged." },
               ].map((p) => (
                 <div className="mc-perk" key={p.title}>
                   <span>{p.icon}</span>
@@ -946,7 +930,7 @@ export default function Mentorship() {
             </div>
             {applications.length === 0 ? (
               <div className="mc-empty">
-                <div className="mc-empty-icon">📭</div>
+                <div className="mc-empty-icon"></div>
                 <h3>No pending applications</h3>
                 <p>You're all caught up!</p>
               </div>
@@ -982,7 +966,7 @@ export default function Mentorship() {
                         className="mc-btn mc-btn--primary"
                         onClick={() => reviewApplication(item, "approved")}
                       >
-                        ✅ Approve
+                        Approve
                       </button>
                       <button
                         className="mc-btn mc-btn--danger"

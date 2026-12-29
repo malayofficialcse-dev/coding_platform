@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import api from "../../api/api";
 import { Link } from "react-router-dom";
 import {
@@ -55,9 +56,9 @@ export default function ExamList() {
   return (
     <div className="exl-shell">
       {/* Header */}
-      <div className="exl-heading">
-        <div>
-          <div className="exl-eyebrow">Assessments &amp; Testing</div>
+      <div className="cc-hero cc-hero--inline cc-hero--exam">
+        <SceneMount kind="exam" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
           <h1>Exams</h1>
           <p>
             Evaluate your skills with timed assessments, test your knowledge, and monitor your progress.

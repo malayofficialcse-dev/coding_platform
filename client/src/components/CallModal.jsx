@@ -73,7 +73,7 @@ export default function CallModal({
   const isCaller = activeCall?.isCaller;
 
   const peerDisplayName = targetUser.name || targetUser.username || "User";
-  const peerAvatar = targetUser.profileImage || "/default-avatar.png";
+  const peerAvatar = targetUser.profileImage || "/default-avatar.svg";
 
   // Format MM:SS duration
   const formatDuration = (totalSeconds) => {

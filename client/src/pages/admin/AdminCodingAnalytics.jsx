@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import { Link } from "react-router-dom";
 import api from "../../api/api";
 import { useTheme } from "../../contexts/ThemeContext";
@@ -72,8 +73,7 @@ const LANG_COLORS = {
 };
 
 export default function AdminCodingAnalytics() {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const { isDark } = useTheme();
 
   const [problems,       setProblems]       = useState([]);
   const [leaderboard,    setLeaderboard]    = useState([]);
@@ -545,12 +545,10 @@ export default function AdminCodingAnalytics() {
   return (
     <div className="aca-shell">
       {/* ── Page Heading ────────────────────────────────────── */}
-      <div className="aca-heading">
-        <div>
-          <div className="aca-eyebrow">
-            <FaGlobe size={11} /> Academic Coding Intelligence &amp; Analytics
-          </div>
-          <h1>Coding Analytics Overview</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--admin">
+        <SceneMount kind="admin" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Coding analytics</h1>
           <p>
             Cross-college benchmarking, batch performance analytics, difficulty trends, and academic student leaderboards.
           </p>

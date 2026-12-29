@@ -4,7 +4,6 @@ import AceEditor from "react-ace";
 import api from "../../api/api";
 import { AuthContext } from "../../contexts/AuthContext";
 import RunButton from "../../assets/play-solid-full.svg";
-import CopyButton from "../../assets/copy-regular-full.svg";
 import {
   FaCheckCircle,
   FaTimesCircle,
@@ -124,7 +123,7 @@ function VerdictChip({ verdict, size = "md" }) {
         color: cfg.color,
         background: cfg.bg,
         border: `1px solid ${cfg.color}40`,
-        borderRadius: 6,
+        borderRadius: 4,
         padding: size === "lg" ? "6px 14px" : "3px 10px",
         fontSize: size === "lg" ? 15 : 12,
         fontWeight: 600,
@@ -146,7 +145,7 @@ function TestResultItem({ result, index, defaultOpen = false }) {
     <div
       style={{
         border: `1px solid ${cfg.color}40`,
-        borderRadius: 8,
+        borderRadius: 4,
         overflow: "hidden",
         marginBottom: 8,
       }}
@@ -179,19 +178,19 @@ function TestResultItem({ result, index, defaultOpen = false }) {
           {result.input && result.input !== "[Hidden]" && result.input !== "[Skipped]" && (
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>Input</div>
-              <pre style={{ margin: 0, padding: "8px 12px", background: "var(--code-bg, #1a1a2e)", borderRadius: 6, fontSize: 13, color: "#e2e8f0", overflowX: "auto", maxHeight: 120, overflowY: "auto" }}>{result.input}</pre>
+              <pre style={{ margin: 0, padding: "8px 12px", background: "var(--code-bg, #1a1a2e)", borderRadius: 4, fontSize: 13, color: "#e2e8f0", overflowX: "auto", maxHeight: 120, overflowY: "auto" }}>{result.input}</pre>
             </div>
           )}
           {result.expectedOutput && result.expectedOutput !== "[Hidden]" && result.expectedOutput !== "[Skipped]" && (
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>Expected Output</div>
-              <pre style={{ margin: 0, padding: "8px 12px", background: "var(--code-bg, #1a1a2e)", borderRadius: 6, fontSize: 13, color: "#22c55e", overflowX: "auto" }}>{result.expectedOutput}</pre>
+              <pre style={{ margin: 0, padding: "8px 12px", background: "var(--code-bg, #1a1a2e)", borderRadius: 4, fontSize: 13, color: "#22c55e", overflowX: "auto" }}>{result.expectedOutput}</pre>
             </div>
           )}
           {result.actualOutput !== undefined && result.verdict !== "Skipped" && (
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>Your Output</div>
-              <pre style={{ margin: 0, padding: "8px 12px", background: "var(--code-bg, #1a1a2e)", borderRadius: 6, fontSize: 13, color: passed ? "#22c55e" : "#ef4444", overflowX: "auto" }}>
+              <pre style={{ margin: 0, padding: "8px 12px", background: "var(--code-bg, #1a1a2e)", borderRadius: 4, fontSize: 13, color: passed ? "#22c55e" : "#ef4444", overflowX: "auto" }}>
                 {result.actualOutput || "(empty output)"}
               </pre>
             </div>
@@ -199,7 +198,7 @@ function TestResultItem({ result, index, defaultOpen = false }) {
           {result.stderr && (
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#a855f7", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>Error / Stderr</div>
-              <pre style={{ margin: 0, padding: "8px 12px", background: "#1a0a2e", borderRadius: 6, fontSize: 12, color: "#c4b5fd", overflowX: "auto", maxHeight: 150, overflowY: "auto" }}>{result.stderr}</pre>
+              <pre style={{ margin: 0, padding: "8px 12px", background: "#1a0a2e", borderRadius: 4, fontSize: 12, color: "#c4b5fd", overflowX: "auto", maxHeight: 150, overflowY: "auto" }}>{result.stderr}</pre>
             </div>
           )}
         </div>
@@ -673,7 +672,7 @@ export function SolveProblem() {
               <button title="Increase font" onClick={() => setFont((v) => Math.min(v + 1, 24))}>A+</button>
               <button title="Decrease font" onClick={() => setFont((v) => Math.max(v - 1, 11))}>A-</button>
               <button title="Copy code" onClick={() => { navigator.clipboard?.writeText(code); }}>
-                <img src={CopyButton} alt="Copy" />
+                Copy
               </button>
               <button onClick={() => { if (window.confirm("Reset to starter boilerplate?")) setCode(getDefaultBoilerplate(problem, language)); }} title="Reset boilerplate">
                 Reset
@@ -808,7 +807,7 @@ export function SolveProblem() {
                           style={{
                             background: "rgba(239, 68, 68, 0.12)",
                             border: "1px solid rgba(239, 68, 68, 0.35)",
-                            borderRadius: "8px",
+                            borderRadius: "4px",
                             padding: "10px 14px",
                             color: "#f87171",
                             fontSize: "13px",

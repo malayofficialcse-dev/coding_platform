@@ -1,0 +1,55 @@
+/* Tailwind v4 + daisyUI 5.
+ *
+ * Everything is prefixed with `tw:` (e.g. `tw:flex tw:md:grid tw:btn`) because
+ * Bootstrap still owns the unprefixed names (.btn, .card, .p-3, .container …).
+ * Preflight is left out for the same reason. Utilities are `important` so they
+ * win over Bootstrap's unlayered rules.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw) important;
+
+@plugin "daisyui" {
+  themes: false;
+  include: skeleton, kbd, tooltip, loading, status, swap;
+}
+
+/* Tailwind colours resolve to the active Code Campus theme at runtime. */
+@theme inline {
+  --color-page: var(--cc-background);
+  --color-surface: var(--cc-surface);
+  --color-sunken: var(--cc-surface-muted);
+  --color-line: var(--cc-border);
+  --color-line-strong: var(--cc-border-strong);
+  --color-ink: var(--cc-text);
+  --color-dim: var(--cc-muted);
+  --color-faint: var(--cc-text-soft);
+  --color-primary: var(--cc-primary);
+  --color-primary-strong: var(--cc-primary-dark);
+  --color-primary-soft: var(--cc-primary-soft);
+  --color-on-primary: var(--cc-primary-content);
+  --color-danger: var(--cc-danger);
+  --color-warning: var(--cc-warning);
+  --color-success: var(--cc-success);
+  --color-course: var(--cc-mod-course);
+  --color-exam: var(--cc-mod-exam);
+  --color-code: var(--cc-mod-code);
+  --color-mentor: var(--cc-mod-mentor);
+
+  --font-display: var(--cc-font-display);
+  --font-sans: var(--cc-font-sans);
+  --font-mono: var(--cc-font-mono);
+
+  /* One corner radius across the product. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+
+  --shadow-card: var(--cc-shadow-sm);
+  --shadow-raised: var(--cc-shadow-md);
+  --shadow-float: var(--cc-shadow-lg);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

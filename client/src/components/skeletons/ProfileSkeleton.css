@@ -26,7 +26,7 @@
   align-items: center;
   padding: 13px;
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-surface, var(--cc-surface));
 }
 
@@ -51,7 +51,7 @@
   gap: 8px;
   padding: 14px;
   border: 1px solid var(--cc-border, var(--cc-border-strong));
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-surface-muted, var(--cc-surface-muted));
 }
 
@@ -63,7 +63,7 @@
 /* Public Profile Header Skeleton */
 .cc-skeleton-public-profile-card {
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface, var(--cc-surface));
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);

@@ -42,7 +42,7 @@ export default function PostForm({
   onPost,
   onClose,
 }) {
-  const { theme } = useTheme();
+  const { isDark } = useTheme();
   const [text, setText] = useState(post?.text || "");
   const [images, setImages] = useState([]);
   const [video, setVideo] = useState(post?.video || "");
@@ -285,7 +285,7 @@ export default function PostForm({
         </div>
 
         {showPoll && (
-          <div style={{ background: "var(--cc-surface, #fff)", padding: 12, borderRadius: 6, border: "1px solid var(--cc-border)" }}>
+          <div style={{ background: "var(--cc-surface, #fff)", padding: 12, borderRadius: 4, border: "1px solid var(--cc-border)" }}>
             <input
               type="text"
               className="form-control form-control-sm mb-2 fw-semibold"
@@ -352,7 +352,7 @@ export default function PostForm({
                 style={{
                   fontSize: "0.72rem",
                   padding: "2px 8px",
-                  borderRadius: 20,
+                  borderRadius: 4,
                   border: active ? "1px solid var(--cc-primary, #0078d4)" : "1px solid var(--cc-border, #ccc)",
                   background: active ? "var(--cc-primary-soft, #e6f2fb)" : "transparent",
                   color: active ? "var(--cc-primary, #0078d4)" : "var(--cc-muted, #666)",
@@ -523,7 +523,7 @@ export default function PostForm({
           value={code}
           height="100px"
           extensions={[LANGUAGES.find((l) => l.value === language)?.extension()]}
-          theme={theme === "dark" ? "dark" : "light"}
+          theme={isDark ? "dark" : "light"}
           onChange={(value) => setCode(value)}
         />
         {codeBlocks.length > 0 && (

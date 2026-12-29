@@ -1,3 +1,4 @@
+import SceneMount from "../components/three/SceneMount";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaBookOpen, FaCamera, FaChartLine, FaCode, FaEdit, FaFlask, FaGraduationCap, FaSave, FaShieldAlt, FaTrash, FaTimes, FaUsers, FaAward, FaNetworkWired } from "react-icons/fa";
@@ -18,7 +19,7 @@ import "./ProfileContributions.css";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend);
 
-const DEFAULT_AVATAR = "https://static.vecteezy.com/system/resources/previews/018/742/015/original/minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png";
+const DEFAULT_AVATAR = "/default-avatar.svg";
 
 export default function Profile() {
   const { user, setUser } = useContext(AuthContext);
@@ -243,7 +244,7 @@ export default function Profile() {
             backgroundColor: backgroundColors.length ? backgroundColors : ["rgba(100, 116, 139, 0.4)"],
             borderColor: borderColors.length ? borderColors : ["#64748b"],
             borderWidth: 1,
-            borderRadius: 6,
+            borderRadius: 4,
           },
         ],
       },
@@ -320,7 +321,7 @@ export default function Profile() {
           backgroundColor: diffKeys.map((k) => DIFF_CONFIG[k].bg),
           borderColor: diffKeys.map((k) => DIFF_CONFIG[k].color),
           borderWidth: 1,
-          borderRadius: 6,
+          borderRadius: 4,
         },
         {
           label: "Catalog Total",
@@ -328,7 +329,7 @@ export default function Profile() {
           backgroundColor: "rgba(148, 163, 184, 0.22)",
           borderColor: "rgba(148, 163, 184, 0.4)",
           borderWidth: 1,
-          borderRadius: 6,
+          borderRadius: 4,
         },
       ],
     };
@@ -599,7 +600,7 @@ export default function Profile() {
 
   return (
     <div className="cc-profile-shell">
-      <div className="cc-profile-heading"><div><span className="cc-profile-eyebrow">Code Campus identity</span><h1>My professional profile</h1><p>Track your learning, coding activity, assessments, and community presence.</p></div><Link className="cc-profile-action" to="/courses"><FaGraduationCap /> Explore learning</Link></div>
+      <div className="cc-hero cc-hero--inline"><SceneMount kind="community" zoom={0.9} className="cc-hero-scene" /><div className="cc-hero-copy"><h1>Your profile</h1><p>Track your learning, coding activity, assessments, and community presence.</p></div><Link className="cc-profile-action" to="/courses"><FaGraduationCap /> Explore learning</Link></div>
       <div className="cc-profile-layout">
         <aside className="cc-profile-sidebar">
           <section className="cc-profile-identity cc-profile-card">
@@ -621,13 +622,13 @@ export default function Profile() {
               <span>Social &amp; Academic Network</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "10px" }}>
-              <div style={{ background: "#f8fafc", padding: "12px 10px", borderRadius: "8px", border: "1px solid #e2e8f0", textAlign: "center" }}>
+              <div style={{ background: "#f8fafc", padding: "12px 10px", borderRadius: "4px", border: "1px solid #e2e8f0", textAlign: "center" }}>
                 <div style={{ fontSize: "1.25rem", fontWeight: 800, color: "#2563eb" }}>
                   {graphStats?.secondDegreeReach || (followers.length * 2)}
                 </div>
                 <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 600 }}>2nd Degree Reach</div>
               </div>
-              <div style={{ background: "#f8fafc", padding: "12px 10px", borderRadius: "8px", border: "1px solid #e2e8f0", textAlign: "center" }}>
+              <div style={{ background: "#f8fafc", padding: "12px 10px", borderRadius: "4px", border: "1px solid #e2e8f0", textAlign: "center" }}>
                 <div style={{ fontSize: "1.25rem", fontWeight: 800, color: "#ec4899" }}>
                   {graphStats?.influenceScore || Math.min(100, Math.max(10, (followers.length + following.length) * 8))}/100
                 </div>

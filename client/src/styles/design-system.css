@@ -45,7 +45,7 @@
   --cc-space-8: 32px;
   --cc-space-10: 40px;
   --cc-radius: 4px;
-  --cc-radius-round: 999px;
+  --cc-radius-round: 4px;
   --cc-shadow-sm: 0 2px 8px rgba(27, 45, 66, 0.10);
   --cc-shadow-md: 0 8px 24px rgba(27, 45, 66, 0.14);
   --cc-focus-ring: 0 0 0 3px rgba(0, 120, 212, 0.18);

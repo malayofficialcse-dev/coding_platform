@@ -108,7 +108,7 @@ export default function ResetPassword() {
   };
 
   return <AuthLayout><div className="cc-auth-form">
-    <div className="cc-auth-form-header"><p className="cc-auth-eyebrow">ACCOUNT SECURITY</p><h2>Set a new password</h2><p>Choose a password with at least 8 characters.</p></div>
+    <div className="cc-auth-form-header"><h2>Set a new password</h2><p>Choose a password with at least 8 characters.</p></div>
     {message && <div className={`alert ${done ? "alert-success" : "alert-info"}`} role="status">{message}</div>}
     {busy && !session && !done ? <p>Verifying your reset link…</p> : done ? <Link to="/login">Continue to sign in</Link> : session ? <form onSubmit={submit}>
       <label className="form-label" htmlFor="reset-password">New password</label>

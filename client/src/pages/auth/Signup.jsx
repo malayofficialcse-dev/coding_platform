@@ -74,7 +74,6 @@ export default function Signup() {
     <AuthLayout variant="signup">
       <div className="cc-auth-form">
         <div className="cc-auth-form-header">
-          <p className="cc-auth-eyebrow">JOIN THE COMMUNITY</p>
           <h2>Create your account</h2>
           <p>Learn new skills or apply to share your expertise as a mentor.</p>
         </div>
@@ -135,7 +134,7 @@ export default function Signup() {
 
         <OAuthButtons actionText="Sign up" />
 
-        <p className="cc-auth-switch">Already have an account? <Link to="/login">Sign in</Link></p>
+        <p className="cc-auth-switch">Already have an account? <Link to="/login">Log in</Link></p>
       </div>
     </AuthLayout>
   );

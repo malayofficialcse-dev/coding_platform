@@ -105,9 +105,9 @@ export default function AddContent() {
   const topicsList = course.topics || [];
 
   return (
-    <div className="container py-4" style={{ maxWidth: "800px" }}>
+    <div className="cc-shell" style={{ maxWidth: "800px" }}>
       <div className="card shadow-sm border-0 rounded-4 p-4 p-md-5">
-        <h2 className="fw-bold mb-2 text-primary">Add Subtopic</h2>
+        <h2 className="fw-bold mb-2">Add a lesson</h2>
         <h5 className="text-muted mb-4">Course: {course.title}</h5>
 
         {topicsList.length === 0 ? (
@@ -195,7 +195,7 @@ export default function AddContent() {
                           width: 80,
                           height: 80,
                           objectFit: "cover",
-                          borderRadius: 8,
+                          borderRadius: 4,
                         }}
                       />
                     </div>

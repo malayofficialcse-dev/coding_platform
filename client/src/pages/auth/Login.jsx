@@ -107,13 +107,19 @@ export default function Login() {
     <AuthLayout>
       <div className="cc-auth-form">
         <div className="cc-auth-form-header">
-          <p className="cc-auth-eyebrow">YOUR LEARNING SPACE</p>
-          <h2>Welcome back</h2>
-          <p>Sign in to continue learning, coding, and growing.</p>
+          <h2>{method === "recover" ? "Reset your password" : "Log in"}</h2>
+          <p>{method === "recover" ? "Enter your email and we’ll send a reset link." : "Choose how you want to sign in."}</p>
         </div>
 
         <form onSubmit={submit}>
           {errorMessage && <div className="alert alert-danger" role="alert">{errorMessage}</div>}
+          {!mfaChallenge && method !== "recover" && (
+            <div className="cc-auth-methods" role="group" aria-label="Sign-in method">
+              <button type="button" aria-pressed={method === "password"} onClick={() => { setMethod("password"); setOtpChannel("email"); setOtpSent(false); }}>Password</button>
+              <button type="button" aria-pressed={method === "otp" && otpChannel === "email"} onClick={() => { setMethod("otp"); setOtpChannel("email"); setOtpSent(false); }}>Email code</button>
+              <button type="button" aria-pressed={method === "otp" && otpChannel === "phone"} onClick={() => { setMethod("otp"); setOtpChannel("phone"); setOtpSent(false); }}>SMS code</button>
+            </div>
+          )}
           {method !== "otp" || otpChannel === "email" ? <div className="mb-3">
             <label className="form-label" htmlFor="login-email">Email address</label>
             <input
@@ -130,15 +136,12 @@ export default function Login() {
               required
             />
           </div> : <div className="mb-3"><label className="form-label" htmlFor="login-phone">Phone number</label><input id="login-phone" type="tel" className="form-control" placeholder="+1 555 555 0100" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /></div>}
-          <div className="d-flex gap-2 mb-3" role="group" aria-label="Sign-in method">
-            <button type="button" className={`btn btn-sm ${method === "password" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => { setMethod("password"); setOtpChannel("email"); setOtpSent(false); }}>Password</button>
-            <button type="button" className={`btn btn-sm ${method === "otp" && otpChannel === "email" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => { setMethod("otp"); setOtpChannel("email"); setOtpSent(false); }}>Email code</button>
-            <button type="button" className={`btn btn-sm ${method === "otp" && otpChannel === "phone" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => { setMethod("otp"); setOtpChannel("phone"); setOtpSent(false); }}>SMS code</button>
-            <button type="button" className={`btn btn-sm ${method === "recover" ? "btn-primary" : "btn-outline-secondary"}`} onClick={() => setMethod("recover")}>Reset password</button>
-          </div>
           {mfaChallenge && <div className="mb-3"><label className="form-label" htmlFor="login-mfa">Authenticator or SMS code</label><input id="login-mfa" className="form-control" inputMode="numeric" autoComplete="one-time-code" value={mfaCode} onChange={(event) => setMfaCode(event.target.value)} required /></div>}
           {!mfaChallenge && method === "password" && <div className="mb-3">
-            <label className="form-label" htmlFor="login-password">Password</label>
+            <div className="cc-auth-label-row">
+              <label className="form-label" htmlFor="login-password">Password</label>
+              <button type="button" className="cc-auth-link" onClick={() => { setMethod("recover"); setErrorMessage(""); }}>Forgot password?</button>
+            </div>
             <input
               id="login-password"
               type="password"
@@ -155,8 +158,11 @@ export default function Login() {
           </div>}
           {!mfaChallenge && method === "otp" && otpSent && <div className="mb-3"><label className="form-label" htmlFor="login-otp">{otpChannel === "phone" ? "SMS" : "Email"} verification code</label><input id="login-otp" className="form-control" inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={(event) => setOtp(event.target.value)} required /></div>}
           <button type="submit" className="btn cc-auth-submit w-100" disabled={loading}>
-            {loading ? "Please wait..." : mfaChallenge ? "Verify second factor" : method === "recover" ? "Send reset link" : method === "otp" && !otpSent ? `Send ${otpChannel === "phone" ? "SMS" : "email"} code` : method === "otp" ? "Verify and sign in" : "Sign in"}
+            {loading ? "Please wait..." : mfaChallenge ? "Verify second factor" : method === "recover" ? "Send reset link" : method === "otp" && !otpSent ? `Send ${otpChannel === "phone" ? "SMS" : "email"} code` : method === "otp" ? "Verify and sign in" : "Log in"}
           </button>
+          {method === "recover" && (
+            <button type="button" className="cc-auth-link tw:mt-4" onClick={() => setMethod("password")}>Back to log in</button>
+          )}
         </form>
 
         <OAuthButtons actionText="Sign in" />

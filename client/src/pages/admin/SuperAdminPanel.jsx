@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useState, useCallback } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import api from "../../api/api";
 import { AuthContext } from "../../contexts/AuthContext";
 import { exportToExcel } from "../../utils/excelExport";
@@ -110,8 +111,7 @@ function roleBadge(role) {
     <span
       className="sa-role-badge"
       style={{
-        background: ROLE_BADGE_COLORS[role] || "#6b7280",
-        color: "#fff",
+        "--tone": ROLE_BADGE_COLORS[role] || "var(--cc-muted)",
       }}
     >
       {meta?.label || role}
@@ -672,10 +672,10 @@ export default function SuperAdminPanel() {
       )}
 
       {/* Header */}
-      <div className="sa-header">
-        <div>
-          <div className="sa-header-label">Super Admin</div>
-          <h1 className="sa-header-title">User &amp; Access Control</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--admin">
+        <SceneMount kind="admin" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Users and access</h1>
           <p className="sa-header-sub">Manage users, roles and module permissions across Code Campus</p>
         </div>
         <div className="sa-header-actions">

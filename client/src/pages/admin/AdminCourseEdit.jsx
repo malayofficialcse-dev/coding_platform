@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PageHero from "../../components/PageHero";
 import api from "../../api/api";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { exportToExcel } from "../../utils/excelExport";
@@ -314,16 +315,15 @@ export default function AdminCourseEdit() {
     return <div className="container py-5 text-center">Loading...</div>;
 
   return (
-    <div className="container py-4" style={{ maxWidth: "900px" }}>
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <h2 className="fw-bold m-0 text-primary">Course Editor &amp; Builder</h2>
+    <div className="cc-shell" style={{ maxWidth: "900px" }}>
+      <PageHero compact kind="course" title={"Edit course"} description={course.title} actions={<>
+
         <ExportExcelButton
           onClick={handleExport}
           loading={exporting}
           label="Export Syllabus to Excel"
           title="Export course details and syllabus outline to Excel"
-        />
-      </div>
+        /></>} />
 
       {/* Course General Settings */}
       <div className="card shadow-sm border-0 rounded-4 p-4 mb-5 bg-white">
@@ -367,7 +367,7 @@ export default function AdminCourseEdit() {
                     width: 120,
                     height: 120,
                     objectFit: "cover",
-                    borderRadius: 8,
+                    borderRadius: 4,
                   }}
                 />
               </div>
@@ -381,7 +381,7 @@ export default function AdminCourseEdit() {
                       width: 120,
                       height: 120,
                       objectFit: "cover",
-                      borderRadius: 8,
+                      borderRadius: 4,
                     }}
                   />
                 </div>

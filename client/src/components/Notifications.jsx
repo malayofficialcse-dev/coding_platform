@@ -189,7 +189,7 @@ export default function Notifications() {
                   <img
                     src={
                       notification.sender?.profileImage || notification.senderAvatar ||
-                      "https://static.vecteezy.com/system/resources/previews/018/742/015/original/minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png"
+                      "/default-avatar.svg"
                     }
                     alt={notification.sender?.name || notification.senderName}
                     className="avatar-img"

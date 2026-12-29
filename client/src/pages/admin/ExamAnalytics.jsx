@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import { useParams, Link } from "react-router-dom";
 import api from "../../api/api";
 import { Bar, Doughnut } from "react-chartjs-2";
@@ -144,9 +145,9 @@ export default function ExamAnalytics() {
   if (!analytics) {
     return (
       <div className="exa-shell">
-        <div className="exa-heading">
-          <div>
-            <div className="exa-eyebrow">Assessments &amp; Testing</div>
+        <div className="cc-hero cc-hero--inline cc-hero--exam">
+        <SceneMount kind="exam" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
             <h1>Exam Analytics</h1>
           </div>
           <Link to="/admin/exams" className="exa-back-link">
@@ -191,9 +192,9 @@ export default function ExamAnalytics() {
   return (
     <div className="exa-shell">
       {/* Header */}
-      <div className="exa-heading">
-        <div>
-          <div className="exa-eyebrow">Assessments &amp; Performance</div>
+      <div className="cc-hero cc-hero--inline cc-hero--exam">
+        <SceneMount kind="exam" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
           <h1>{analytics.title}</h1>
           <p>
             Detailed performance breakdown, candidate distribution, and assessment outcome metrics.

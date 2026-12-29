@@ -31,8 +31,7 @@ const formatLastSeen = (value) => {
 };
 
 export default function ChatPanel({ user }) {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const { isDark } = useTheme();
   const [users, setUsers] = useState([]);
   const [selected, setSelected] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -430,7 +429,7 @@ export default function ChatPanel({ user }) {
         flexDirection: isMobile && selected ? "column" : "row",
         height: "82vh",
         border: "1px solid var(--cc-border)",
-        borderRadius: 10,
+        borderRadius: 4,
         overflow: "hidden",
         boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
         background: "var(--cc-background)",
@@ -462,7 +461,7 @@ export default function ChatPanel({ user }) {
               padding: "8px 10px",
               margin: "12px 0",
               background: "var(--cc-surface-muted)",
-              borderRadius: 10,
+              borderRadius: 4,
               boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
             }}
           >
@@ -509,12 +508,12 @@ export default function ChatPanel({ user }) {
                   gap: 10,
                   padding: "10px 12px",
                   cursor: "pointer",
-                  borderRadius: 3,
+                  borderRadius: 4,
                   transition: "0.2s",
                 }}
               >
                 <img
-                  src={u.profileImage || "/default-avatar.png"}
+                  src={u.profileImage || "/default-avatar.svg"}
                   alt={u.name || u.email}
                   style={{
                     width: 40,
@@ -579,7 +578,7 @@ export default function ChatPanel({ user }) {
             ) : (
               <>
                 <img
-                  src={selected.profileImage || "/default-avatar.png"}
+                  src={selected.profileImage || "/default-avatar.svg"}
                   alt={selected.name || selected.email}
                   style={{
                     width: 42,
@@ -620,7 +619,7 @@ export default function ChatPanel({ user }) {
                     onClick={closeChat}
                     style={{
                       padding: "4px 10px",
-                      borderRadius: 6,
+                      borderRadius: 4,
                       border: "1px solid var(--cc-border)",
                       background: "var(--cc-surface-muted)",
                       cursor: "pointer",
@@ -692,7 +691,7 @@ export default function ChatPanel({ user }) {
                     alignSelf: fromMe ? "flex-end" : "flex-start",
                     background: fromMe ? (isDark ? "#2a3b50" : "#dcf8c6") : "var(--cc-surface)",
                     padding: "10px 14px",
-                    borderRadius: 10,
+                    borderRadius: 4,
                     maxWidth: "70%",
                     boxShadow: "0 0 2px rgba(0,0,0,0.1)",
                     color: "var(--cc-text)",
@@ -705,7 +704,7 @@ export default function ChatPanel({ user }) {
                       alt="img"
                       style={{
                         maxWidth: 250,
-                        borderRadius: 6,
+                        borderRadius: 4,
                         marginTop: 5,
                       }}
                     />
@@ -750,7 +749,7 @@ export default function ChatPanel({ user }) {
                 style={{
                   flex: 1,
                   padding: 10,
-                  borderRadius: 8,
+                  borderRadius: 4,
                   border: "1px solid var(--cc-border)",
                   outline: "none",
                   background: "var(--cc-surface)",
@@ -775,7 +774,7 @@ export default function ChatPanel({ user }) {
                 disabled={uploading}
                 style={{
                   padding: "6px 10px",
-                  borderRadius: 8,
+                  borderRadius: 4,
                   border: "1px solid var(--cc-border)",
                   background: "var(--cc-surface-muted)",
                   cursor: "pointer",
@@ -790,7 +789,7 @@ export default function ChatPanel({ user }) {
                 disabled={!text.trim()}
                 style={{
                   padding: "6px 10px",
-                  borderRadius: 3,
+                  borderRadius: 4,
                   background: "var(--cc-primary)",
                   border: "none",
                   color: "#fff",

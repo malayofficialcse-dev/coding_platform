@@ -103,7 +103,7 @@ export function PostSkeleton({ variant = "standard" }) {
             style={{
               width: "100%",
               height: 220,
-              borderRadius: 10,
+              borderRadius: 4,
               border: "1px solid var(--cc-border, #d6dbe1)",
             }}
           />
@@ -212,7 +212,7 @@ export function PeerSkeleton({ count = 5 }) {
           </div>
           <div
             className="cc-skeleton-shimmer cc-skeleton-line"
-            style={{ width: 30, height: 28, borderRadius: 6 }}
+            style={{ width: 30, height: 28, borderRadius: 4 }}
           />
         </div>
       ))}
@@ -251,7 +251,7 @@ export function LeftProfileSkeleton() {
         />
         <div
           className="cc-skeleton-shimmer cc-skeleton-line mx-auto mb-3"
-          style={{ width: "100%", height: 34, borderRadius: 6 }}
+          style={{ width: "100%", height: 34, borderRadius: 4 }}
         />
       </div>
     </div>

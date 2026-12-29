@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useContext, useMemo, useRef } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import api from "../../api/api";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../../contexts/AuthContext";
@@ -296,12 +297,10 @@ export function CodingProblems() {
   return (
     <div className="cc-problems-shell">
       {/* Top Heading */}
-      <div className="cc-problems-heading">
-        <div>
-          <span className="cc-problems-eyebrow">
-            <FaCode /> Practice Workspace
-          </span>
-          <h1>Coding Problems</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--code">
+        <SceneMount kind="code" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Coding problems</h1>
           <p>Solve curated DSA challenges, test against test cases, and build engineering fluency.</p>
         </div>
 

@@ -1,7 +1,7 @@
 /* ── Exam Analytics Shell (Profile Page Design Language) ────────────────── */
 .exa-shell {
   min-height: calc(100vh - 120px);
-  margin: -20px -20px -40px;
+  margin: 0;
   padding: 28px max(20px, calc((100% - 1280px) / 2)) 56px;
   background: var(--cc-background);
   color: var(--cc-text);
@@ -20,10 +20,9 @@
 
 .exa-eyebrow {
   color: var(--cc-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 4px;
 }
 
@@ -100,25 +99,24 @@
 
 .exa-stat-card.green svg,
 .exa-stat-card.green .exa-stat-icon {
-  color: #15803d;
+  color: var(--cc-success);
 }
 
 .exa-stat-card.purple svg,
 .exa-stat-card.purple .exa-stat-icon {
-  color: #7c3aed;
+  color: var(--cc-mod-mentor);
 }
 
 .exa-stat-card.orange svg,
 .exa-stat-card.orange .exa-stat-icon {
-  color: #b45309;
+  color: var(--cc-warning);
 }
 
 .exa-stat-card small {
   color: var(--cc-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .exa-stat-card strong {
@@ -130,7 +128,7 @@
 
 .exa-stat-card span {
   color: var(--cc-text-soft);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ── Charts Grid ─────────────────────────────────────────────────────────── */
@@ -204,15 +202,14 @@
 .exa-table th {
   padding: 11px 16px;
   color: var(--cc-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .exa-table td {
   padding: 12px 16px;
-  border-bottom: 1px solid #f0f2f4;
+  border-bottom: 1px solid var(--cc-surface-muted);
   color: var(--cc-text);
   font-size: 13px;
   vertical-align: middle;
@@ -233,10 +230,10 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #dcfce7;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
-  font-size: 11px;
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
+  color: var(--cc-success);
+  border: 1px solid color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -246,10 +243,10 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #fee2e2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-  font-size: 11px;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
+  border: 1px solid color-mix(in srgb, var(--cc-danger) 36%, var(--cc-surface));
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -261,7 +258,7 @@
   background: var(--cc-primary-soft);
   color: var(--cc-primary-dark);
   border: 1px solid var(--cc-primary-soft);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -336,12 +333,12 @@
 
 [data-theme-mode="dark"] .exa-badge-pass {
   background: rgba(34, 197, 94, 0.15) !important;
-  color: #4ade80 !important;
+  color: var(--cc-success) !important;
   border-color: rgba(34, 197, 94, 0.3) !important;
 }
 
 [data-theme-mode="dark"] .exa-badge-fail {
   background: rgba(248, 113, 113, 0.15) !important;
-  color: #f87171 !important;
+  color: var(--cc-danger) !important;
   border-color: rgba(248, 113, 113, 0.3) !important;
 }

@@ -18,10 +18,9 @@
 }
 
 .sa-header-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--cc-primary, var(--cc-primary));
   margin-bottom: 4px;
 }
@@ -60,7 +59,7 @@
   background: var(--cc-surface, var(--cc-surface));
   border: 1px solid var(--cc-border, var(--cc-border));
   border-top: 3px solid #3b82f6;
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -89,8 +88,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--cc-muted, var(--cc-muted));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
 }
 
 /* ── Filters ─────────────────────────────────────── */
@@ -123,7 +121,7 @@
   height: 40px;
   padding: 0 12px;
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface, var(--cc-surface));
   color: var(--cc-text, var(--cc-text));
   font-size: 0.875rem;
@@ -143,7 +141,7 @@
 .sa-table-wrap {
   background: var(--cc-surface, var(--cc-surface));
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 12px;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
 }
@@ -160,10 +158,9 @@
 
 .sa-table th {
   padding: 12px 16px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--cc-muted, var(--cc-muted));
   text-align: left;
 }
@@ -199,7 +196,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--cc-primary), #50e6ff);
+  background: var(--cc-primary);
   color: #fff;
   font-size: 0.95rem;
   font-weight: 700;
@@ -224,8 +221,8 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: 0.02em;
@@ -238,19 +235,19 @@
   align-items: center;
   gap: 5px;
   padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 .sa-status-badge.active {
-  background: #dcfce7;
-  color: #166534;
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
+  color: var(--cc-success);
 }
 
 .sa-status-badge.inactive {
-  background: #fee2e2;
-  color: #991b1b;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
 }
 
 /* ── Icon Buttons ────────────────────────────────── */
@@ -269,7 +266,7 @@
 .sa-icon-btn {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: none;
   cursor: pointer;
   font-size: 0.9rem;
@@ -288,15 +285,15 @@
 }
 
 .sa-icon-btn-purple {
-  background: #f5f3ff;
+  background: var(--cc-primary-soft);
 }
 
 .sa-icon-btn-red {
-  background: #fef2f2;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
 }
 
 .sa-icon-btn-green {
-  background: #f0fdf4;
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
 }
 
 /* ── Loading / Empty ─────────────────────────────── */
@@ -321,7 +318,7 @@
   height: 36px;
   padding: 0 10px;
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface, var(--cc-surface));
   color: var(--cc-text, var(--cc-text));
   font-size: 0.875rem;
@@ -348,7 +345,7 @@
   gap: 8px;
   padding: 0 18px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: none;
   font-family: inherit;
   font-size: 0.875rem;
@@ -379,7 +376,7 @@
 }
 
 .sa-btn-ghost:hover {
-  background: var(--cc-border, #d6dbe1);
+  background: var(--cc-border);
 }
 
 .sa-btn-lg {
@@ -420,7 +417,7 @@
 .sa-modal {
   background: var(--cc-surface, var(--cc-surface));
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 16px;
+  border-radius: 4px;
   width: 100%;
   max-width: 780px;
   max-height: 90vh;
@@ -468,7 +465,7 @@
   height: 34px;
   border: none;
   background: var(--cc-surface-muted, var(--cc-surface-muted));
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 1.2rem;
   cursor: pointer;
   display: grid;
@@ -477,7 +474,7 @@
 }
 
 .sa-modal-close:hover {
-  background: var(--cc-border, #d6dbe1);
+  background: var(--cc-border);
 }
 
 .sa-modal-body {
@@ -494,7 +491,7 @@
   padding: 16px 24px;
   border-top: 1px solid var(--cc-border, var(--cc-border));
   background: var(--cc-surface-muted, var(--cc-surface-muted));
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 4px 4px;
 }
 
 /* ── Form ────────────────────────────────────────── */
@@ -525,10 +522,10 @@
 
 .sa-role-btn {
   padding: 7px 16px;
-  border-radius: 8px;
-  border: 2px solid var(--role-color, #6b7280);
+  border-radius: 4px;
+  border: 2px solid var(--role-color);
   background: transparent;
-  color: var(--role-color, #6b7280);
+  color: var(--role-color);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -538,7 +535,7 @@
 
 .sa-role-btn.active,
 .sa-role-btn:hover {
-  background: var(--role-color, #6b7280);
+  background: var(--role-color);
   color: #fff;
 }
 
@@ -562,7 +559,7 @@
 .sa-perm-grid-wrap {
   overflow-x: auto;
   border: 1px solid var(--cc-border, var(--cc-border));
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .sa-perm-grid {
@@ -572,10 +569,9 @@
 
 .sa-perm-grid th {
   padding: 10px 14px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--cc-muted, var(--cc-muted));
   background: var(--cc-surface-muted, var(--cc-surface-muted));
   text-align: center;
@@ -618,8 +614,8 @@
 .sa-toggle-slider {
   width: 36px;
   height: 20px;
-  background: #e2e8f0;
-  border-radius: 999px;
+  background: var(--cc-border);
+  border-radius: 4px;
   transition: background .2s;
   position: relative;
   display: block;
@@ -655,15 +651,15 @@
 /* ── Alert ───────────────────────────────────────── */
 .sa-alert {
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.85rem;
   font-weight: 500;
 }
 
 .sa-alert-error {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
+  border: 1px solid color-mix(in srgb, var(--cc-danger) 36%, var(--cc-surface));
 }
 
 /* ── Toast ───────────────────────────────────────── */
@@ -673,7 +669,7 @@
   right: 28px;
   z-index: 2000;
   padding: 14px 22px;
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 0.9rem;
   font-weight: 600;
   box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
@@ -693,13 +689,13 @@
 }
 
 .sa-toast-success {
-  background: #15803d;
-  color: #fff;
+  background: var(--cc-success);
+  color: var(--cc-on-status);
 }
 
 .sa-toast-error {
-  background: #dc2626;
-  color: #fff;
+  background: var(--cc-danger);
+  color: var(--cc-on-status);
 }
 
 /* ── Dark Mode Adjustments ───────────────────────── */
@@ -713,12 +709,12 @@
 
 [data-theme-mode="dark"] .sa-status-badge.active {
   background: rgba(22, 101, 52, .4);
-  color: #86efac;
+  color: var(--cc-success);
 }
 
 [data-theme-mode="dark"] .sa-status-badge.inactive {
   background: rgba(153, 27, 27, .4);
-  color: #fca5a5;
+  color: var(--cc-danger);
 }
 
 [data-theme-mode="dark"] .sa-icon-btn-blue {
@@ -753,7 +749,7 @@
 
   .sa-modal {
     max-height: 95vh;
-    border-radius: 12px;
+    border-radius: 4px;
   }
 
   .sa-stats-bar {
@@ -770,7 +766,7 @@
 .sa-panel {
   max-width: none;
   min-height: calc(100vh - 120px);
-  margin: -20px -20px -40px;
+  margin: 0;
   padding: 28px max(20px, calc((100% - 1280px) / 2)) 48px;
   background: var(--cc-background);
   color: var(--cc-text);
@@ -834,7 +830,7 @@
 
 .sa-stat-label {
   color: var(--cc-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .sa-filters {
@@ -1078,7 +1074,7 @@
 
 @media (max-width: 768px) {
   .sa-panel {
-    margin: -20px -12px -40px;
+    margin: 0;
     padding: 20px 12px 48px;
   }
 
@@ -1099,7 +1095,7 @@
 .sa-btn-xs {
   height: 26px !important;
   padding: 0 8px !important;
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
   font-weight: 600;
   border-radius: 4px;
 }
@@ -1115,6 +1111,6 @@
 }
 
 .sa-perm-grid th[style*="cursor: pointer"]:hover {
-  background: #e2e8f0;
+  background: var(--cc-border);
   color: var(--cc-primary);
 }

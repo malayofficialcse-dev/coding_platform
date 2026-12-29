@@ -1,3 +1,4 @@
+import SceneMount from "../../components/three/SceneMount";
 import React, { useEffect, useState, useMemo, useContext } from "react";
 import api from "../../api/api";
 import { Link } from "react-router-dom";
@@ -379,7 +380,7 @@ export default function CodingAnalytics() {
           data: sorted.map((s) => s.acceptedCount || 0),
           backgroundColor: "rgba(16, 185, 129, 0.8)",
           hoverBackgroundColor: "#10b981",
-          borderRadius: 6,
+          borderRadius: 4,
         },
       ],
     };
@@ -463,7 +464,7 @@ export default function CodingAnalytics() {
           DIFFICULTY_CONFIG.Medium.color,
           DIFFICULTY_CONFIG.Hard.color,
         ],
-        borderColor: "#090d16",
+        borderColor: "transparent",
         borderWidth: 3,
         hoverOffset: 6,
       },
@@ -483,7 +484,7 @@ export default function CodingAnalytics() {
           diffStats.solvedByDiff.Hard,
         ],
         backgroundColor: "#10b981",
-        borderRadius: 6,
+        borderRadius: 4,
       },
       {
         label: "Remaining",
@@ -493,8 +494,8 @@ export default function CodingAnalytics() {
           Math.max(0, diffStats.totalByDiff.Medium - diffStats.solvedByDiff.Medium),
           Math.max(0, diffStats.totalByDiff.Hard - diffStats.solvedByDiff.Hard),
         ],
-        backgroundColor: "rgba(255, 255, 255, 0.12)",
-        borderRadius: 6,
+        backgroundColor: "rgba(128, 145, 165, 0.3)",
+        borderRadius: 4,
       },
     ],
   };
@@ -511,7 +512,7 @@ export default function CodingAnalytics() {
               (label) => VERDICT_COLORS[label] || "#64748b"
             )
           : ["#64748b"],
-        borderColor: "#090d16",
+        borderColor: "transparent",
         borderWidth: 2,
       },
     ],
@@ -529,7 +530,7 @@ export default function CodingAnalytics() {
               (l) => LANGUAGE_COLORS[l.toLowerCase()] || "#8b5cf6"
             )
           : ["#64748b"],
-        borderColor: "#090d16",
+        borderColor: "transparent",
         borderWidth: 2,
       },
     ],
@@ -544,7 +545,7 @@ export default function CodingAnalytics() {
         data: sortedTopics.map((t) => t[1]),
         backgroundColor: "rgba(56, 189, 248, 0.8)",
         hoverBackgroundColor: "#38bdf8",
-        borderRadius: 6,
+        borderRadius: 4,
       },
     ],
   };
@@ -621,20 +622,20 @@ export default function CodingAnalytics() {
     <div className="cc-analytics-container">
       <div className="cc-analytics-wrapper">
         {/* Top Header */}
-        <div className="cc-analytics-header">
-          <div>
+        <div className="cc-hero cc-hero--inline cc-hero--code">
+          <SceneMount kind="code" zoom={0.9} className="cc-hero-scene" />
+          <div className="cc-hero-copy">
             <Link to="/coding" className="cc-back-link">
               <FaArrowLeft /> Back to Problem Practice
             </Link>
-            <h1 className="cc-analytics-title">
-              <FaTrophy className="cc-analytics-title-icon" />
+            <h1>
               <span>
                 {viewMode === "overall"
-                  ? "Overall Platform Coding Analytics"
-                  : "Student Coding Performance Analytics"}
+                  ? "How the campus is coding"
+                  : "Your coding progress"}
               </span>
             </h1>
-            <p className="cc-analytics-subtitle">
+            <p>
               {viewMode === "overall"
                 ? "Aggregated cohort analytics, leaderboard rankings, difficulty coverage, and submission metrics across all students."
                 : "Deep individual analytical insights into challenges solved, difficulty distribution, accuracy verdicts, and learning velocity."}
@@ -1168,19 +1169,19 @@ export default function CodingAnalytics() {
                     plugins: {
                       legend: {
                         position: "top",
-                        labels: { color: "#94a3b8", font: { size: 12 } },
+                        labels: { color: "#8093a9", font: { size: 12 } },
                       },
                     },
                     scales: {
                       x: {
                         stacked: true,
-                        ticks: { color: "#94a3b8" },
-                        grid: { color: "rgba(255,255,255,0.05)" },
+                        ticks: { color: "#8093a9" },
+                        grid: { color: "rgba(128, 145, 165, 0.18)" },
                       },
                       y: {
                         stacked: true,
-                        ticks: { color: "#94a3b8" },
-                        grid: { color: "rgba(255,255,255,0.05)" },
+                        ticks: { color: "#8093a9" },
+                        grid: { color: "rgba(128, 145, 165, 0.18)" },
                         beginAtZero: true,
                       },
                     },
@@ -1216,13 +1217,13 @@ export default function CodingAnalytics() {
                       },
                       scales: {
                         x: {
-                          ticks: { color: "#94a3b8" },
-                          grid: { color: "rgba(255,255,255,0.05)" },
+                          ticks: { color: "#8093a9" },
+                          grid: { color: "rgba(128, 145, 165, 0.18)" },
                           beginAtZero: true,
                         },
                         y: {
-                          ticks: { color: "#94a3b8" },
-                          grid: { color: "rgba(255,255,255,0.05)" },
+                          ticks: { color: "#8093a9" },
+                          grid: { color: "rgba(128, 145, 165, 0.18)" },
                         },
                       },
                     }}
@@ -1353,7 +1354,7 @@ export default function CodingAnalytics() {
                     plugins: {
                       legend: {
                         position: "bottom",
-                        labels: { color: "#94a3b8", font: { size: 11 } },
+                        labels: { color: "#8093a9", font: { size: 11 } },
                       },
                     },
                   }}
@@ -1385,7 +1386,7 @@ export default function CodingAnalytics() {
                     plugins: {
                       legend: {
                         position: "bottom",
-                        labels: { color: "#94a3b8", font: { size: 11 } },
+                        labels: { color: "#8093a9", font: { size: 11 } },
                       },
                     },
                   }}
@@ -1423,13 +1424,13 @@ export default function CodingAnalytics() {
                       },
                       scales: {
                         x: {
-                          ticks: { color: "#94a3b8" },
-                          grid: { color: "rgba(255,255,255,0.05)" },
+                          ticks: { color: "#8093a9" },
+                          grid: { color: "rgba(128, 145, 165, 0.18)" },
                           beginAtZero: true,
                         },
                         y: {
-                          ticks: { color: "#94a3b8" },
-                          grid: { color: "rgba(255,255,255,0.05)" },
+                          ticks: { color: "#8093a9" },
+                          grid: { color: "rgba(128, 145, 165, 0.18)" },
                         },
                       },
                     }}
@@ -1468,17 +1469,17 @@ export default function CodingAnalytics() {
                       maintainAspectRatio: false,
                       plugins: {
                         legend: {
-                          labels: { color: "#94a3b8" },
+                          labels: { color: "#8093a9" },
                         },
                       },
                       scales: {
                         x: {
-                          ticks: { color: "#94a3b8" },
-                          grid: { color: "rgba(255,255,255,0.05)" },
+                          ticks: { color: "#8093a9" },
+                          grid: { color: "rgba(128, 145, 165, 0.18)" },
                         },
                         y: {
-                          ticks: { color: "#94a3b8" },
-                          grid: { color: "rgba(255,255,255,0.05)" },
+                          ticks: { color: "#8093a9" },
+                          grid: { color: "rgba(128, 145, 165, 0.18)" },
                           beginAtZero: true,
                         },
                       },
@@ -1651,7 +1652,7 @@ export default function CodingAnalytics() {
                           <Link
                             to={`/coding/problems/${pId}`}
                             className="text-decoration-none fw-semibold"
-                            style={{ color: "#f8fafc" }}
+                            style={{ color: "var(--cc-text)" }}
                           >
                             {title}
                           </Link>
@@ -1660,7 +1661,7 @@ export default function CodingAnalytics() {
                           <span
                             style={{
                               color:
-                                DIFFICULTY_CONFIG[diff]?.color || "#94a3b8",
+                                DIFFICULTY_CONFIG[diff]?.color || "#8093a9",
                               fontWeight: "700",
                               fontSize: "0.82rem",
                             }}
@@ -1683,7 +1684,7 @@ export default function CodingAnalytics() {
                             {s.passedCount ?? 0} / {s.totalCount ?? 0}
                           </span>
                         </td>
-                        <td style={{ color: "#94a3b8", fontSize: "0.82rem" }}>
+                        <td style={{ color: "#8093a9", fontSize: "0.82rem" }}>
                           {new Date(s.createdAt).toLocaleString(undefined, {
                             dateStyle: "short",
                             timeStyle: "short",

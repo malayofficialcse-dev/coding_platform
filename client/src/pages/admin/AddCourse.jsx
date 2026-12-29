@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PageHero from "../../components/PageHero";
 import api from "../../api/api";
 import { useNavigate } from "react-router-dom";
 
@@ -31,8 +32,8 @@ export default function AddCourse() {
   };
 
   return (
-    <div className="container py-4">
-      <h2 className="fw-bold mb-3">Add Course</h2>
+    <div className="cc-shell">
+      <PageHero compact kind="course" title={"Add a course"} description={"Start with the basics. You can add modules and lessons next."} />
       <form onSubmit={submit}>
         <div className="mb-3">
           <input
@@ -81,7 +82,7 @@ export default function AddCourse() {
                   width: 120,
                   height: 120,
                   objectFit: "cover",
-                  borderRadius: 8,
+                  borderRadius: 4,
                 }}
               />
             </div>

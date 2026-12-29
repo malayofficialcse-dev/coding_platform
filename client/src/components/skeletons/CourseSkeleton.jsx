@@ -85,7 +85,7 @@ export function CourseCardSkeleton() {
         {/* Action Button */}
         <div
           className="cc-skeleton-shimmer cc-skeleton-line"
-          style={{ width: "100%", height: "36px", borderRadius: "6px", marginTop: "6px" }}
+          style={{ width: "100%", height: "36px", borderRadius: "4px", marginTop: "6px" }}
         />
       </div>
     </div>
@@ -130,11 +130,11 @@ export function CourseDetailSkeleton() {
         <div className="d-flex align-items-center gap-2 flex-wrap">
           <div
             className="cc-skeleton-shimmer cc-skeleton-line"
-            style={{ width: "100px", height: "34px", borderRadius: "6px" }}
+            style={{ width: "100px", height: "34px", borderRadius: "4px" }}
           />
           <div
             className="cc-skeleton-shimmer cc-skeleton-line"
-            style={{ width: "110px", height: "34px", borderRadius: "6px" }}
+            style={{ width: "110px", height: "34px", borderRadius: "4px" }}
           />
         </div>
       </div>
@@ -143,7 +143,7 @@ export function CourseDetailSkeleton() {
       <div className="cc-skeleton-track-bar">
         <div
           className="cc-skeleton-shimmer cc-course-track-thumb"
-          style={{ width: "72px", height: "72px", borderRadius: "8px", flexShrink: 0 }}
+          style={{ width: "72px", height: "72px", borderRadius: "4px", flexShrink: 0 }}
         />
         <div className="cc-course-track-details">
           <div className="cc-course-track-meta">
@@ -167,7 +167,7 @@ export function CourseDetailSkeleton() {
           <div className="cc-course-track-progress">
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
-              style={{ flex: 1, height: "7px", borderRadius: "999px" }}
+              style={{ flex: 1, height: "7px", borderRadius: "4px" }}
             />
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
@@ -178,7 +178,7 @@ export function CourseDetailSkeleton() {
         <div className="d-flex align-items-center gap-2">
           <div
             className="cc-skeleton-shimmer cc-skeleton-line"
-            style={{ width: "130px", height: "36px", borderRadius: "6px" }}
+            style={{ width: "130px", height: "36px", borderRadius: "4px" }}
           />
         </div>
       </div>
@@ -218,7 +218,7 @@ export function CourseDetailSkeleton() {
           <div className="cc-course-syllabus-search">
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
-              style={{ width: "100%", height: "34px", borderRadius: "6px" }}
+              style={{ width: "100%", height: "34px", borderRadius: "4px" }}
             />
           </div>
 
@@ -300,7 +300,7 @@ export function CourseDetailSkeleton() {
               />
               <div
                 className="cc-skeleton-shimmer cc-skeleton-line"
-                style={{ width: "120px", height: "32px", borderRadius: "6px" }}
+                style={{ width: "120px", height: "32px", borderRadius: "4px" }}
               />
             </div>
           </div>
@@ -397,15 +397,15 @@ export function CourseDetailSkeleton() {
           >
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
-              style={{ width: "120px", height: "36px", borderRadius: "6px" }}
+              style={{ width: "120px", height: "36px", borderRadius: "4px" }}
             />
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
-              style={{ width: "130px", height: "36px", borderRadius: "6px" }}
+              style={{ width: "130px", height: "36px", borderRadius: "4px" }}
             />
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
-              style={{ width: "120px", height: "36px", borderRadius: "6px" }}
+              style={{ width: "120px", height: "36px", borderRadius: "4px" }}
             />
           </div>
         </main>
@@ -438,7 +438,7 @@ export function EnrollCourseSkeleton() {
         </div>
         <div
           className="cc-skeleton-shimmer cc-skeleton-line"
-          style={{ width: "130px", height: "36px", borderRadius: "6px" }}
+          style={{ width: "130px", height: "36px", borderRadius: "4px" }}
         />
       </div>
 
@@ -516,7 +516,7 @@ export function EnrollCourseSkeleton() {
             style={{
               background: "var(--cc-surface-muted, #f8fafc)",
               border: "1px dashed var(--cc-border, #cbd5e1)",
-              borderRadius: "8px",
+              borderRadius: "4px",
             }}
           >
             <div
@@ -525,7 +525,7 @@ export function EnrollCourseSkeleton() {
             />
             <div
               className="cc-skeleton-shimmer cc-skeleton-line"
-              style={{ width: "100%", height: "36px", borderRadius: "6px" }}
+              style={{ width: "100%", height: "36px", borderRadius: "4px" }}
             />
           </div>
 
@@ -549,7 +549,7 @@ export function EnrollCourseSkeleton() {
           {/* Submit button */}
           <div
             className="cc-skeleton-shimmer cc-skeleton-line mt-auto"
-            style={{ width: "100%", height: "42px", borderRadius: "6px" }}
+            style={{ width: "100%", height: "42px", borderRadius: "4px" }}
           />
         </div>
       </div>

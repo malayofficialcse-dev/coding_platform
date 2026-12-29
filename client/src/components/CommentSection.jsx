@@ -121,7 +121,7 @@ function SingleCommentItem({
           style={{
             backgroundColor: "var(--cc-surface-muted, rgba(255,255,255,0.06))",
             border: "1px solid var(--cc-border, rgba(255,255,255,0.08))",
-            borderRadius: 10,
+            borderRadius: 4,
             padding: isReply ? "6px 12px" : "8px 12px",
             display: "inline-block",
             maxWidth: "100%",
@@ -476,7 +476,7 @@ export default function CommentSection({ comments = [], onComment, user }) {
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div
                               style={{
-                                borderRadius: 16,
+                                borderRadius: 4,
                                 border: "1.5px solid var(--cc-primary, #0a66c2)",
                                 backgroundColor: "var(--cc-surface-muted, transparent)",
                                 padding: "4px 10px",
@@ -536,7 +536,7 @@ export default function CommentSection({ comments = [], onComment, user }) {
                                   border: replyText.trim()
                                     ? "none"
                                     : "1px solid var(--cc-border, #cbd5e1)",
-                                  borderRadius: 14,
+                                  borderRadius: 4,
                                   padding: "2px 12px",
                                   fontSize: "0.75rem",
                                   fontWeight: 700,
@@ -594,7 +594,7 @@ export default function CommentSection({ comments = [], onComment, user }) {
           <div
             style={{
               flex: 1,
-              borderRadius: 20,
+              borderRadius: 4,
               border: focused
                 ? "1.5px solid var(--cc-primary, #0a66c2)"
                 : "1.5px solid var(--cc-border, rgba(0,0,0,0.2))",
@@ -669,7 +669,7 @@ export default function CommentSection({ comments = [], onComment, user }) {
                     background: text.trim() ? "var(--cc-primary, #0a66c2)" : "transparent",
                     color: text.trim() ? "#fff" : "var(--cc-muted, #94a3b8)",
                     border: text.trim() ? "none" : "1.5px solid var(--cc-border, #cbd5e1)",
-                    borderRadius: 20,
+                    borderRadius: 4,
                     padding: "4px 16px",
                     fontSize: "0.82rem",
                     fontWeight: 700,

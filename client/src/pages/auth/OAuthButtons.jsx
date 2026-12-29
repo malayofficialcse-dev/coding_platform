@@ -9,7 +9,7 @@ export default function OAuthButtons({ actionText = "Sign in" }) {
   return (
     <div className="cc-oauth-section">
       <div className="cc-auth-divider">
-        <span>OR CONTINUE WITH</span>
+        <span>or continue with</span>
       </div>
 
       <div className="cc-oauth-grid">

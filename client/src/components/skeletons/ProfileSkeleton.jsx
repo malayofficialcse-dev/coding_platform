@@ -108,7 +108,7 @@ export function ProfileGraphReachSkeleton() {
             style={{
               background: "var(--cc-surface-muted, #f8fafc)",
               padding: "12px 10px",
-              borderRadius: "8px",
+              borderRadius: "4px",
               border: "1px solid var(--cc-border, #e2e8f0)",
               display: "flex",
               flexDirection: "column",
@@ -490,7 +490,7 @@ export function PublicProfileSkeleton() {
               <div className="cc-skeleton-shimmer cc-skeleton-pill" style={{ width: "130px", height: "24px" }} />
             </div>
 
-            <div className="cc-skeleton-shimmer cc-skeleton-line mt-2" style={{ width: "110px", height: "36px", borderRadius: "6px" }} />
+            <div className="cc-skeleton-shimmer cc-skeleton-line mt-2" style={{ width: "110px", height: "36px", borderRadius: "4px" }} />
           </div>
         </div>
       </div>
@@ -514,7 +514,7 @@ export function PublicProfileSkeleton() {
                   <div className="cc-skeleton-shimmer cc-skeleton-line" style={{ width: "90%", height: "13px" }} />
                   <div className="cc-skeleton-shimmer cc-skeleton-line" style={{ width: "70%", height: "13px" }} />
                 </div>
-                <div className="cc-skeleton-shimmer cc-skeleton-line mt-auto" style={{ width: "100%", height: "32px", borderRadius: "6px" }} />
+                <div className="cc-skeleton-shimmer cc-skeleton-line mt-auto" style={{ width: "100%", height: "32px", borderRadius: "4px" }} />
               </div>
             </div>
           ))}

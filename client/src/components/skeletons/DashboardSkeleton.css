@@ -39,7 +39,7 @@
 .cc-skeleton-card {
   background: var(--cc-surface, var(--cc-surface)) !important;
   border: 1px solid var(--cc-border, var(--cc-border)) !important;
-  border-radius: 16px !important;
+  border-radius: 4px !important;
   overflow: hidden;
 }
 
@@ -49,15 +49,15 @@
 }
 
 .cc-skeleton-line {
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .cc-skeleton-pill {
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .cc-skeleton-codeblock {
-  border-radius: 10px;
+  border-radius: 4px;
   border: 1px solid var(--cc-border, var(--cc-border));
   overflow: hidden;
   background: var(--cc-surface-muted, var(--cc-surface-muted));

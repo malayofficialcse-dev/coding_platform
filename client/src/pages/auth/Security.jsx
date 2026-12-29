@@ -54,7 +54,7 @@ export default function Security() {
 
   const session = getSupabaseSession();
   return <AuthLayout><div className="cc-auth-form">
-    <div className="cc-auth-form-header"><p className="cc-auth-eyebrow">ACCOUNT SECURITY</p><h2>Multi-factor authentication</h2><p>Add an authenticator app or phone as a second step when Supabase MFA is enabled for your project.</p></div>
+    <div className="cc-auth-form-header"><h2>Multi-factor authentication</h2><p>Add an authenticator app or phone as a second step when Supabase MFA is enabled for your project.</p></div>
     {!session && <div className="alert alert-warning">Supabase session is not available. Sign out and sign in again before managing MFA.</div>}
     {message && <div className="alert alert-info" role="status">{message}</div>}
     <div className="mb-3">{factors.map((factor) => <div className="d-flex justify-content-between align-items-center border rounded p-3 mb-2" key={factor.id}><span>{factor.friendly_name || factor.factor_type} · {factor.status}</span><button className="btn btn-outline-danger btn-sm" disabled={busy} onClick={() => remove(factor.id)}>Remove</button></div>)}</div>

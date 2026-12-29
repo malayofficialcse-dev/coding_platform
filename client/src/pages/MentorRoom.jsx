@@ -278,7 +278,9 @@ export default function MentorRoom() {
 
   /* Auto-scroll chat */
   useEffect(() => {
-    chatBottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll only the chat list; scrollIntoView would also move the page.
+    const list = chatBottomRef.current?.parentElement;
+    list?.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
   /* Elapsed timer */

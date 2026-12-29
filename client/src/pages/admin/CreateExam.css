@@ -1,7 +1,7 @@
 /* ── Create / Edit Exam Shell (Profile Page Design Language) ───────────── */
 .ce-shell {
   min-height: calc(100vh - 120px);
-  margin: -20px -20px -40px;
+  margin: 0;
   padding: 28px max(20px, calc((100% - 1000px) / 2)) 56px;
   background: var(--cc-background);
   color: var(--cc-text);
@@ -20,10 +20,9 @@
 
 .ce-eyebrow {
   color: var(--cc-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 4px;
 }
 
@@ -96,8 +95,7 @@
   font-weight: 700;
   color: var(--cc-muted);
   margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
 }
 
 .ce-input,
@@ -156,7 +154,7 @@
   border-radius: 4px;
   background: var(--cc-primary-soft);
   color: var(--cc-primary-dark);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid var(--cc-primary-soft);
 }
@@ -166,20 +164,20 @@
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  border: 1px solid #fecaca;
+  border: 1px solid color-mix(in srgb, var(--cc-danger) 36%, var(--cc-surface));
   border-radius: 4px;
-  background: #fef2f2;
-  color: #b91c1c;
-  font-size: 11px;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .ce-btn-delete-q:hover {
-  background: #b91c1c;
-  color: #fff;
-  border-color: #b91c1c;
+  background: var(--cc-danger);
+  color: var(--cc-on-status);
+  border-color: var(--cc-danger);
 }
 
 .ce-options-grid {
@@ -206,7 +204,7 @@
   transform: translateY(-50%);
   color: var(--cc-primary);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   pointer-events: none;
 }
 
@@ -236,19 +234,19 @@
 }
 
 .ce-answer-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #15803d;
+  color: var(--cc-success);
   white-space: nowrap;
 }
 
 .ce-answer-input {
   flex: 1;
   padding: 8px 12px;
-  border: 1px solid #bbf7d0;
+  border: 1px solid color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
   border-radius: 4px;
-  background: #f0fdf4;
-  color: #166534;
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
+  color: var(--cc-success);
   font-size: 12px;
   font-weight: 600;
   outline: none;
@@ -257,7 +255,7 @@
 }
 
 .ce-answer-input:focus {
-  border-color: #16a34a;
+  border-color: var(--cc-success);
   background: var(--cc-surface);
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.12);
 }
@@ -304,7 +302,7 @@
   border: 1px solid var(--cc-primary);
   border-radius: 4px;
   background: var(--cc-primary);
-  color: #fff;
+  color: var(--cc-primary-content);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -313,7 +311,7 @@
 
 .ce-btn-submit:hover:not(:disabled) {
   background: var(--cc-primary-dark);
-  border-color: #005a9e;
+  border-color: var(--cc-primary-dark);
 }
 
 .ce-btn-submit:disabled {
@@ -412,6 +410,6 @@
 
 [data-theme-mode="dark"] .ce-answer-input {
   background: rgba(34, 197, 94, 0.1) !important;
-  color: #4ade80 !important;
+  color: var(--cc-success) !important;
   border-color: rgba(34, 197, 94, 0.3) !important;
 }

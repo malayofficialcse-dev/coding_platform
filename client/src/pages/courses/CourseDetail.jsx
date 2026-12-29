@@ -255,8 +255,7 @@ export default function CourseDetail() {
   const [enrollment, setEnrollment] = useState(null);
   const [enrolled, setEnrolled] = useState(false);
   const [expired, setExpired] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { isDark, toggleTheme } = useTheme();
   const [activeSubtopic, setActiveSubtopic] = useState(null);
   const [activeTopicTitle, setActiveTopicTitle] = useState("");
   const [expandedTopics, setExpandedTopics] = useState({});
@@ -787,7 +786,6 @@ export default function CourseDetail() {
           <div className="cc-course-gate-icon">
             <FaBookOpen />
           </div>
-          <span className="cc-courses-eyebrow">Enrollment Required</span>
           <h2 style={{ fontSize: "22px", fontWeight: 800, margin: "8px 0" }}>Unlock Full Curriculum</h2>
           <p style={{ color: "var(--cc-muted)", fontSize: "14px", marginBottom: "20px" }}>
             You are not currently enrolled in <strong>{course.title}</strong>. Enroll now to unlock all{" "}
@@ -813,9 +811,6 @@ export default function CourseDetail() {
           <div className="cc-course-gate-icon" style={{ color: "#d97706" }}>
             <FaClock />
           </div>
-          <span className="cc-courses-eyebrow" style={{ color: "#d97706" }}>
-            Access Expired
-          </span>
           <h2 style={{ fontSize: "22px", fontWeight: 800, margin: "8px 0" }}>Course Access Expired</h2>
           <p style={{ color: "var(--cc-muted)", fontSize: "14px", marginBottom: "20px" }}>
             Your access to <strong>{course.title}</strong> has ended. You can easily renew your enrollment to resume
@@ -836,14 +831,13 @@ export default function CourseDetail() {
 
   const courseImage = course.image
     ? optimizedImageUrl(course.image, 240)
-    : `https://ui-avatars.com/api/?name=${encodeURIComponent(course.title)}&background=0078d4&color=fff`;
+    : "/course-cover.svg";
 
   return (
     <div className="cc-courses-shell">
       {/* ── Page Heading ── */}
       <div className="cc-courses-heading">
         <div>
-          <span className="cc-courses-eyebrow">Professional LMS Platform</span>
           <h1>{course.title}</h1>
           <p>{course.description || "Industry-standard curriculum with hands-on labs and certified completion."}</p>
         </div>
@@ -865,7 +859,7 @@ export default function CourseDetail() {
             <FaDownload /> Export Notes
           </button>
           <button type="button" className="cc-courses-action" onClick={toggleTheme}>
-            {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+            {isDark ? "Light mode" : "Dark mode"}
           </button>
           {isAdmin && (
             <Link className="cc-courses-action" to={`/admin/courses/${id}/edit`}>
@@ -1206,7 +1200,7 @@ export default function CourseDetail() {
                         maxHeight: 480,
                         marginLeft: "auto",
                         marginRight: "auto",
-                        borderRadius: 8,
+                        borderRadius: 4,
                         background: "var(--cc-surface-muted)",
                       }}
                     />
@@ -1221,7 +1215,7 @@ export default function CourseDetail() {
                       style={{
                         maxWidth: 680,
                         margin: "0 auto",
-                        borderRadius: "8px",
+                        borderRadius: "4px",
                         overflow: "hidden",
                         border: "1px solid var(--cc-border)",
                         background: "var(--cc-surface-muted)",
@@ -1493,7 +1487,7 @@ export default function CourseDetail() {
                     <div
                       style={{
                         padding: "12px",
-                        borderRadius: "6px",
+                        borderRadius: "4px",
                         marginBottom: "16px",
                         background: quizSelected === quizData.correctIdx ? "rgba(34,197,94,0.1)" : "rgba(239,68,68,0.1)",
                         border: `1px solid ${quizSelected === quizData.correctIdx ? "#22c55e" : "#ef4444"}`,

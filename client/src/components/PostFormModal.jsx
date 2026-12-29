@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import PostForm from "./PostForm";
 import { FaPen, FaTimes } from "react-icons/fa";
 
@@ -10,6 +10,16 @@ export default function PostFormModal({
   title = "Create a Post",
   submitLabel = "Post",
 }) {
+  useEffect(() => {
+    if (!show) return undefined;
+    const onKeyDown = (event) => {
+      // An editor popup that already used Escape keeps the composer open.
+      if (event.key === "Escape" && !event.defaultPrevented) onClose?.();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [show, onClose]);
+
   if (!show) return null;
   return (
     <div
@@ -18,6 +28,9 @@ export default function PostFormModal({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className="cc-post-modal position-absolute top-50 start-50 translate-middle bg-white rounded shadow p-4"
         style={{ minWidth: 350, maxWidth: 640, width: "92%" }}
         onClick={(e) => e.stopPropagation()}

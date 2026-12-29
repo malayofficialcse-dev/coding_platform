@@ -13,7 +13,7 @@ import { FaRoute, FaUserFriends, FaNetworkWired, FaChartLine } from "react-icons
 import { PublicProfileSkeleton } from "../components/skeletons/ProfileSkeleton";
 import "./PostToProfile.css";
 
-const DEFAULT_AVATAR = "https://static.vecteezy.com/system/resources/previews/018/742/015/original/minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png";
+const DEFAULT_AVATAR = "/default-avatar.svg";
 
 export default function PostToProfile() {
   const { id } = useParams(); // user id from URL
@@ -117,7 +117,7 @@ export default function PostToProfile() {
               <div
                 style={{
                   background: "#f1f5f9",
-                  borderRadius: "8px",
+                  borderRadius: "4px",
                   padding: "6px 12px",
                   marginTop: "8px",
                   display: "inline-flex",

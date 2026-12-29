@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import api from "../../api/api";
 import { Link } from "react-router-dom";
 import {
@@ -54,10 +55,10 @@ export default function MyAttempts() {
   return (
     <div className="ael-shell">
       {/* Header */}
-      <div className="ael-heading">
-        <div>
-          <div className="ael-eyebrow">Academic Records &amp; History</div>
-          <h1>My Assessment Attempts</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--exam">
+        <SceneMount kind="exam" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Your exam history</h1>
           <p>
             Review all completed assessments, scorecard results, and proctoring status records.
           </p>

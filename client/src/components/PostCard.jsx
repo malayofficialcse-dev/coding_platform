@@ -1,3 +1,4 @@
+import { Avatar } from "./ui/avatar";
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/api";
@@ -71,7 +72,7 @@ export default function PostCard({
   onTagClick,
   embedded = false,
 }) {
-  const { theme } = useTheme();
+  const { isDark } = useTheme();
   const currentUserId = String(user?._id || user?.id || "");
 
   // Likes & Reactions
@@ -170,7 +171,7 @@ export default function PostCard({
   const authorImage =
     post.author?.profileImage ||
     (isOwner ? user?.profileImage : "") ||
-    "https://static.vecteezy.com/system/resources/previews/018/742/015/original/minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png";
+    "/default-avatar.svg";
 
   const authorProfileLink = `/profile/${authorId || ""}`;
 
@@ -311,7 +312,7 @@ export default function PostCard({
   const isSingleImage =
     !post.text && !post.video && !post.codeBlocks?.length && post.images?.length === 1;
 
-  const PostContent = ({ data }) => (
+  const renderContent = ({ data }) => (
     <>
       {/* Question Badge / Flair */}
       {data.postType === "question" && (
@@ -319,15 +320,14 @@ export default function PostCard({
           <span
             className="badge d-inline-flex align-items-center gap-1"
             style={{
-              background: "#fee2e2",
-              color: "#991b1b",
-              border: "1px solid #fecaca",
+              background: "color-mix(in srgb, var(--cc-mod-mentor) 12%, var(--cc-surface))",
+              color: "var(--cc-mod-mentor)",
               fontSize: "0.74rem",
               padding: "4px 8px",
               fontWeight: 700,
             }}
           >
-            <FaQuestionCircle /> Community Question / Doubt
+            <FaQuestionCircle /> Question
           </span>
         </div>
       )}
@@ -354,7 +354,7 @@ export default function PostCard({
                 cursor: onTagClick ? "pointer" : "default",
                 fontSize: "0.72rem",
                 padding: "3px 8px",
-                borderRadius: 12,
+                borderRadius: 4,
                 fontWeight: 600,
               }}
             >
@@ -371,7 +371,7 @@ export default function PostCard({
           preload="metadata"
           playsInline
           className="d-block w-100 my-2"
-          style={{ maxHeight: 480, borderRadius: 12, background: "#000" }}
+          style={{ maxHeight: 480, borderRadius: 4, background: "#000" }}
         />
       )}
 
@@ -409,7 +409,7 @@ export default function PostCard({
                   style={{
                     background: hasVotedForThis ? "var(--cc-primary-soft, #e6f2fb)" : "var(--cc-surface, #ffffff)",
                     borderColor: hasVotedForThis ? "var(--cc-primary, #0078d4)" : "var(--cc-border, #cbd5e1)",
-                    borderRadius: 8,
+                    borderRadius: 4,
                     cursor: user ? "pointer" : "default",
                   }}
                 >
@@ -430,7 +430,7 @@ export default function PostCard({
                   />
 
                   {/* Option Content */}
-                  <div className="position-relative d-flex align-items-center justify-content-between" style={{ zIndex: 1 }}>
+                  <div className="position-relative d-flex align-items-center justify-content-between gap-3 w-100" style={{ zIndex: 1 }}>
                     <div className="d-flex align-items-center gap-2">
                       <span
                         style={{
@@ -441,7 +441,7 @@ export default function PostCard({
                           display: "grid",
                           placeItems: "center",
                           fontSize: 10,
-                          color: "#fff",
+                          color: "var(--cc-primary-content)",
                           background: hasVotedForThis ? "var(--cc-primary, #0078d4)" : "transparent",
                         }}
                       >
@@ -492,7 +492,7 @@ export default function PostCard({
                 maxHeight: 460,
                 objectFit: "contain",
                 background: "#000",
-                borderRadius: 12,
+                borderRadius: 4,
                 display: "block",
                 margin: "0 auto",
                 cursor: "pointer",
@@ -516,7 +516,7 @@ export default function PostCard({
                     width: "100%",
                     height: 200,
                     objectFit: "cover",
-                    borderRadius: 10,
+                    borderRadius: 4,
                     cursor: "pointer",
                   }}
                 />
@@ -531,7 +531,7 @@ export default function PostCard({
         <div
           className="position-relative mt-3"
           style={{
-            borderRadius: 10,
+            borderRadius: 4,
             overflow: "hidden",
             boxShadow: "0 4px 14px rgba(0,0,0,0.12)",
             border: "1px solid var(--cc-border, #d6dbe1)",
@@ -584,7 +584,7 @@ export default function PostCard({
                 style={{
                   fontSize: 12,
                   padding: "3px 10px",
-                  borderRadius: 6,
+                  borderRadius: 4,
                   fontWeight: 600,
                 }}
                 title="Run this code live in sandbox"
@@ -603,7 +603,7 @@ export default function PostCard({
                 style={{
                   background: "var(--cc-surface, #ffffff)",
                   border: "1px solid var(--cc-border, #cbd5e1)",
-                  borderRadius: 6,
+                  borderRadius: 4,
                   height: 28,
                   padding: "0 8px",
                   display: "flex",
@@ -695,7 +695,7 @@ export default function PostCard({
                   overflow: "auto",
                   scrollbarWidth: "thin",
                   scrollbarColor:
-                    theme === "dark"
+                    isDark
                       ? "rgba(255, 255, 255, 0.22) transparent"
                       : "rgba(100, 116, 139, 0.35) transparent",
                   "&::-webkit-scrollbar": {
@@ -707,14 +707,14 @@ export default function PostCard({
                   },
                   "&::-webkit-scrollbar-thumb": {
                     background:
-                      theme === "dark"
+                      isDark
                         ? "rgba(255, 255, 255, 0.22)"
                         : "rgba(100, 116, 139, 0.35)",
-                    borderRadius: "99px",
+                    borderRadius: "4px",
                   },
                   "&::-webkit-scrollbar-thumb:hover": {
                     background:
-                      theme === "dark"
+                      isDark
                         ? "rgba(255, 255, 255, 0.45)"
                         : "rgba(100, 116, 139, 0.6)",
                   },
@@ -724,7 +724,7 @@ export default function PostCard({
                 },
               }),
             ]}
-            theme={theme === "dark" ? "dark" : "light"}
+            theme={isDark ? "dark" : "light"}
             readOnly
           />
         </div>
@@ -858,7 +858,7 @@ export default function PostCard({
               maxWidth: "90%",
               maxHeight: "88%",
               objectFit: "contain",
-              borderRadius: 8,
+              borderRadius: 4,
               boxShadow: "0 0 35px rgba(0,0,0,0.6)",
             }}
             onClick={(e) => e.stopPropagation()}
@@ -884,12 +884,7 @@ export default function PostCard({
           {/* Author Header */}
           <div className="d-flex align-items-start justify-content-between mb-2 gap-2">
             <div className="d-flex align-items-center">
-              <img
-                src={authorImage}
-                alt="Profile"
-                className="border me-2"
-                style={{ width: 38, height: 38, objectFit: "cover", borderRadius: "50%" }}
-              />
+              <Avatar src={post.author?.profileImage ? authorImage : ""} name={authorName} size={40} className="me-2" />
 
               <div className="d-flex flex-column">
                 <Link
@@ -956,7 +951,7 @@ export default function PostCard({
           </div>
 
           {/* POST CONTENT */}
-          <PostContent data={post} />
+          {renderContent({ data: post })}
 
           {/* ACTIVE REACTIONS */}
           {totalReactionCount > 0 && (
@@ -974,7 +969,7 @@ export default function PostCard({
                     style={{
                       fontSize: "0.75rem",
                       padding: "2px 4px",
-                      color: isSelected ? "var(--cc-primary, #0078d4)" : "var(--cc-muted, #64748b)",
+                      color: isSelected ? "var(--cc-primary, #0078d4)" : "var(--cc-muted)",
                     }}
                     title={`React with ${label}`}
                     aria-label={`${count} ${label} reactions`}
@@ -1055,7 +1050,7 @@ export default function PostCard({
                   onClick={handleReactionButtonClick}
                   style={{
                     padding: "4px 6px",
-                    color: myReaction ? "var(--cc-primary, #0078d4)" : "var(--cc-muted, #64748b)",
+                    color: myReaction ? "var(--cc-primary, #0078d4)" : "var(--cc-muted)",
                   }}
                   title={user ? "React to post" : "Sign in to react"}
                   aria-label={user ? "React to post" : "Sign in to react"}
@@ -1064,7 +1059,7 @@ export default function PostCard({
                   {myReaction ? (
                     <MyReactionIcon color={myReactionColor} aria-hidden="true" />
                   ) : (
-                    <FaHeart color="#64748b" aria-hidden="true" />
+                    <FaHeart color="var(--cc-muted)" aria-hidden="true" />
                   )}
                   {totalReactionCount > 0 && <span>{totalReactionCount}</span>}
                 </button>
@@ -1075,12 +1070,12 @@ export default function PostCard({
                 type="button"
                 className="btn btn-sm border-0 bg-transparent shadow-none d-flex align-items-center gap-1"
                 onClick={() => setShowComments((v) => !v)}
-                style={{ padding: "4px 6px", color: "var(--cc-muted, #64748b)" }}
+                style={{ padding: "4px 6px", color: "var(--cc-muted)" }}
                 title={showComments ? "Hide comments" : "Show comments"}
                 aria-label={`${showComments ? "Hide" : "Show"} ${comments.length} comments`}
                 aria-expanded={showComments}
               >
-                <FaComment color="#64748b" aria-hidden="true" />
+                <FaComment color="var(--cc-muted)" aria-hidden="true" />
                 <span>{comments.length}</span>
               </button>
 
@@ -1090,11 +1085,11 @@ export default function PostCard({
                   type="button"
                   className="btn btn-sm border-0 bg-transparent shadow-none d-flex align-items-center"
                   onClick={handleRepost}
-                  style={{ padding: "4px 6px", color: "var(--cc-muted, #64748b)" }}
+                  style={{ padding: "4px 6px", color: "var(--cc-muted)" }}
                   title="Repost to your feed"
                   aria-label="Repost to your feed"
                 >
-                  <FaShare color="#64748b" aria-hidden="true" />
+                  <FaShare color="var(--cc-muted)" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -1107,7 +1102,7 @@ export default function PostCard({
                 onClick={handleBookmark}
                 style={{
                   padding: "4px 6px",
-                  color: bookmarked ? "var(--cc-primary, #0078d4)" : "#64748b",
+                  color: bookmarked ? "var(--cc-primary, #0078d4)" : "var(--cc-muted)",
                 }}
                 title={bookmarked ? "Remove from bookmarks" : "Save post to bookmarks"}
                 aria-label={bookmarked ? "Remove from bookmarks" : "Save post to bookmarks"}

@@ -1,0 +1,152 @@
+/* Signature Code Campus themes.
+ *
+ * The palette borrows from syntax highlighting: keyword blue, string amber,
+ * function teal, tag rose. Each product area owns one of them, so a colour
+ * always tells you where you are.
+ */
+:root {
+  --cc-font-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --cc-font-sans: "Onest Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --cc-font-mono: "JetBrains Mono Variable", "Cascadia Code", Consolas, monospace;
+
+  /* Product areas. Community themes fall back to their own palette. */
+  --cc-mod-course: var(--cc-primary);
+  --cc-mod-exam: var(--cc-warning);
+  --cc-mod-code: var(--cc-success);
+  --cc-mod-mentor: var(--cc-secondary);
+
+  --cc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cc-shadow-lg: 0 24px 60px -12px rgba(8, 17, 28, 0.28);
+
+  /* daisyUI shape tokens */
+  --radius-selector: 4px;
+  --radius-field: 4px;
+  --radius-box: 4px;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+[data-theme="campus"] {
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f5f8;
+  --color-base-300: #dce2ea;
+  --color-base-content: #0c1a2a;
+  --color-primary: #1746e0;
+  --color-primary-content: #ffffff;
+  --color-secondary: #0b7d70;
+  --color-accent: #d98200;
+  --color-neutral: #0c1a2a;
+  --color-info: #0b74ab;
+  --color-success: #0b7a54;
+  --color-warning: #a65f00;
+  --color-error: #c22a45;
+
+  --cc-primary: #1746e0;
+  --cc-primary-content: #ffffff;
+  --cc-primary-dark: #0f33ab;
+  --cc-primary-soft: #e5ebfd;
+  --cc-secondary: #0b7d70;
+  --cc-accent: #d98200;
+  --cc-danger: #c22a45;
+  --cc-warning: #a65f00;
+  --cc-success: #0b7a54;
+  --cc-info: #0b74ab;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #eef1f5;
+  --cc-background: #f3f5f8;
+  --cc-border: #dce2ea;
+  --cc-border-strong: #b3bfcc;
+  --cc-text: #0c1a2a;
+  --cc-muted: #516175;
+  --cc-text-soft: #6b7a8d;
+  --cc-mod-course: #1746e0;
+  --cc-mod-exam: #a65f00;
+  --cc-mod-code: #0b7d70;
+  --cc-mod-mentor: #b8305f;
+  --cc-shadow-sm: 0 1px 2px rgba(12, 26, 42, 0.05), 0 2px 6px -1px rgba(12, 26, 42, 0.05);
+  --cc-shadow-md: 0 2px 4px rgba(12, 26, 42, 0.04), 0 14px 30px -8px rgba(12, 26, 42, 0.16);
+  --cc-shadow-lg: 0 32px 72px -16px rgba(12, 26, 42, 0.3);
+  --cc-focus-ring: 0 0 0 3px rgba(23, 70, 224, 0.22);
+
+  --bs-body-bg: #f3f5f8;
+  --bs-body-bg-rgb: 243, 245, 248;
+  --bs-body-color: #0c1a2a;
+  --bs-body-color-rgb: 12, 26, 42;
+  --bs-emphasis-color: #0c1a2a;
+  --bs-heading-color: #0c1a2a;
+  --bs-secondary-color: #516175;
+  --bs-tertiary-color: #6b7a8d;
+  --bs-secondary-bg: #eef1f5;
+  --bs-tertiary-bg: #ffffff;
+  --bs-card-bg: #ffffff;
+  --bs-border-color: #dce2ea;
+  --bs-border-color-translucent: rgba(12, 26, 42, 0.12);
+  --bs-primary: #1746e0;
+  --bs-primary-rgb: 23, 70, 224;
+  --bs-link-color: #1746e0;
+  --bs-link-hover-color: #0f33ab;
+}
+
+[data-theme="campus-night"] {
+  color-scheme: dark;
+  --color-base-100: #0f1b2a;
+  --color-base-200: #08111c;
+  --color-base-300: #213449;
+  --color-base-content: #eaf1f8;
+  --color-primary: #86a3ff;
+  --color-primary-content: #06122e;
+  --color-secondary: #4fd1be;
+  --color-accent: #ffb84d;
+  --color-neutral: #16263a;
+  --color-info: #5cc3f5;
+  --color-success: #4adba0;
+  --color-warning: #ffbf5e;
+  --color-error: #ff8595;
+
+  --cc-primary: #86a3ff;
+  --cc-primary-content: #06122e;
+  --cc-primary-dark: #abc0ff;
+  --cc-primary-soft: #182b55;
+  --cc-secondary: #4fd1be;
+  --cc-accent: #ffb84d;
+  --cc-danger: #ff8595;
+  --cc-warning: #ffbf5e;
+  --cc-success: #4adba0;
+  --cc-info: #5cc3f5;
+  --cc-surface: #0f1b2a;
+  --cc-surface-muted: #16263a;
+  --cc-background: #08111c;
+  --cc-border: #213449;
+  --cc-border-strong: #3a5472;
+  --cc-text: #eaf1f8;
+  --cc-muted: #a0b2c6;
+  --cc-text-soft: #8093a9;
+  --cc-mod-course: #86a3ff;
+  --cc-mod-exam: #ffbf5e;
+  --cc-mod-code: #4fd1be;
+  --cc-mod-mentor: #ff8fb0;
+  --cc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --cc-shadow-md: 0 14px 34px -8px rgba(0, 0, 0, 0.6);
+  --cc-shadow-lg: 0 32px 72px -12px rgba(0, 0, 0, 0.75);
+  --cc-focus-ring: 0 0 0 3px rgba(134, 163, 255, 0.32);
+
+  --bs-body-bg: #08111c;
+  --bs-body-bg-rgb: 8, 17, 28;
+  --bs-body-color: #eaf1f8;
+  --bs-body-color-rgb: 234, 241, 248;
+  --bs-emphasis-color: #eaf1f8;
+  --bs-heading-color: #eaf1f8;
+  --bs-secondary-color: #a0b2c6;
+  --bs-tertiary-color: #8093a9;
+  --bs-secondary-bg: #16263a;
+  --bs-tertiary-bg: #0f1b2a;
+  --bs-card-bg: #0f1b2a;
+  --bs-border-color: #213449;
+  --bs-border-color-translucent: rgba(234, 241, 248, 0.14);
+  --bs-primary: #86a3ff;
+  --bs-primary-rgb: 134, 163, 255;
+  --bs-link-color: #86a3ff;
+  --bs-link-hover-color: #abc0ff;
+}

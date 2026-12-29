@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PageHero from "../../components/PageHero";
 import api from "../../api/api";
 import { exportToExcel } from "../../utils/excelExport";
 import ExportExcelButton from "../../components/ExportExcelButton";
@@ -173,11 +174,9 @@ export default function UserList({ type }) {
   };
 
   return (
-    <div className="container py-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <h2 className="fw-bold text-primary m-0">
-          {type === "admin" ? "All Admins" : "All Students"}
-        </h2>
+    <div className="cc-shell">
+      <PageHero compact kind="admin" title={type === "admin" ? "Administrators" : "Students"} description={"Search accounts and open one to see courses and exam attempts."} />
+      <div className="d-flex flex-wrap justify-content-end align-items-center mb-3 gap-2">
         <div className="d-flex flex-wrap gap-2 align-items-center">
           <input
             className="form-control"
@@ -214,18 +213,18 @@ export default function UserList({ type }) {
                 <td className="fw-semibold">{u.name || u.username}</td>
                 <td>{u.email}</td>
                 <td>
-                  <span className="badge bg-info text-dark">{u.role}</span>
+                  <span className="cc-badge">{u.role}</span>
                 </td>
                 {type !== "admin" && (
                   <td>
                     <button
-                      className="btn btn-outline-info btn-sm"
+                      className="btn btn-outline-primary btn-sm"
                       onClick={(e) => {
                         e.stopPropagation();
                         openUserModal(u);
                       }}
                     >
-                      View Details
+                      View details
                     </button>
                   </td>
                 )}

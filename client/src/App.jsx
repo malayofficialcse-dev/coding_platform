@@ -1,11 +1,13 @@
-import React, { lazy, Suspense } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React, { lazy, Suspense, useEffect, useRef } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "./contexts/AuthContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PrivateRoute from "./components/PrivateRoute";
 import AIChatbot from "./components/AIChatbot/AIChatbot";
+import { useCardTilt } from "./lib/useAmbientMotion";
+import { useTheme } from "./contexts/ThemeContext";
 
 const Dashboard      = lazy(() => import("./pages/Dashboard"));
 const Login          = lazy(() => import("./pages/auth/Login"));
@@ -13,6 +15,7 @@ const Signup         = lazy(() => import("./pages/auth/Signup"));
 const OAuthCallback  = lazy(() => import("./pages/auth/OAuthCallback"));
 const Security       = lazy(() => import("./pages/auth/Security"));
 const ResetPassword  = lazy(() => import("./pages/auth/ResetPassword"));
+const NotFound       = lazy(() => import("./pages/NotFound"));
 const Unauthorized   = lazy(() => import("./pages/auth/Unauthorized"));
 const Profile        = lazy(() => import("./pages/Profile"));
 const ExamList       = lazy(() => import("./pages/exams/ExamList"));
@@ -68,13 +71,31 @@ const EXAM_ROLES        = ["admin", "super_admin", "exam_coordinator"];
 const COURSE_ROLES      = ["admin", "super_admin", "course_coordinator"];
 const FEED_ROLES        = ["admin", "super_admin", "feed_coordinator"];
 
+/** Starts each route at the top with a short fade. Pages are never remounted. */
+function RouteStage({ children }) {
+  const stage = useRef(null);
+  const { pathname } = useLocation();
+  const navigation = useNavigationType();
+  const navigationRef = useRef(navigation);
+  navigationRef.current = navigation;
+  useEffect(() => {
+    // Back and forward keep the browser's own scroll position.
+    if (navigationRef.current !== "POP") window.scrollTo(0, 0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stage.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+  }, [pathname]);
+  return <main ref={stage} className="cc-site-main">{children}</main>;
+}
+
 function App() {
+  useCardTilt();
+  const { isDark } = useTheme();
   return (
     <AuthProvider>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header />
-        <main className="wrap cc-site-main">
-          <Suspense fallback={<div className="cc-route-loading" role="status">Loading page…</div>}>
+        <RouteStage>
+          <Suspense fallback={<div className="cc-route-loading" role="status"><span className="tw:loading tw:loading-bars tw:text-primary" aria-hidden="true" /><span className="visually-hidden">Loading page</span></div>}>
             <Routes>
               {/* ── Public ── */}
               <Route path="/"        element={<Dashboard />} />
@@ -150,14 +171,17 @@ function App() {
               <Route path="/admin/coding-problems" element={<PrivateRoute adminOnly><AdminCodingProblems /></PrivateRoute>} />
               <Route path="/admin/coding-analytics" element={<PrivateRoute adminOnly><AdminCodingAnalytics /></PrivateRoute>} />
 
+              <Route path="*" element={<NotFound />} />
+
               {/* ── User Lists ── */}
               <Route path="/admin/students" element={<PrivateRoute adminOnly><UserList type="student" /></PrivateRoute>} />
               <Route path="/admin/admins"   element={<PrivateRoute adminOnly><UserList type="admin" /></PrivateRoute>} />
             </Routes>
           </Suspense>
-        </main>
+        </RouteStage>
         <Footer />
         <AIChatbot />
+        <ToastContainer position="bottom-left" autoClose={4000} theme={isDark ? "dark" : "light"} />
       </BrowserRouter>
     </AuthProvider>
   );

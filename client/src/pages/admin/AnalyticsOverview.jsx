@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import { Link } from "react-router-dom";
 import api from "../../api/api";
 import { useTheme } from "../../contexts/ThemeContext";
@@ -57,8 +58,7 @@ ChartJS.register(
 );
 
 export default function AnalyticsOverview() {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const { isDark } = useTheme();
 
   // Data states
   const [analyticsData, setAnalyticsData] = useState({
@@ -613,19 +613,17 @@ export default function AnalyticsOverview() {
   return (
     <div className="aeo-shell">
       {/* ── Page Header ── */}
-      <div className="aeo-heading">
-        <div>
-          <div className="aeo-eyebrow">
-            <FaAward /> Academic Reports &amp; Assessment Intelligence
-          </div>
-          <h1>All Exam Analytics Overview</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--admin">
+        <SceneMount kind="admin" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Exam analytics</h1>
           <p>
             Holistic assessment metrics, candidate attempt volume, pass/fail ratios, and cohort
             benchmarking across colleges, batches, and academic departments.
           </p>
         </div>
         <div className="aeo-header-actions">
-          <Link to="/admin/coding/analytics" className="aeo-btn-outline" title="Coding overview">
+          <Link to="/admin/coding-analytics" className="aeo-btn-outline" title="Coding overview">
             <FaCode /> Coding Analytics
           </Link>
           <button

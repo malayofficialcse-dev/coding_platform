@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PageHero from "../../components/PageHero";
 import api from "../../api/api";
 import { formatDateTime } from "../../utils/formatDateTime";
 import { exportToExcel } from "../../utils/excelExport";
@@ -71,16 +72,15 @@ export default function AdminPostControl() {
   };
 
   return (
-    <div className="container py-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <h2 className="fw-bold m-0">Admin: Control All Posts</h2>
+    <div className="cc-shell">
+      <PageHero compact kind="community" title={"Moderate posts"} description={"Review, edit or remove anything shared in the community feed."} actions={<>
+
         <ExportExcelButton
           onClick={handleExport}
           loading={exporting}
           disabled={posts.length === 0}
           label="Export Posts to Excel"
-        />
-      </div>
+        /></>} />
       <ul className="list-group">
         {posts.map((post) => (
           <li key={post._id} className="list-group-item">
@@ -137,13 +137,13 @@ export default function AdminPostControl() {
                 </div>
                 <div>
                   <button
-                    className="btn btn-warning btn-sm me-2"
+                    className="btn btn-outline-secondary btn-sm me-2"
                     onClick={() => handleEdit(post)}
                   >
                     Edit
                   </button>
                   <button
-                    className="btn btn-danger btn-sm"
+                    className="btn btn-outline-danger btn-sm"
                     onClick={() => handleDelete(post._id)}
                   >
                     Delete

@@ -1,5 +1,42 @@
-// Official DaisyUI v5 Theme Store — All 35 built-in themes
+// Code Campus signature pair, followed by the 35 built-in DaisyUI v5 themes.
+// Signature tokens live in src/styles/theme-campus.css.
 export const DAISYUI_THEMES = [
+  {
+    id: "campus",
+    label: "Campus",
+    scheme: "light",
+    primary: "#1746e0",
+    primaryContent: "#ffffff",
+    secondary: "#0b7d70",
+    accent: "#d98200",
+    neutral: "#0c1a2a",
+    base100: "#ffffff",
+    base200: "#f3f5f8",
+    base300: "#dce2ea",
+    baseContent: "#0c1a2a",
+    info: "#0b74ab",
+    success: "#0b7a54",
+    warning: "#a65f00",
+    error: "#c22a45",
+  },
+  {
+    id: "campus-night",
+    label: "Campus Night",
+    scheme: "dark",
+    primary: "#86a3ff",
+    primaryContent: "#06122e",
+    secondary: "#4fd1be",
+    accent: "#ffb84d",
+    neutral: "#16263a",
+    base100: "#0f1b2a",
+    base200: "#08111c",
+    base300: "#213449",
+    baseContent: "#eaf1f8",
+    info: "#5cc3f5",
+    success: "#4adba0",
+    warning: "#ffbf5e",
+    error: "#ff8595",
+  },
   {
     id: "light",
     label: "Light",
@@ -633,6 +670,6 @@ export const DAISYUI_THEMES = [
 ];
 
 export const THEME_MAP = Object.fromEntries(DAISYUI_THEMES.map((t) => [t.id, t]));
-export const DEFAULT_THEME_ID = "light";
+export const DEFAULT_THEME_ID = "campus";
 export const isDarkTheme = (id) => THEME_MAP[id]?.scheme === "dark";
 export const getThemeMeta = (id) => THEME_MAP[id] || THEME_MAP[DEFAULT_THEME_ID];

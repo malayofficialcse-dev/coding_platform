@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import api from "../../api/api";
 import { Link } from "react-router-dom";
 import { exportToExcel } from "../../utils/excelExport";
@@ -117,10 +118,10 @@ export default function AdminExamList() {
       )}
 
       {/* Header */}
-      <div className="ael-heading">
-        <div>
-          <div className="ael-eyebrow">Assessments &amp; Testing</div>
-          <h1>All Exams</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--exam">
+        <SceneMount kind="exam" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Manage exams</h1>
           <p>
             Manage assessment questionnaires, configure test timings, and inspect performance analytics.
           </p>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FaRoute, FaTimes, FaArrowRight, FaUserFriends, FaCheckCircle } from "react-icons/fa";
 
 const DEFAULT_AVATAR =
-  "https://static.vecteezy.com/system/resources/previews/018/742/015/original/minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png";
+  "/default-avatar.svg";
 
 export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trail = [], degree = "None", mutualCount = 0 }) {
   if (!isOpen) return null;
@@ -29,7 +29,7 @@ export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trai
       <div
         style={{
           background: "#ffffff",
-          borderRadius: "16px",
+          borderRadius: "4px",
           width: "100%",
           maxWidth: "600px",
           boxShadow: "0 20px 40px -15px rgba(0,0,0,0.25)",
@@ -55,7 +55,7 @@ export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trai
               style={{
                 width: 34,
                 height: 34,
-                borderRadius: "8px",
+                borderRadius: "4px",
                 background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
                 display: "flex",
                 alignItems: "center",
@@ -96,7 +96,7 @@ export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trai
             style={{
               background: degree === "1st" ? "#ecfdf5" : degree === "2nd" ? "#eff6ff" : "#f5f3ff",
               border: `1px solid ${degree === "1st" ? "#a7f3d0" : degree === "2nd" ? "#bfdbfe" : "#ddd6fe"}`,
-              borderRadius: "12px",
+              borderRadius: "4px",
               padding: "12px 16px",
               marginBottom: "24px",
               display: "flex",
@@ -124,7 +124,7 @@ export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trai
                   color: "#475569",
                   background: "rgba(255,255,255,0.7)",
                   padding: "3px 8px",
-                  borderRadius: "6px",
+                  borderRadius: "4px",
                 }}
               >
                 <FaUserFriends style={{ marginRight: 4 }} />
@@ -198,7 +198,7 @@ export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trai
                               color: "#fff",
                               fontSize: "0.62rem",
                               fontWeight: 800,
-                              borderRadius: "999px",
+                              borderRadius: "4px",
                               padding: "1px 5px",
                               border: "2px solid #fff",
                             }}
@@ -292,7 +292,7 @@ export default function ConnectionTrailModal({ isOpen, onClose, targetUser, trai
           <button
             onClick={onClose}
             className="btn btn-sm btn-outline-secondary"
-            style={{ borderRadius: "8px", fontWeight: 600, padding: "6px 16px" }}
+            style={{ borderRadius: "4px", fontWeight: 600, padding: "6px 16px" }}
           >
             Close
           </button>

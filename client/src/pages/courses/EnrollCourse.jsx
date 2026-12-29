@@ -219,7 +219,6 @@ export default function EnrollCourse() {
       <div className="cc-courses-shell">
         <div className="cc-courses-heading">
           <div>
-            <span className="cc-courses-eyebrow">Administrative Access</span>
             <h1>{course.title}</h1>
             <p>You have unrestricted administrative privileges across this course curriculum.</p>
           </div>
@@ -232,9 +231,6 @@ export default function EnrollCourse() {
           <div className="cc-course-gate-icon">
             <FaShieldAlt />
           </div>
-          <span className="cc-courses-eyebrow" style={{ color: "#58a6ff" }}>
-            Administrator Privileges
-          </span>
           <h2 style={{ fontSize: "22px", fontWeight: 800, margin: "8px 0" }}>{course.title}</h2>
           <p style={{ color: "var(--cc-muted)", fontSize: "14px", marginBottom: "20px" }}>
             You are logged in as an <strong>{user.role}</strong>. You have full access to view, test, and manage all{" "}
@@ -255,16 +251,13 @@ export default function EnrollCourse() {
 
   const courseImage = course.image
     ? optimizedImageUrl(course.image, 500)
-    : `https://ui-avatars.com/api/?name=${encodeURIComponent(course.title)}&background=0078d4&color=fff&size=500`;
+    : "/course-cover.svg";
 
   return (
     <div className="cc-courses-shell">
       {/* ── Page Heading (matches Profile header) ── */}
       <div className="cc-courses-heading">
         <div>
-          <span className="cc-courses-eyebrow">
-            {isExpired ? "Access Renewal" : "Curriculum Enrollment"}
-          </span>
           <h1>{isExpired ? `Renew Access: ${course.title}` : `Enroll in ${course.title}`}</h1>
           <p>
             {isExpired
@@ -356,7 +349,7 @@ export default function EnrollCourse() {
                 style={{
                   background: "var(--cc-primary-soft, #e6f2fb)",
                   border: "1.5px solid var(--cc-primary, #0078d4)",
-                  borderRadius: "8px",
+                  borderRadius: "4px",
                   padding: "12px 14px",
                   marginBottom: "18px",
                   display: "flex",
@@ -382,7 +375,7 @@ export default function EnrollCourse() {
                     background: "#22c55e",
                     color: "#fff",
                     padding: "4px 10px",
-                    borderRadius: "20px",
+                    borderRadius: "4px",
                     fontWeight: 700,
                     whiteSpace: "nowrap",
                   }}
@@ -395,7 +388,7 @@ export default function EnrollCourse() {
                 style={{
                   background: "var(--cc-surface-muted)",
                   border: "1px solid var(--cc-border)",
-                  borderRadius: "8px",
+                  borderRadius: "4px",
                   padding: "12px 14px",
                   marginBottom: "18px",
                 }}
@@ -542,7 +535,7 @@ export default function EnrollCourse() {
             style={{
               background: "var(--cc-surface)",
               border: "1px solid var(--cc-border)",
-              borderRadius: "16px",
+              borderRadius: "4px",
               maxWidth: "480px",
               width: "100%",
               padding: "32px 28px",
@@ -579,7 +572,7 @@ export default function EnrollCourse() {
               style={{
                 background: "var(--cc-surface-muted)",
                 border: "1px dashed var(--cc-primary)",
-                borderRadius: "12px",
+                borderRadius: "4px",
                 padding: "18px 20px",
                 marginBottom: "24px",
                 textAlign: "center",
@@ -626,7 +619,7 @@ export default function EnrollCourse() {
                   background: copied ? "#22c55e" : "var(--cc-surface)",
                   color: copied ? "#fff" : "var(--cc-text)",
                   border: "1px solid var(--cc-border)",
-                  borderRadius: "6px",
+                  borderRadius: "4px",
                   cursor: "pointer",
                   transition: "all 0.15s ease",
                 }}
@@ -662,7 +655,7 @@ export default function EnrollCourse() {
                   border: "1px solid var(--cc-border)",
                   color: "var(--cc-text)",
                   padding: "10px",
-                  borderRadius: "6px",
+                  borderRadius: "4px",
                   fontSize: "13px",
                   fontWeight: 600,
                   cursor: "pointer",

@@ -1,7 +1,7 @@
 /* ── Scorecard & Result Shell (Profile Page Design Language) ─────────────── */
 .res-shell {
   min-height: calc(100vh - 120px);
-  margin: -20px -20px -40px;
+  margin: 0;
   padding: 28px max(20px, calc((100% - 1100px) / 2)) 56px;
   background: var(--cc-background);
   color: var(--cc-text);
@@ -20,10 +20,9 @@
 
 .res-eyebrow {
   color: var(--cc-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 4px;
 }
 
@@ -73,7 +72,7 @@
 
 .res-action-btn-primary {
   background: var(--cc-primary);
-  color: #fff !important;
+  color: var(--cc-primary-content) !important;
   border-color: var(--cc-primary);
 }
 
@@ -96,11 +95,11 @@
 }
 
 .res-outcome-card.pass {
-  border-left: 5px solid #16a34a;
+  border-left: 5px solid var(--cc-success);
 }
 
 .res-outcome-card.fail {
-  border-left: 5px solid #b91c1c;
+  border-left: 5px solid var(--cc-danger);
 }
 
 .res-outcome-info h2 {
@@ -113,11 +112,11 @@
 }
 
 .res-outcome-card.pass .res-outcome-info h2 {
-  color: #15803d;
+  color: var(--cc-success);
 }
 
 .res-outcome-card.fail .res-outcome-info h2 {
-  color: #b91c1c;
+  color: var(--cc-danger);
 }
 
 .res-outcome-info p {
@@ -140,32 +139,31 @@
 }
 
 .res-outcome-card.pass .res-outcome-score {
-  color: #15803d;
+  color: var(--cc-success);
 }
 
 .res-outcome-card.fail .res-outcome-score {
-  color: #b91c1c;
+  color: var(--cc-danger);
 }
 
 .res-outcome-status-pill {
   padding: 4px 10px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .res-outcome-card.pass .res-outcome-status-pill {
-  background: #dcfce7;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
+  color: var(--cc-success);
+  border: 1px solid color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
 }
 
 .res-outcome-card.fail .res-outcome-status-pill {
-  background: #fee2e2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
+  border: 1px solid color-mix(in srgb, var(--cc-danger) 36%, var(--cc-surface));
 }
 
 /* ── KPI Stat Grid (Matching Profile.css) ────────────────────────────────── */
@@ -195,23 +193,22 @@
 }
 
 .res-stat-card.green svg {
-  color: #15803d;
+  color: var(--cc-success);
 }
 
 .res-stat-card.red svg {
-  color: #b91c1c;
+  color: var(--cc-danger);
 }
 
 .res-stat-card.purple svg {
-  color: #7c3aed;
+  color: var(--cc-mod-mentor);
 }
 
 .res-stat-card small {
   color: var(--cc-muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .res-stat-card strong {
@@ -223,7 +220,7 @@
 
 .res-stat-card span {
   color: var(--cc-text-soft);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ── Section Title ───────────────────────────────────────────────────────── */
@@ -265,20 +262,20 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .res-q-badge.correct {
-  background: #dcfce7;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
+  color: var(--cc-success);
+  border: 1px solid color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
 }
 
 .res-q-badge.wrong {
-  background: #fee2e2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
+  border: 1px solid color-mix(in srgb, var(--cc-danger) 36%, var(--cc-surface));
 }
 
 .res-q-badge.unanswered {
@@ -313,16 +310,16 @@
 }
 
 .res-option-row.is-correct {
-  border-color: #86efac;
-  background: #f0fdf4;
-  color: #166534;
+  border-color: color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
+  background: color-mix(in srgb, var(--cc-success) 13%, var(--cc-surface));
+  color: var(--cc-success);
   font-weight: 600;
 }
 
 .res-option-row.is-user-wrong {
-  border-color: #fca5a5;
-  background: #fef2f2;
-  color: #991b1b;
+  border-color: color-mix(in srgb, var(--cc-danger) 36%, var(--cc-surface));
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
 }
 
 .res-option-tags {
@@ -333,19 +330,19 @@
 
 .res-tag-correct {
   padding: 2px 6px;
-  border-radius: 3px;
-  background: #16a34a;
-  color: #fff;
-  font-size: 10px;
+  border-radius: 4px;
+  background: var(--cc-success);
+  color: var(--cc-on-status);
+  font-size: 12px;
   font-weight: 800;
 }
 
 .res-tag-user {
   padding: 2px 6px;
-  border-radius: 3px;
-  background: #e0f2fe;
+  border-radius: 4px;
+  background: var(--cc-primary-soft);
   color: var(--cc-primary);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 

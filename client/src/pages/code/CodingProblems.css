@@ -34,10 +34,9 @@
 
 .cc-problems-eyebrow {
   color: var(--cc-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -69,7 +68,7 @@
   gap: 8px;
   padding: 8px 14px;
   border: 1px solid var(--cc-border);
-  border-radius: 6px;
+  border-radius: 4px;
   color: var(--cc-primary);
   font-size: 13px;
   font-weight: 700;
@@ -88,7 +87,7 @@
 /* Base Card */
 .cc-problems-card {
   border: 1px solid var(--cc-border);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.06);
   margin-bottom: 18px;
@@ -153,7 +152,7 @@
 
 .cc-donut-bg-ring {
   fill: none;
-  stroke: #e6e9ed;
+  stroke: var(--cc-border);
   stroke-width: 10;
 }
 
@@ -165,7 +164,7 @@
 }
 
 .cc-donut-segment.basic {
-  stroke: #818cf8;
+  stroke: var(--cc-primary);
 }
 
 .cc-donut-segment.easy {
@@ -201,17 +200,16 @@
 }
 
 .cc-donut-total-num {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cc-text-soft);
   font-weight: 600;
   margin-top: 3px;
 }
 
 .cc-donut-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   color: var(--cc-muted);
   margin-top: 2px;
 }
@@ -239,7 +237,7 @@
 }
 
 .cc-diff-name.basic {
-  color: #818cf8;
+  color: var(--cc-primary);
 }
 
 .cc-diff-name.easy {
@@ -256,7 +254,7 @@
 
 .cc-diff-track {
   height: 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--cc-border);
   overflow: hidden;
   position: relative;
@@ -269,7 +267,7 @@
 }
 
 .cc-diff-fill.basic {
-  background: #818cf8;
+  background: var(--cc-primary);
 }
 
 .cc-diff-fill.easy {
@@ -304,7 +302,7 @@
   padding: 14px 18px;
   background: var(--cc-surface-muted);
   border: 1px solid var(--cc-border);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 .cc-session-stat-item {
@@ -361,7 +359,7 @@
   width: 100%;
   padding: 8px 12px 8px 34px;
   border: 1px solid var(--cc-border);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-surface-muted);
   color: var(--cc-text);
   font-size: 13px;
@@ -393,7 +391,7 @@
 .cc-multiselect-trigger {
   padding: 8px 12px;
   border: 1px solid var(--cc-border);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-surface-muted);
   color: var(--cc-text);
   font-size: 13px;
@@ -421,9 +419,9 @@
 
 .cc-selected-badge {
   background: var(--cc-primary);
-  color: #fff;
-  border-radius: 999px;
-  font-size: 11px;
+  color: var(--cc-primary-content);
+  border-radius: 4px;
+  font-size: 12px;
   font-weight: 700;
   padding: 1px 6px;
 }
@@ -438,7 +436,7 @@
   overflow-y: auto;
   background: var(--cc-surface);
   border: 1px solid var(--cc-border);
-  border-radius: 6px;
+  border-radius: 4px;
   box-shadow: 0 8px 24px rgba(27, 45, 66, 0.15);
   padding: 6px;
   display: flex;
@@ -465,7 +463,7 @@
 
 .cc-multiselect-item input[type="checkbox"] {
   cursor: pointer;
-  accent-color: #0078d4;
+  accent-color: var(--cc-primary);
 }
 
 .cc-multiselect-menu-header {
@@ -475,7 +473,7 @@
   padding: 4px 8px 6px;
   border-bottom: 1px solid #edf0f3;
   margin-bottom: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--cc-muted);
 }
@@ -486,7 +484,7 @@
   color: var(--cc-primary);
   cursor: pointer;
   padding: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -500,7 +498,7 @@
   border: 1px dashed var(--cc-border);
   color: var(--cc-text-soft);
   padding: 7px 12px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -508,9 +506,9 @@
 }
 
 .cc-reset-btn:hover {
-  border-color: #b91c1c;
-  color: #b91c1c;
-  background: #fef2f2;
+  border-color: var(--cc-danger);
+  color: var(--cc-danger);
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
 }
 
 /* =========================================================
@@ -528,7 +526,7 @@
   align-items: center;
   gap: 5px;
   padding: 6px 11px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-surface-muted);
   border: 1px solid var(--cc-border);
   color: var(--cc-muted);
@@ -548,12 +546,12 @@
 .cc-topic-pill-btn.active {
   background: var(--cc-primary);
   border-color: var(--cc-primary);
-  color: #fff;
+  color: var(--cc-primary-content);
   font-weight: 700;
 }
 
 .cc-topic-count-chip {
-  font-size: 10px;
+  font-size: 12px;
   background: rgba(0, 0, 0, 0.08);
   border-radius: 4px;
   padding: 1px 5px;
@@ -568,7 +566,7 @@
 .cc-view-switcher {
   display: inline-flex;
   border: 1px solid var(--cc-border);
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--cc-surface-muted);
 }
@@ -600,7 +598,7 @@
 .cc-leetcode-table-card {
   overflow: hidden;
   border: 1px solid var(--cc-border);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.06);
   margin-bottom: 24px;
@@ -619,13 +617,12 @@
   color: var(--cc-muted);
   font-weight: 700;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   background: #fafbfd;
 }
 
 .cc-leetcode-table tbody tr {
-  border-bottom: 1px solid #f0f2f4;
+  border-bottom: 1px solid var(--cc-surface-muted);
   transition: background 0.15s ease;
 }
 
@@ -653,7 +650,7 @@
 }
 
 .cc-table-status-icon.unsolved {
-  color: #d6dbe1;
+  color: #cbd5e1;
 }
 
 .cc-table-title-cell {
@@ -675,10 +672,10 @@
 
 .cc-table-topic-tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--cc-muted);
-  background: #f0f2f4;
+  background: var(--cc-surface-muted);
   border-radius: 4px;
   padding: 2px 6px;
   margin-top: 4px;
@@ -691,7 +688,7 @@
 }
 
 .cc-diff-text.basic {
-  color: #818cf8;
+  color: var(--cc-primary);
 }
 
 .cc-diff-text.easy {
@@ -708,9 +705,9 @@
 
 .cc-table-solve-btn {
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-primary);
-  color: #fff !important;
+  color: var(--cc-primary-content) !important;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -726,13 +723,13 @@
 
 .cc-table-solve-btn.solved {
   background: #e6f7ec;
-  color: #15803d !important;
-  border: 1px solid #bbf7d0;
+  color: var(--cc-success) !important;
+  border: 1px solid color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
 }
 
 .cc-table-solve-btn.solved:hover {
-  background: #15803d;
-  color: #fff !important;
+  background: var(--cc-success);
+  color: var(--cc-on-status) !important;
 }
 
 /* =========================================================
@@ -746,7 +743,7 @@
 
 .cc-problem-item-card {
   border: 1px solid var(--cc-border);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface);
   box-shadow: 0 2px 8px rgba(27, 45, 66, 0.06);
   padding: 16px 18px;
@@ -778,38 +775,37 @@
 }
 
 .cc-chip-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .cc-chip-badge.basic {
-  background: #ede9fe;
-  color: #6d28d9;
+  background: var(--cc-primary-soft);
+  color: var(--cc-mod-mentor);
 }
 
 .cc-chip-badge.easy {
   background: #e6f7ec;
-  color: #15803d;
+  color: var(--cc-success);
 }
 
 .cc-chip-badge.medium {
-  background: #fef3c7;
-  color: #b45309;
+  background: color-mix(in srgb, var(--cc-warning) 14%, var(--cc-surface));
+  color: var(--cc-warning);
 }
 
 .cc-chip-badge.hard {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--cc-danger) 11%, var(--cc-surface));
+  color: var(--cc-danger);
 }
 
 .cc-chip-topic {
   background: var(--cc-primary-soft);
   color: var(--cc-primary-dark);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 4px;
@@ -817,8 +813,8 @@
 
 .cc-chip-solved {
   background: #e6f7ec;
-  color: #15803d;
-  font-size: 11px;
+  color: var(--cc-success);
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 4px;
@@ -850,7 +846,7 @@
 }
 
 .cc-problem-item-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cc-text-soft);
   display: flex;
   gap: 8px;
@@ -861,9 +857,9 @@
   align-items: center;
   gap: 5px;
   padding: 6px 14px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--cc-primary);
-  color: #fff !important;
+  color: var(--cc-primary-content) !important;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -873,20 +869,20 @@
 
 .cc-problem-item-solve-btn:hover {
   background: var(--cc-primary-dark);
-  border-color: #005a9e;
-  color: #fff !important;
+  border-color: var(--cc-primary-dark);
+  color: var(--cc-primary-content) !important;
 }
 
 .cc-problem-item-solve-btn.solved {
   background: #e6f7ec;
-  border-color: #bbf7d0;
-  color: #15803d !important;
+  border-color: color-mix(in srgb, var(--cc-success) 38%, var(--cc-surface));
+  color: var(--cc-success) !important;
 }
 
 .cc-problem-item-solve-btn.solved:hover {
-  background: #15803d;
-  border-color: #15803d;
-  color: #fff !important;
+  background: var(--cc-success);
+  border-color: var(--cc-success);
+  color: var(--cc-on-status) !important;
 }
 
 /* Empty State */
@@ -894,7 +890,7 @@
   padding: 48px 20px;
   text-align: center;
   border: 1px dashed var(--cc-primary-soft);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--cc-surface);
   color: var(--cc-muted);
   font-size: 13px;
@@ -1021,12 +1017,12 @@
 [data-theme-mode="dark"] .cc-topic-pill-btn.active {
   background: var(--cc-primary) !important;
   border-color: var(--cc-primary) !important;
-  color: #fff !important;
+  color: var(--cc-primary-content) !important;
 }
 
 [data-theme-mode="dark"] .cc-chip-badge.basic {
   background: rgba(124, 58, 237, 0.18) !important;
-  color: #a78bfa !important;
+  color: var(--cc-mod-mentor) !important;
 }
 
 [data-theme-mode="dark"] .cc-chip-badge.easy {
@@ -1036,12 +1032,12 @@
 
 [data-theme-mode="dark"] .cc-chip-badge.medium {
   background: rgba(217, 119, 6, 0.18) !important;
-  color: #fbbf24 !important;
+  color: var(--cc-warning) !important;
 }
 
 [data-theme-mode="dark"] .cc-chip-badge.hard {
   background: rgba(239, 68, 68, 0.18) !important;
-  color: #f87171 !important;
+  color: var(--cc-danger) !important;
 }
 
 [data-theme-mode="dark"] .cc-chip-topic {
@@ -1058,7 +1054,7 @@
 [data-theme-mode="dark"] .cc-table-solve-btn {
   background: var(--cc-primary) !important;
   border-color: var(--cc-primary) !important;
-  color: #fff !important;
+  color: var(--cc-primary-content) !important;
 }
 
 [data-theme-mode="dark"] .cc-problem-item-solve-btn:hover,

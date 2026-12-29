@@ -179,7 +179,7 @@ button {
 .btn-outline-primary:hover,
 .btn-outline-primary:focus {
   background-color: var(--cc-primary) !important;
-  color: #ffffff !important;
+  color: var(--cc-primary-content) !important;
 }
 
 .btn-success,
@@ -270,7 +270,7 @@ pre::-webkit-scrollbar {
 .cc-code-block::-webkit-scrollbar-track,
 pre::-webkit-scrollbar-track {
   background: transparent;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .cm-editor ::-webkit-scrollbar-thumb,
@@ -278,7 +278,7 @@ pre::-webkit-scrollbar-track {
 .cc-code-block::-webkit-scrollbar-thumb,
 pre::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.35);
-  border-radius: 9999px;
+  border-radius: 4px;
   transition: background 0.15s ease-in-out;
 }
 

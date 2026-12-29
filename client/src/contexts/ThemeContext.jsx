@@ -10,7 +10,14 @@ const ThemeContext = createContext();
 
 function resolveInitialTheme() {
   try {
-    const saved = localStorage.getItem("theme");
+    let saved = localStorage.getItem("theme");
+    // "light" used to be written automatically as the default, so it never meant
+    // a deliberate choice. Move it (and its dark twin) to the signature pair once.
+    if (!localStorage.getItem("theme-campus-migrated")) {
+      localStorage.setItem("theme-campus-migrated", "1");
+      if (saved === "light") saved = "campus";
+      if (saved === "dark") saved = "campus-night";
+    }
     if (saved && THEME_MAP[saved]) return saved;
   } catch {
     // ignore storage errors
@@ -44,7 +51,7 @@ export function ThemeProvider({ children }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (getThemeMeta(prev).scheme === "dark" ? "light" : "dark"));
+    setThemeState((prev) => (getThemeMeta(prev).scheme === "dark" ? "campus" : "campus-night"));
   }, []);
 
   const value = useMemo(

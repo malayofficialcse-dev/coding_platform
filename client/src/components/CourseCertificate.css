@@ -31,7 +31,7 @@
   gap: 12px;
   background: #161b22;
   border: 1px solid #30363d;
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 10px 18px;
   color: #f0f6fc;
 }
@@ -46,7 +46,7 @@
 .cc-cert-canvas-wrap {
   width: 100%;
   overflow-x: auto;
-  border-radius: 6px;
+  border-radius: 4px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
@@ -138,7 +138,7 @@
 .cc-cert-brand-icon {
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #0284c7;
   display: grid;
   place-items: center;

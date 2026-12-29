@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../contexts/AuthContext";
-import "./Unauthorized.css";
+import SceneMount from "../../components/three/SceneMount";
+import { Button } from "../../components/ui/button";
 
 export default function Unauthorized() {
   const { user } = useContext(AuthContext);
@@ -16,19 +17,19 @@ export default function Unauthorized() {
   };
 
   return (
-    <div className="unauth-wrap">
-      <div className="unauth-card">
-        <div className="unauth-icon">🔒</div>
-        <h1 className="unauth-title">Access Denied</h1>
-        <p className="unauth-desc">
-          You don't have permission to access this page.
-          {user && <> Your current role is <strong>{user.role?.replace(/_/g, " ")}</strong>.</>}
+    <div className="cc-shell cc-message">
+      <div>
+        <h1>You can’t open this page</h1>
+        <p>
+          Your account doesn’t have permission for it.
+          {user && <> You’re signed in as <strong>{user.role?.replace(/_/g, " ")}</strong>.</>} Ask an administrator if you need access.
         </p>
-        <div className="unauth-actions">
-          <button className="unauth-btn unauth-btn-ghost" onClick={() => navigate(-1)}>← Go Back</button>
-          <Link to={homeForRole()} className="unauth-btn unauth-btn-primary">Go to Dashboard</Link>
+        <div className="cc-hero-actions">
+          <Button asChild><Link to={homeForRole()}>Go to your dashboard</Link></Button>
+          <Button variant="outline" onClick={() => navigate(-1)}>Go back</Button>
         </div>
       </div>
+      <SceneMount kind="mentor" />
     </div>
   );
 }

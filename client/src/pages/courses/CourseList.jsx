@@ -1,4 +1,6 @@
+import CourseCover from "../../components/CourseCover";
 import React, { useEffect, useState, useContext, useMemo, useCallback } from "react";
+import SceneMount from "../../components/three/SceneMount";
 import api from "../../api/api";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../../contexts/AuthContext";
@@ -155,16 +157,16 @@ export default function CourseList() {
     if (course.image && (course.image.startsWith("http://") || course.image.startsWith("https://"))) {
       return optimizedImageUrl(course.image, 500);
     }
-    return `https://ui-avatars.com/api/?name=${encodeURIComponent(course.title)}&background=0078d4&color=fff&size=500`;
+    return null;
   };
 
   return (
     <div className="cc-courses-shell">
       {/* ── Page Heading (matches Profile header) ── */}
-      <div className="cc-courses-heading">
-        <div>
-          <span className="cc-courses-eyebrow">Code Campus Academy</span>
-          <h1>Curated Courses &amp; Learning Tracks</h1>
+      <div className="cc-hero cc-hero--inline cc-hero--course">
+        <SceneMount kind="course" zoom={0.9} className="cc-hero-scene" />
+        <div className="cc-hero-copy">
+          <h1>Courses worth finishing</h1>
           <p>Master modern software engineering, DevOps, algorithms, and cloud architectures with structured tracks.</p>
 
           {myEnrollmentNumber && (
@@ -176,7 +178,7 @@ export default function CourseList() {
                 background: "var(--cc-surface-muted)",
                 border: "1px solid var(--cc-border)",
                 padding: "6px 14px",
-                borderRadius: "20px",
+                borderRadius: "4px",
                 fontSize: "12px",
                 marginTop: "8px",
               }}
@@ -222,7 +224,7 @@ export default function CourseList() {
             <FaGraduationCap /> My Learning Profile
           </Link>
           {isAdmin && (
-            <Link className="cc-courses-action" to="/admin/courses/new">
+            <Link className="cc-courses-action" to="/admin/courses/create">
               <FaPlus /> Create Course
             </Link>
           )}
@@ -334,7 +336,7 @@ export default function CourseList() {
                 <div className="cc-course-card" key={course._id}>
                   {/* Cover Image & Status Badge */}
                   <div className="cc-course-card-cover">
-                    <img src={getCourseImage(course)} alt={course.title} loading="lazy" />
+                    <CourseCover src={getCourseImage(course)} title={course.title} />
                     {isAdmin ? (
                       <span className="cc-course-badge admin">
                         <FaShieldAlt /> Admin Access
@@ -444,7 +446,7 @@ export default function CourseList() {
               style={{
                 background: "var(--cc-surface)",
                 border: "1px solid var(--cc-border)",
-                borderRadius: "16px",
+                borderRadius: "4px",
                 maxWidth: "560px",
                 width: "100%",
                 padding: "28px",
@@ -489,7 +491,7 @@ export default function CourseList() {
                     flex: 1,
                     padding: "10px 14px",
                     border: "1px solid var(--cc-border)",
-                    borderRadius: "8px",
+                    borderRadius: "4px",
                     background: "var(--cc-surface-muted)",
                     color: "var(--cc-text)",
                     fontFamily: "monospace",
@@ -514,7 +516,7 @@ export default function CourseList() {
                     background: "rgba(239, 68, 68, 0.12)",
                     color: "#ef4444",
                     border: "1px solid rgba(239, 68, 68, 0.3)",
-                    borderRadius: "8px",
+                    borderRadius: "4px",
                     padding: "10px 14px",
                     fontSize: "13px",
                     marginBottom: "16px",
@@ -530,7 +532,7 @@ export default function CourseList() {
                     style={{
                       background: "var(--cc-surface-muted)",
                       border: "1px solid var(--cc-border)",
-                      borderRadius: "10px",
+                      borderRadius: "4px",
                       padding: "12px 16px",
                       marginBottom: "16px",
                       display: "flex",
@@ -551,7 +553,7 @@ export default function CourseList() {
                         background: "rgba(34, 197, 94, 0.15)",
                         color: "#22c55e",
                         padding: "4px 10px",
-                        borderRadius: "12px",
+                        borderRadius: "4px",
                         fontSize: "12px",
                         fontWeight: 700,
                       }}
@@ -574,7 +576,7 @@ export default function CourseList() {
                             style={{
                               background: "var(--cc-surface)",
                               border: "1px solid var(--cc-border)",
-                              borderRadius: "8px",
+                              borderRadius: "4px",
                               padding: "12px 14px",
                               display: "flex",
                               justifyContent: "space-between",

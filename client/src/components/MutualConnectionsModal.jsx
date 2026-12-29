@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FaUserFriends, FaTimes, FaUserPlus, FaUserMinus } from "react-icons/fa";
 
 const DEFAULT_AVATAR =
-  "https://static.vecteezy.com/system/resources/previews/018/742/015/original/minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png";
+  "/default-avatar.svg";
 
 export default function MutualConnectionsModal({
   isOpen,
@@ -36,7 +36,7 @@ export default function MutualConnectionsModal({
       <div
         style={{
           background: "#ffffff",
-          borderRadius: "16px",
+          borderRadius: "4px",
           width: "100%",
           maxWidth: "520px",
           boxShadow: "0 20px 40px -15px rgba(0,0,0,0.25)",
@@ -61,7 +61,7 @@ export default function MutualConnectionsModal({
               style={{
                 width: 32,
                 height: 32,
-                borderRadius: "8px",
+                borderRadius: "4px",
                 background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
                 display: "flex",
                 alignItems: "center",
@@ -114,7 +114,7 @@ export default function MutualConnectionsModal({
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "10px 12px",
-                    borderRadius: "10px",
+                    borderRadius: "4px",
                     marginBottom: "8px",
                     background: "#f8fafc",
                     border: "1px solid #f1f5f9",
@@ -161,7 +161,7 @@ export default function MutualConnectionsModal({
                       style={{
                         fontSize: "0.74rem",
                         padding: "4px 10px",
-                        borderRadius: "6px",
+                        borderRadius: "4px",
                         fontWeight: 600,
                         display: "flex",
                         alignItems: "center",
@@ -198,7 +198,7 @@ export default function MutualConnectionsModal({
           <button
             onClick={onClose}
             className="btn btn-sm btn-secondary"
-            style={{ borderRadius: "8px", fontWeight: 600, padding: "5px 14px" }}
+            style={{ borderRadius: "4px", fontWeight: 600, padding: "5px 14px" }}
           >
             Close
           </button>

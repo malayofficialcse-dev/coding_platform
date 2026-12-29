@@ -1,7 +1,7 @@
-.cc-public-profile-shell { min-height: calc(100vh - 120px); margin: -20px -20px -40px; padding: 28px max(20px, calc((100% - 1240px) / 2)); background: var(--cc-background); color: var(--cc-text); font-family: var(--cc-font-sans); }
+.cc-public-profile-shell { min-height: calc(100vh - 120px); margin: 0; padding: 28px max(20px, calc((100% - 1240px) / 2)); background: var(--cc-background); color: var(--cc-text); font-family: var(--cc-font-sans); }
 .cc-public-profile-card { border: 1px solid var(--cc-border); border-radius: 4px; background: var(--cc-surface); box-shadow: 0 2px 8px rgba(27,45,66,.07); }
 .cc-public-profile-identity { position: relative; overflow: hidden; margin-bottom: 24px; }
-.cc-public-profile-cover { height: 190px; background: linear-gradient(110deg, var(--cc-primary), #50e6ff); background-position: center; background-size: cover; }
+.cc-public-profile-cover { height: 190px; background: var(--cc-primary); background-position: center; background-size: cover; }
 .cc-public-profile-cover::after { display: none; }
 .cc-public-profile-identity-body { display: flex; align-items: center; gap: 20px; padding: 0 28px 24px; }
 .cc-public-profile-avatar { width: 132px; height: 132px; margin-top: -66px; border: 5px solid #fff; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 14px rgba(27,45,66,.2); }
@@ -10,7 +10,7 @@
 .cc-public-profile-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; color: var(--cc-muted); font-size: 12px; }
 .cc-public-profile-role { padding: 5px 8px; border-radius: 4px; background: var(--cc-primary-soft); color: var(--cc-primary-dark); font-weight: 700; }
 .cc-public-profile-meta b { color: var(--cc-text); }
-.cc-public-profile-details button { margin-top: 14px; min-height: 34px; padding: 0 14px; border: 1px solid var(--cc-primary); border-radius: 4px; background: var(--cc-primary); color: #fff; font-size: 12px; font-weight: 700; }
+.cc-public-profile-details button { margin-top: 14px; min-height: 34px; padding: 0 14px; border: 1px solid var(--cc-primary); border-radius: 4px; background: var(--cc-primary); color: var(--cc-primary-content); font-size: 12px; font-weight: 700; }
 .cc-public-profile-section { margin-bottom: 24px; }
 .cc-public-profile-section > h4 { margin: 0 0 14px; color: var(--cc-text); font-size: 18px; }
 .cc-public-profile-section .card { border-radius: 4px !important; }
@@ -27,5 +27,5 @@
 [data-theme-mode="dark"] .cc-public-profile-handle,
 [data-theme-mode="dark"] .cc-public-profile-meta,
 [data-theme-mode="dark"] .cc-public-profile-section .cc-public-profile-card p { color: var(--cc-muted); }
-[data-theme-mode="dark"] .cc-public-profile-role { background: var(--cc-primary); color: #fff; }
+[data-theme-mode="dark"] .cc-public-profile-role { background: var(--cc-primary); color: var(--cc-primary-content); }
 @media (max-width: 640px) { .cc-public-profile-shell { margin-inline: -12px; padding: 20px 12px 36px; }.cc-public-profile-cover { height: 140px; }.cc-public-profile-identity-body { align-items: flex-start; flex-direction: column; padding-inline: 18px; }.cc-public-profile-avatar { margin-top: -54px; }.cc-public-profile-details { margin-top: -6px; } }

@@ -22,12 +22,11 @@ export default function ExportExcelButton({
 
   const defaultBtnStyle = isDarkTheme
     ? {
-        background: "linear-gradient(135deg, #107c41 0%, #15803d 100%)",
-        color: "#ffffff",
-        border: "1px solid rgba(255, 255, 255, 0.15)",
+        background: "var(--cc-surface)",
+        color: "var(--cc-text)",
+        border: "1px solid var(--cc-border)",
         fontWeight: "600",
-        borderRadius: "8px",
-        boxShadow: "0 2px 6px rgba(16, 124, 65, 0.3)",
+        borderRadius: "4px",
         transition: "all 0.2s ease-in-out",
         display: "inline-flex",
         alignItems: "center",
@@ -37,17 +36,17 @@ export default function ExportExcelButton({
       }
     : {
         fontWeight: "600",
-        borderRadius: "8px",
+        borderRadius: "4px",
         display: "inline-flex",
         alignItems: "center",
         gap: "8px",
-        boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+        
         ...style,
       };
 
   const btnClass = isDarkTheme
     ? `btn ${sizeClasses[size] || ""} ${className}`
-    : `btn btn-success ${sizeClasses[size] || ""} ${className}`;
+    : `btn btn-outline-secondary ${sizeClasses[size] || ""} ${className}`;
 
   return (
     <button
